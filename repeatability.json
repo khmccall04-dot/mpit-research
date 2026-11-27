@@ -1,0 +1,92 @@
+[
+  {
+    "seed": 1,
+    "run": "runs/20261125T033429_400844Z",
+    "results": {
+      "one_band": {
+        "rmse": 0.1434521764831593,
+        "heldout_material_path_relative_error": 0.5660403083682106,
+        "photons_per_ray_total": 20000,
+        "rank": 1
+      },
+      "two_bands": {
+        "rmse": 0.04528476826716327,
+        "heldout_material_path_relative_error": 0.093700628244058,
+        "photons_per_ray_total": 20000,
+        "rank": 2
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "run": "runs/20261125T033429_426480Z",
+    "results": {
+      "one_band": {
+        "rmse": 0.14350178701316055,
+        "heldout_material_path_relative_error": 0.5660404493495013,
+        "photons_per_ray_total": 20000,
+        "rank": 1
+      },
+      "two_bands": {
+        "rmse": 0.04522042488498598,
+        "heldout_material_path_relative_error": 0.09183047002671153,
+        "photons_per_ray_total": 20000,
+        "rank": 2
+      }
+    }
+  },
+  {
+    "seed": 3,
+    "run": "runs/20261125T033429_453902Z",
+    "results": {
+      "one_band": {
+        "rmse": 0.1434877721611683,
+        "heldout_material_path_relative_error": 0.5660714850217791,
+        "photons_per_ray_total": 20000,
+        "rank": 1
+      },
+      "two_bands": {
+        "rmse": 0.04504750375091357,
+        "heldout_material_path_relative_error": 0.09252823537279041,
+        "photons_per_ray_total": 20000,
+        "rank": 2
+      }
+    }
+  },
+  {
+    "seed": 4,
+    "run": "runs/20261125T033429_478856Z",
+    "results": {
+      "one_band": {
+        "rmse": 0.14344485619547254,
+        "heldout_material_path_relative_error": 0.5660027766993633,
+        "photons_per_ray_total": 20000,
+        "rank": 1
+      },
+      "two_bands": {
+        "rmse": 0.044978211569318825,
+        "heldout_material_path_relative_error": 0.09225368481112874,
+        "photons_per_ray_total": 20000,
+        "rank": 2
+      }
+    }
+  },
+  {
+    "seed": 5,
+    "run": "runs/20261125T033429_505800Z",
+    "results": {
+      "one_band": {
+        "rmse": 0.14352532766747556,
+        "heldout_material_path_relative_error": 0.5660326088780079,
+        "photons_per_ray_total": 20000,
+        "rank": 1
+      },
+      "two_bands": {
+        "rmse": 0.04517019089269533,
+        "heldout_material_path_relative_error": 0.09327307226734889,
+        "photons_per_ray_total": 20000,
+        "rank": 2
+      }
+    }
+  }
+]

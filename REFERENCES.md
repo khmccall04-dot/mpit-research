@@ -1,0 +1,22 @@
+# Reference register
+## Verified source discovery in current discussion (not yet imported as benchmark data)
+- OpenFlexure open hardware: https://openflexure.org/ ; paper https://pmc.ncbi.nlm.nih.gov/articles/7249832/
+- OPTImAL optical projection tomography: https://pmc.ncbi.nlm.nih.gov/articles/PMC11448604/
+- UC2 modular microscopy: https://www.nature.com/articles/s41467-020-19447-9
+- NIST DTSA-II: https://www.nist.gov/services-resources/software/nist-dtsa-ii (includes references comparing simulated and measured EDS spectra)
+- Geant4 electron backscatter validation: https://arxiv.org/abs/1502.01507 ; https://twiki.cern.ch/twiki/bin/view/Geant4/BasckscatteringTest
+- PENELOPE backscatter validation: https://digitalcommons.usu.edu/microscopy/vol10/iss3/2/
+- G4-Med benchmarking: https://pmc.ncbi.nlm.nih.gov/articles/PMC8054528/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12059550/
+- CASINO and DTSA-II used for SEM nano-CT design: https://pmc.ncbi.nlm.nih.gov/articles/PMC10455682/
+
+## Earlier discussion leads — require independent full-text/claim verification before relying on exact scope, date, performance or novelty
+- Dodecahedral SEM detector: https://academic.oup.com/jmicro/article/75/4/364/8489048
+- Multi-energy deconvolution SEM: https://pubmed.ncbi.nlm.nih.gov/27957576/
+- Energy-filtered 4D STEM: https://doi.org/10.1038/s41598-020-74434-w
+- STEM-EELS tomography: https://pubmed.ncbi.nlm.nih.gov/19246157/
+- COLTRIMS review: https://doi.org/10.1002/andp.202100134
+- PIXE/STIM tomography: https://www.sciencedirect.com/science/article/abs/pii/S0168583X07014772
+- Geant4: https://geant4.web.cern.ch/ ; example lead https://geant4.web.cern.ch/docs/advanced_examples_doc/example_stim_pixe_tomography
+- Patent leads: US7847267B2, US8232523B2, EP2708874A1, EP3203494A1, EP3240013A1, WO2022125469A1, US20220099600A1, US12237147B2. Search https://patents.google.com/ by publication number. No legal conclusion or claim chart yet.
+
+No real experimental data are bundled. For each dataset imported in future, store source DOI/URL, license, table/figure identifier, original file, digitization method, units, geometry, calibration, uncertainties, and comparison script.
