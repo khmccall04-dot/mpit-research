@@ -32,3 +32,13 @@ For each imported dataset, preserve the source DOI or URL, table or figure ident
 - Two-band diffraction data with a known phantom are available for future wave-propagation work. [Optical diffraction microphantom data](https://zenodo.org/records/7233563)
 - Rodríguez-Dueñas and Bernal-Muñoz provide measured single-red-band optical CT sinograms. These are a candidate for a one-band reconstruction check. [Optical CT archive](https://doi.org/10.5281/zenodo.23484086)
 - Perelli and Andersen provide experimental energy-resolved projections and geometry for an iodine-concentration phantom. The fan-beam geometry and X-ray spectrum require their own reconstruction model. [Experimental spectral X-ray CT archive](https://doi.org/10.5281/zenodo.4482071)
+
+## Spectral decomposition and regularization prior art
+
+- Alvarez and Macovski established energy-selective basis reconstruction for X-ray CT. [Energy-selective reconstructions](https://doi.org/10.1088/0031-9155/21/5/002)
+- AAPM Task Group 291 reviews multienergy acquisition and noise amplification in material separation. [Multienergy CT report](https://doi.org/10.1002/mp.14157)
+- Perelli and Andersen report a regularized spectral CT method with numerical and experimental comparisons. MPIT's ridge study is a simple optical-model baseline for a different measurement geometry. [Regularization by denoising](https://doi.org/10.1098/rsta.2020.0191)
+
+## Optical material design references
+
+- Manufacturer reference internal-transmittance tables for BG40 at 1 mm and OG515 at 3 mm supported a preliminary band-pair calculation. The values describe bulk reference glass. Independent measurements of each actual batch are needed for reconstruction. [SCHOTT BG40](https://us.shop.schott.com/advanced-optics/en/Matt-Filter-Plates/BG40/c/glass-BG40) · [SCHOTT OG515](https://us.shop.schott.com/advanced-optics/en/Matt-Filter-Plates/OG515/c/glass-OG515)

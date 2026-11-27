@@ -1,4 +1,4 @@
-# MPIT Research - v0.1.3
+# MPIT Research - v0.1.4
 
 MPIT is a Python desktop research scaffold for optical transmission and reconstruction. The synthetic two-dimensional model compares one- and two-band measurements at matched incident photon counts using illustrative material coefficients. The 440 nm glass benchmark compares an attenuation prediction with published spectrophotometer measurements.
 
@@ -60,11 +60,19 @@ Run `python mpit.py --reconstruct-projections calibration.npz --material-calibra
 
 The linear model assumes narrow illumination bands, a centered rotation axis, and negligible scattering and refraction. The ramp filtered backprojection requires a complete, evenly spaced 180° sinogram. If the calibration masks contain missing or invalid rays, this mode stops and reports the limitation. It archives nonnegative material-equivalent maps in `runs/material_reconstruction/`. A single band yields the minimum-norm decomposition of two materials, and the manifest reports the rank. A two-band run also reports the coefficient matrix condition number.
 
+Two-band reconstruction accepts an optional `--ridge-strength` to damp noise from the spectral inversion. The dimensionless strength is multiplied by the largest singular value of the calibration matrix. The default remains zero. A strong penalty suppresses some material contrast along with noise, so record the setting and assess it on independent specimens.
+
 ## Matched-photon synthetic sweep
 
 Run `python mpit.py --spectral-sweep` to compare a full-budget scan in either band against a split-budget scan in both bands. The default uses 60 views, eight seeds, 500, 2,000 and 20,000 incident photons per ray, two spectral separations, and three coefficient perturbations. The perturbations alternate signs across the 2×2 matrix with magnitudes of 0% or 5%. The sweep reuses each band's split draw as part of that band's full draw, and compares the three outputs at the same total incident count. The analytic forward projections and pixel-based reconstruction use different operators.
 
 The run records all draws, coefficients, trial metrics, and invalid-ray failures in `runs/spectral_sweep/`. The summary reports mean material-map RMSE for each arm and the difference between the two-band error and the lower of the two single-band means. This experiment examines sensitivity to noise and calibration in the synthetic model. A physical comparison requires independently measured material calibrations, known geometry, and a documented resource budget for the experimental scans.
+
+## Held-out regularization study
+
+Run `python mpit.py --regularization-study`. For each spectrum and photon budget, MPIT selects one strength from six candidates on two development phantoms across the three calibration offsets. It freezes that strength before scoring two different phantoms with disjoint noise seeds. The holdout includes the better single-band reference, the other single band, the unregularized split, and the regularized split. Study outputs include every raw count partition and trial metric in `runs/regularization_study/`.
+
+Run `python audit_regularization_study.py RUN_DIR` to independently derive the line integrals and material inverses from the archived counts, verify the development selection, and reproduce the RMSEs. The audit shares scikit-image's filtered backprojection with MPIT. Both procedures use synthetic input and independently known truth.
 
 ## Published optical reconstruction pilot
 
@@ -72,6 +80,10 @@ Run `python mpit.py --published-optical-pilot Modular_LowCost_CT_Platform_v2.3.z
 
 ## Project records
 `RESEARCH_LOG.md` captures the project decisions and earlier discussion; `REFERENCES.md` records initial literature and verification status. Preserve original experimental files separately from processed data; record their hashes, units, calibration, instrument model, detector geometry, beam settings, preparation and provenance. Version code and model changes using Git when ready. Never overwrite raw measurements. Do not compare two configurations with unequal resources without disclosing the comparison basis.
+
+## Research use
+
+The current software supports small optical transmission experiments, acquisition-design studies, and reproducible teaching examples. It offers an inspectable baseline for comparing wavelength choices at the same photon budget and exercising a raw-scan pipeline before evaluating a physical instrument. Quantitative two-material measurements still require independently calibrated, paired optical scans. The separate fan-beam, polychromatic X-ray and electron-transport work requires modality-specific models. [Multienergy CT prior art](https://doi.org/10.1002/mp.14157)
 
 ## Next implementation milestones
 1. Obtain paired optical projections of a known two-material specimen and independent measurements of the material batches. Use the new projection-calibration command to audit the available rays before testing reconstruction.

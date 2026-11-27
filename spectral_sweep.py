@@ -18,30 +18,40 @@ CALIBRATION_PATTERN = np.array([[1, -1], [-1, 1]])
 NEAR_PARALLEL = np.array([[0.045, 0.015], [0.047, 0.017]])
 
 
-def compare_bands(counts, budgets, angles, estimates, truth):
+def calibrated_acquisition_arms(counts, budgets):
     """Use the same photon draws in each split arm and its corresponding full arm."""
     masks = {'band_1': slice(0, 1), 'band_2': slice(1, 2), 'two_bands': slice(None)}
     full_counts = counts.sum(axis=0)
     total = int(budgets.sum())
-    results = {}
     for name, rows in masks.items():
         dual = name == 'two_bands'
         observed = counts[0] if dual else full_counts[rows]
         photons = budgets if dual else np.array([total])
         open_beam = np.broadcast_to(photons[:, None, None, None], (photons.size, 1, observed.shape[1], 1))
         calibrated = calibrate_projections(observed[:, None], np.zeros_like(open_beam), open_beam, photons + 1)
-        invalid_rays = int(np.count_nonzero(~calibrated['valid']))
-        record = {'photons_per_ray': photons.tolist(), 'invalid_rays': invalid_rays}
-        try:
-            maps = reconstruct_materials(calibrated['attenuation'], calibrated['valid'], angles, estimates[rows], 1.0)
-        except ValueError as error:
-            record.update(rmse=None, rmse_by_material=None, error=str(error))
-        else:
-            squared_error = (maps - truth) ** 2
-            record.update(rmse=float(np.sqrt(squared_error.mean())),
-                          rmse_by_material=np.sqrt(squared_error.mean(axis=(1, 2))).tolist())
-        results[name] = record
-    return results
+        yield name, rows, photons, calibrated
+
+
+def score_acquisition_arm(calibrated, photons, angles, coefficients, truth, *, ridge_strength=0.0):
+    invalid_rays = int(np.count_nonzero(~calibrated['valid']))
+    record = {'photons_per_ray': photons.tolist(), 'invalid_rays': invalid_rays}
+    try:
+        maps = reconstruct_materials(calibrated['attenuation'], calibrated['valid'], angles, coefficients, 1.0,
+                                     ridge_strength=ridge_strength)
+    except ValueError as error:
+        record.update(rmse=None, rmse_by_material=None, error=str(error))
+    else:
+        squared_error = (maps - truth) ** 2
+        record.update(rmse=float(np.sqrt(squared_error.mean())),
+                      rmse_by_material=np.sqrt(squared_error.mean(axis=(1, 2))).tolist())
+    return record
+
+
+def compare_bands(counts, budgets, angles, estimates, truth):
+    return {
+        name: score_acquisition_arm(calibrated, photons, angles, estimates[rows], truth)
+        for name, rows, photons, calibrated in calibrated_acquisition_arms(counts, budgets)
+    }
 
 
 def run_spectral_sweep(angles, path_lengths, truth, separated_coefficients, seed=42, root='runs'):

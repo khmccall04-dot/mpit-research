@@ -11,9 +11,10 @@ from slab_benchmark import run_glass_benchmark
 from projection_calibration import run_projection_calibration
 from material_reconstruction import filtered_backprojection, run_material_reconstruction
 from published_optical_pilot import run_published_optical_pilot
+from regularization_study import PHANTOMS as STUDY_PHANTOMS, run_regularization_study
 from spectral_sweep import run_spectral_sweep
 
-VERSION='0.1.3'
+VERSION='0.1.4'
 # Illustrative attenuation coefficients per pixel, NOT measured material properties.
 MU=np.array([[.045,.015],[.020,.050]])
 N=64
@@ -29,10 +30,10 @@ def chord_data(theta, n=N, disks=DISKS):
         out[m]+=2*np.sqrt(np.maximum(0,r*r-dist**2))
     return out
 
-def phantom(n=N):
+def phantom(n=N, disks=DISKS):
     y,x=np.indices((n,n));x=x-n//2;y=y-n//2
     p=np.zeros((2,n,n))
-    for cx,cy,r,m in DISKS:p[m]+=((x-cx)**2+(y-cy)**2<=r*r)
+    for cx,cy,r,m in disks:p[m]+=((x-cx)**2+(y-cy)**2<=r*r)
     return p
 
 def validate():
@@ -150,7 +151,9 @@ if __name__=='__main__':
     p.add_argument('--calibrate-projections', type=Path, metavar='SCAN.npz', help='Calibrate a raw optical scan bundle.')
     p.add_argument('--reconstruct-projections', type=Path, metavar='CALIBRATION.npz', help='Reconstruct calibrated optical projections.')
     p.add_argument('--material-calibration', type=Path, metavar='MATERIALS.json', help='Independent coefficients and geometry for reconstruction.')
+    p.add_argument('--ridge-strength', type=float, default=0.0, help='Optional dimensionless ridge strength for two-band reconstruction.')
     p.add_argument('--spectral-sweep', action='store_true', help='Compare synthetic acquisition arms at matched budgets.')
+    p.add_argument('--regularization-study', action='store_true', help='Select and evaluate ridge on separate synthetic phantoms.')
     p.add_argument('--published-optical-pilot', type=Path, metavar='ZENODO.zip', help='Replay the published single-band optical CT baseline.')
     p.add_argument('--angles', type=int, default=60)
     p.add_argument('--photons', type=int, default=20000)
@@ -158,21 +161,33 @@ if __name__=='__main__':
     a = p.parse_args()
     if (a.reconstruct_projections is None) != (a.material_calibration is None):
         p.error('--reconstruct-projections and --material-calibration must be supplied together')
-    analysis_modes = (a.reconstruct_projections is not None, a.spectral_sweep, a.published_optical_pilot is not None)
+    if a.ridge_strength != 0 and a.reconstruct_projections is None:
+        p.error('--ridge-strength requires --reconstruct-projections')
+    analysis_modes = (a.reconstruct_projections is not None, a.spectral_sweep,
+                      a.regularization_study, a.published_optical_pilot is not None)
     if any(analysis_modes):
         if sum((*analysis_modes, a.calibrate_projections is not None, a.glass_benchmark, a.demo, a.validate)) != 1:
             p.error('reconstruction and benchmarking each run as a separate mode')
         try:
             if a.reconstruct_projections is not None:
-                path, report = run_material_reconstruction(a.reconstruct_projections, a.material_calibration)
+                path, report = run_material_reconstruction(a.reconstruct_projections, a.material_calibration,
+                                                           ridge_strength=a.ridge_strength)
             elif a.published_optical_pilot is not None:
                 path, report = run_published_optical_pilot(a.published_optical_pilot)
             else:
-                if not 12 <= a.angles <= 360 or a.seed < 0:
-                    p.error('the sweep requires 12–360 angles and a nonnegative seed')
+                if not 12 <= a.angles <= 360:
+                    p.error('synthetic studies require 12–360 angles')
                 theta = np.linspace(0, 180, a.angles, endpoint=False)
-                path, report = run_spectral_sweep(theta, chord_data(theta), phantom(), MU, seed=a.seed)
-                report = {key: value for key, value in report.items() if key != 'trials'}
+                if a.regularization_study:
+                    phantoms = {name: (chord_data(theta, disks=disks), phantom(disks=disks))
+                                for name, disks in STUDY_PHANTOMS.items()}
+                    path, report = run_regularization_study(theta, phantoms, MU)
+                else:
+                    if a.seed < 0:
+                        p.error('the sweep requires a nonnegative seed')
+                    path, report = run_spectral_sweep(theta, chord_data(theta), phantom(), MU, seed=a.seed)
+                report = {key: value for key, value in report.items()
+                          if key not in ('trials', 'development_trials', 'holdout_trials')}
         except (OSError, TypeError, ValueError) as error:
             p.error(str(error))
         print(path)

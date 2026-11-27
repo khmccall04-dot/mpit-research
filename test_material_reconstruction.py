@@ -58,6 +58,19 @@ class MaterialReconstructionTest(TestCase):
         with self.assertRaisesRegex(ValueError, 'rank deficient'):
             reconstruct_materials(self.attenuation, self.valid, self.angles, MU[[0, 0]], self.pitch)
 
+    def test_ridge_matches_an_independent_normal_equation_solution(self):
+        strength = 0.1
+        penalty = strength * np.linalg.norm(MU, ord=2)
+        inverse = np.linalg.solve(MU.T @ MU + penalty**2 * np.eye(2), MU.T)
+        paths = np.einsum('mb,bda->mda', inverse, self.attenuation) / self.pitch
+        expected = np.maximum(filtered_backprojection(paths, self.angles, 64), 0)
+        actual = reconstruct_materials(self.attenuation, self.valid, self.angles, MU, self.pitch,
+                                       ridge_strength=strength)
+        np.testing.assert_allclose(actual, expected, atol=1e-12)
+        with self.assertRaisesRegex(ValueError, 'positive values require two bands'):
+            reconstruct_materials(self.attenuation[:1], self.valid[:1], self.angles, MU[:1], self.pitch,
+                                  ridge_strength=strength)
+
     def test_full_single_bands_and_split_dual_band_use_same_total_budget(self):
         split = np.array([250, 251])
         probabilities = np.exp(-self.attenuation)

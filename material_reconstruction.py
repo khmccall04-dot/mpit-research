@@ -18,7 +18,7 @@ def filtered_backprojection(projections, angles_deg, output_size, *, filter_name
     ])
 
 
-def reconstruct_materials(attenuation, valid, angles_deg, coefficients_per_mm, detector_pitch_mm):
+def reconstruct_materials(attenuation, valid, angles_deg, coefficients_per_mm, detector_pitch_mm, *, ridge_strength=0.0):
     attenuation = np.asarray(attenuation, dtype=np.float64)
     valid = np.asarray(valid)
     angles = np.asarray(angles_deg, dtype=np.float64)
@@ -42,17 +42,30 @@ def reconstruct_materials(attenuation, valid, angles_deg, coefficients_per_mm, d
         raise ValueError('detector_pitch_mm must be finite and positive')
     if np.linalg.matrix_rank(coefficients) != bands:
         raise ValueError('the attenuation calibration is rank deficient for the selected bands')
+    if not np.isfinite(ridge_strength) or ridge_strength < 0 or (bands == 1 and ridge_strength != 0):
+        raise ValueError('ridge strength must be finite and nonnegative, and positive values require two bands')
+
+    if ridge_strength == 0:
+        cutoff = np.finfo(coefficients.dtype).eps * max(coefficients.shape)
+        inverse = np.linalg.pinv(coefficients, rcond=cutoff)
+    else:
+        # Divide by the largest singular value to make the ridge strength dimensionless.
+        left, singular_values, right_transposed = np.linalg.svd(coefficients, full_matrices=False)
+        scale = singular_values[0]
+        normalized = singular_values / scale
+        denominator = np.hypot(normalized, ridge_strength)
+        gains = (normalized / denominator) / denominator / scale
+        inverse = (right_transposed.T * gains) @ left.T
 
     # FBP expects path lengths in detector-bin units and returns a dimensionless material map.
-    cutoff = np.finfo(coefficients.dtype).eps * max(coefficients.shape)
-    path_lengths_in_bins = np.einsum('mb,bda->mda', np.linalg.pinv(coefficients, rcond=cutoff), attenuation) / detector_pitch_mm
+    path_lengths_in_bins = np.einsum('mb,bda->mda', inverse, attenuation) / detector_pitch_mm
     maps = filtered_backprojection(path_lengths_in_bins, angles, detectors)
     if not np.isfinite(maps).all():
         raise ValueError('material reconstruction produced nonfinite values')
     return np.maximum(maps, 0)
 
 
-def run_material_reconstruction(scan_path, material_path, root='runs'):
+def run_material_reconstruction(scan_path, material_path, root='runs', *, ridge_strength=0.0):
     scan_path = Path(scan_path).resolve()
     material_path = Path(material_path).resolve()
     scan_hash = file_sha256(scan_path)
@@ -89,7 +102,7 @@ def run_material_reconstruction(scan_path, material_path, root='runs'):
     if type(pitch) not in (int, float):
         raise ValueError('detector_pitch_mm must be a number')
     coefficients = np.asarray(calibration['attenuation_per_mm'], dtype=np.float64)
-    maps = reconstruct_materials(attenuation, valid, angles, coefficients, pitch)
+    maps = reconstruct_materials(attenuation, valid, angles, coefficients, pitch, ridge_strength=ridge_strength)
     report = {
         'schema_version': 1,
         'timestamp_utc': datetime.now(timezone.utc).isoformat(),
@@ -103,7 +116,9 @@ def run_material_reconstruction(scan_path, material_path, root='runs'):
         'condition_number': float(np.linalg.cond(coefficients)) if coefficients.shape[0] == 2 else None,
         'map_axes': ['material', 'row', 'column'],
         'pixel_pitch_mm': pitch,
-        'method': 'Minimum-norm projection unmixing, ramp filtered backprojection, and nonnegative clipping.',
+        'projection_inverse': 'ridge' if ridge_strength else 'minimum norm',
+        'ridge_strength_relative_to_largest_singular_value': ridge_strength,
+        'method': 'Projection unmixing, ramp filtered backprojection, and nonnegative clipping.',
         'next_step': 'Compare maps against independent phantom geometry at a documented acquisition budget.',
     }
     arrays = dict(material_maps=maps, angles_deg=angles, wavelength_nm=wavelengths)
