@@ -1,4 +1,4 @@
-"""MPIT v0.1: synthetic optical transmission benchmark, not electron transport."""
+"""MPIT optical reconstruction and glass-transmission benchmarks."""
 import argparse, json, hashlib, platform, sys, time
 from pathlib import Path
 from datetime import datetime, timezone
@@ -7,7 +7,9 @@ import scipy
 from skimage.transform import iradon, radon
 import skimage
 
-VERSION='0.1.0'
+from slab_benchmark import run_glass_benchmark
+
+VERSION='0.1.1'
 # Illustrative attenuation coefficients per pixel, NOT measured material properties.
 MU=np.array([[.045,.015],[.020,.050]])
 N=64
@@ -80,15 +82,15 @@ def run(angles=60, photons=20000, seed=42, root='runs'):
 
 def gui():
     import tkinter as tk
-    from tkinter import ttk
+    from tkinter import messagebox, ttk
     from concurrent.futures import ThreadPoolExecutor
     import matplotlib
     matplotlib.use('TkAgg')
     from matplotlib.figure import Figure
     from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-    root=tk.Tk();root.title('MPIT Research — v0.1 | SYNTHETIC MODEL');root.geometry('960x720')
+    root=tk.Tk();root.title(f'MPIT Research - v{VERSION}');root.geometry('960x720')
     ex=ThreadPoolExecutor(max_workers=2); top=ttk.Frame(root,padding=10);top.pack(fill='x')
-    ttk.Label(top,text='Optical transmission benchmark — not a validated instrument model').pack(anchor='w')
+    ttk.Label(top,text='Optical transmission benchmarks').pack(anchor='w')
     settings=ttk.Frame(top);settings.pack(fill='x',pady=8); av=tk.StringVar(value='60');pv=tk.StringVar(value='20000');sv=tk.StringVar(value='42')
     for title,var in [('Angles',av),('Photons/ray',pv),('Seed',sv)]:
         ttk.Label(settings,text=title).pack(side='left');ttk.Entry(settings,textvariable=var,width=9).pack(side='left',padx=5)
@@ -114,12 +116,44 @@ def gui():
                     ax=fig.add_subplot(2,3,k*3+j+1);ax.imshow(arr[k],vmin=0,vmax=1,cmap='viridis');ax.set_title(f'{name} / basis {k+1}',fontsize=9);ax.axis('off')
             fig.tight_layout();canvas.draw();results.set(f"One-band RMSE {m['results']['one_band']['rmse']:.4f}; two-band RMSE {m['results']['two_bands']['rmse']:.4f}. Saved: {folder}");check()
         poll(ex.submit(run,*args),done)
-    button=ttk.Button(settings,text='Run benchmark',command=start,state='disabled');button.pack(side='left',padx=10)
+    def show_glass_benchmark():
+        try:
+            path, report = run_glass_benchmark()
+        except (OSError, ValueError) as error:
+            messagebox.showerror('440 nm glass benchmark', str(error), parent=root)
+            return
+        result = report['held_out']
+        messagebox.showinfo(
+            '440 nm glass benchmark',
+            f"Held-out sample: {result['nominal_thickness_mm']:.1f} mm\n"
+            f"Predicted transmission: {result['predicted_transmittance_percent']:.3f}%\n"
+            f"Published measurement: {result['measured_transmittance_percent']:.3f}%\n"
+            f"Measured minus predicted: {result['measured_minus_predicted_percentage_points']:+.3f} percentage points\n\n"
+            f"Exploratory comparison. {report['assessment']['reason']}\n\n"
+            f'Saved: {path}',
+            parent=root,
+        )
+
+    button=ttk.Button(settings,text='Run synthetic benchmark',command=start,state='disabled');button.pack(side='left',padx=10)
+    ttk.Button(settings, text='Run 440 nm glass benchmark', command=show_glass_benchmark).pack(side='left')
     check();root.protocol('WM_DELETE_WINDOW',lambda:(ex.shutdown(wait=False,cancel_futures=True),root.destroy()));root.mainloop()
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--validate',action='store_true');p.add_argument('--demo',action='store_true');p.add_argument('--angles',type=int,default=60);p.add_argument('--photons',type=int,default=20000);p.add_argument('--seed',type=int,default=42);a=p.parse_args()
-    if a.validate:
+    p = argparse.ArgumentParser()
+    p.add_argument('--validate', action='store_true')
+    p.add_argument('--demo', action='store_true')
+    p.add_argument('--glass-benchmark', action='store_true', help='Run the published 440 nm glass comparison.')
+    p.add_argument('--angles', type=int, default=60)
+    p.add_argument('--photons', type=int, default=20000)
+    p.add_argument('--seed', type=int, default=42)
+    a = p.parse_args()
+    if a.glass_benchmark:
+        if a.validate or a.demo:
+            p.error('--glass-benchmark must run separately from --validate and --demo')
+        path, report = run_glass_benchmark()
+        print(path)
+        print(json.dumps(report, indent=2))
+    elif a.validate:
         v=validate();print(json.dumps(v,indent=2));sys.exit(0 if v['passed'] else 1)
     elif a.demo:
         f,m=run(a.angles,a.photons,a.seed);print(f);print(json.dumps(m,indent=2))

@@ -19,4 +19,8 @@
 - Geant4: https://geant4.web.cern.ch/ ; example lead https://geant4.web.cern.ch/docs/advanced_examples_doc/example_stim_pixe_tomography
 - Patent leads: US7847267B2, US8232523B2, EP2708874A1, EP3203494A1, EP3240013A1, WO2022125469A1, US20220099600A1, US12237147B2. Search https://patents.google.com/ by publication number. No legal conclusion or claim chart yet.
 
-No real experimental data are bundled. For each dataset imported in future, store source DOI/URL, license, table/figure identifier, original file, digitization method, units, geometry, calibration, uncertainties, and comparison script.
+## Bundled experimental benchmark
+
+- The 440 nm neutral-glass transmission dataset transcribes Table 6 from Mavrodineanu (1972), with the reprint used to verify the final digits. The dataset records incidence angles, nominal thicknesses, transmittances, and the specimen uncertainty inputs still needed. [Original article](https://doi.org/10.6028/jres.076A.037) · [NIST SP 260-116](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication260-116.pdf)
+
+For each imported dataset, preserve the source DOI or URL, table or figure identifier, original files, transcription method, units, geometry, calibration, uncertainties, and comparison code when available.

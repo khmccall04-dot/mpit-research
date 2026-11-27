@@ -20,3 +20,9 @@
 
 ## 2026-11-24 — v0.1
 Built Python source/desktop scaffold, command-line default run, data archive and analytical checks. Initial forward model is intentionally simple: 2D ideal attenuation, two synthetic material basis spectra, no scattering, refraction, spectral bandwidth, realistic detector response, beam spread, or electron physics. One- and two-band allocations use identical incident count per ray. Reconstruction uses filtered backprojection. The expected rank gain is deliberately built into the test; this verifies basic workflow, not novel physics. External physical validation is pending. Windows GUI not tested here.
+
+## 2026-11-27 — v0.1.1
+
+Added a repeatable 440 nm glass-slab comparison using Mavrodineanu's Table 6. The normal-incidence endpoints fit the attenuation coefficient and a common surface factor. The predicted 1.5 mm transmittance was 19.545%, compared with 19.838% measured, a residual of +0.293 percentage points. The comparison is exploratory pending specimen-level uncertainties and a prespecified criterion. The dataset preserves all four incidence-angle rows. [Published data](https://doi.org/10.6028/jres.076A.037)
+
+The Windows desktop button and command line both save a provenance-rich JSON report. Two benchmark regression tests and all seven existing analytical checks passed. All synthetic output arrays matched the saved Windows baseline exactly.
