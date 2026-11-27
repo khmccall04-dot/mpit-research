@@ -24,3 +24,9 @@
 - The 440 nm neutral-glass transmission dataset transcribes Table 6 from Mavrodineanu (1972), with the reprint used to verify the final digits. The dataset records incidence angles, nominal thicknesses, transmittances, and the specimen uncertainty inputs still needed. [Original article](https://doi.org/10.6028/jres.076A.037) · [NIST SP 260-116](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication260-116.pdf)
 
 For each imported dataset, preserve the source DOI or URL, table or figure identifier, original files, transcription method, units, geometry, calibration, uncertainties, and comparison code when available.
+
+## Optical projection calibration and datasets
+
+- De Deene (2019) describes switchable illumination and reference normalization in optical CT. Raw matched-band data and the companion calibration frames have not been located. [Optical CT scanning for experimental demonstration](https://doi.org/10.1088/1361-6404/aaf94c)
+- Dark- and flat-field correction followed by the negative logarithm is a standard projection preprocessing approach. [Learned denoising with simulated and experimental low-dose CT data](https://pmc.ncbi.nlm.nih.gov/articles/PMC12780174/)
+- Two-band diffraction data with a known phantom are available for future wave-propagation work. [Optical diffraction microphantom data](https://zenodo.org/records/7233563)

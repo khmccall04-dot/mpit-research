@@ -26,3 +26,9 @@ Built Python source/desktop scaffold, command-line default run, data archive and
 Added a repeatable 440 nm glass-slab comparison using Mavrodineanu's Table 6. The normal-incidence endpoints fit the attenuation coefficient and a common surface factor. The predicted 1.5 mm transmittance was 19.545%, compared with 19.838% measured, a residual of +0.293 percentage points. The comparison is exploratory pending specimen-level uncertainties and a prespecified criterion. The dataset preserves all four incidence-angle rows. [Published data](https://doi.org/10.6028/jres.076A.037)
 
 The Windows desktop button and command line both save a provenance-rich JSON report. Two benchmark regression tests and all seven existing analytical checks passed. All synthetic output arrays matched the saved Windows baseline exactly.
+
+## 2026-11-27 — v0.1.2
+
+Added a measured-projection intake command for dark and open-beam correction, repeat averaging, and attenuation line integrals. It preserves the common angle grid, records per-band detector masks, and saves calibrated arrays with source and output hashes. Tests recovered all 7,680 rays of a noiseless two-band synthetic fixture, with maximum attenuation error of 4.49e-16. Masking and provenance tests passed. The 440 nm comparison and original synthetic reconstruction both reproduced the saved results. The new intake path has numerical verification on synthetic input.
+
+Next action is to run intake on paired experimental transmission scans of a known two-material phantom, then fit the attenuation matrix using separate samples of the same batches. Literature screening found dual-wavelength methods and adjacent public datasets. The required paired raw scans and calibration frames remain the experimental dependency. [De Deene, optical CT](https://doi.org/10.1088/1361-6404/aaf94c)

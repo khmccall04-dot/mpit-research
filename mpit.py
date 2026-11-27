@@ -8,8 +8,9 @@ from skimage.transform import iradon, radon
 import skimage
 
 from slab_benchmark import run_glass_benchmark
+from projection_calibration import run_projection_calibration
 
-VERSION='0.1.1'
+VERSION='0.1.2'
 # Illustrative attenuation coefficients per pixel, NOT measured material properties.
 MU=np.array([[.045,.015],[.020,.050]])
 N=64
@@ -143,11 +144,21 @@ if __name__=='__main__':
     p.add_argument('--validate', action='store_true')
     p.add_argument('--demo', action='store_true')
     p.add_argument('--glass-benchmark', action='store_true', help='Run the published 440 nm glass comparison.')
+    p.add_argument('--calibrate-projections', type=Path, metavar='SCAN.npz', help='Calibrate a raw optical scan bundle.')
     p.add_argument('--angles', type=int, default=60)
     p.add_argument('--photons', type=int, default=20000)
     p.add_argument('--seed', type=int, default=42)
     a = p.parse_args()
-    if a.glass_benchmark:
+    if a.calibrate_projections is not None:
+        if a.validate or a.demo or a.glass_benchmark:
+            p.error('--calibrate-projections must run separately from the benchmark modes')
+        try:
+            path, report = run_projection_calibration(a.calibrate_projections)
+        except (OSError, ValueError) as error:
+            p.error(str(error))
+        print(path)
+        print(json.dumps(report, indent=2))
+    elif a.glass_benchmark:
         if a.validate or a.demo:
             p.error('--glass-benchmark must run separately from --validate and --demo')
         path, report = run_glass_benchmark()

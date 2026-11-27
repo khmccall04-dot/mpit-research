@@ -1,4 +1,4 @@
-# MPIT Research - v0.1.1
+# MPIT Research - v0.1.2
 
 MPIT is a Python desktop research scaffold for optical transmission and reconstruction. The synthetic two-dimensional model compares one- and two-band measurements at matched incident photon counts using illustrative material coefficients. The 440 nm glass benchmark compares an attenuation prediction with published spectrophotometer measurements.
 
@@ -30,11 +30,26 @@ Each run saves a new `runs/*_glass_440nm_*.json` report with the input data, sou
 
 Run `python -m unittest discover` to check the fit, held-out result, and report persistence.
 
+## Calibrate optical projections
+
+Use `python mpit.py --calibrate-projections scan.npz` to prepare a measured scan bundle. Supply linear detector readings acquired with matched gain and exposure for the sample and its calibration references. Keep the original scan and record its acquisition geometry and material batches with it.
+
+| NPZ array | Shape and meaning |
+| --- | --- |
+| `sample` | `(band, repeat, detector, angle)` with the same ordered detector and angle grid in each band |
+| `dark` | `(band, repeat, detector, angle)` with the source blocked. A final dimension of `1` applies the same reference to every angle. |
+| `open_beam` | Same shape rules as `dark`, with the source on and the specimen absent |
+| `angles_deg` | `(angle,)` with distinct values in `[0, 360)` |
+| `wavelength_nm` | `(band,)` with one distinct positive band wavelength per entry |
+| `saturation_level` | `(band,)` with one positive detector saturation threshold per band in the raw intensity units |
+
+Reference stacks may have different repeat counts. MPIT averages the repeats and calculates `T = (sample - dark) / (open_beam - dark)` and the attenuation line integral `-ln(T)`. A reading at or above saturation, an invalid reference, or a nonpositive corrected sample signal is masked. Values of `T > 1` remain in the output and are flagged for review. Each run archives the calibrated arrays and masks with a manifest in `runs/projection_calibration/`. The original scan bundle stays in place and is identified by its SHA-256 hash. Material decomposition also requires independent calibration of the material batches and the acquisition geometry.
+
 ## Project records
 `RESEARCH_LOG.md` captures the project decisions and earlier discussion; `REFERENCES.md` records initial literature and verification status. Preserve original experimental files separately from processed data; record their hashes, units, calibration, instrument model, detector geometry, beam settings, preparation and provenance. Version code and model changes using Git when ready. Never overwrite raw measurements. Do not compare two configurations with unequal resources without disclosing the comparison basis.
 
 ## Next implementation milestones
-1. Identify slab measurements with specimen-level uncertainty and calibrated optical projections of a known two-material specimen.
+1. Obtain paired optical projections of a known two-material specimen and independent measurements of the material batches. Use the new projection-calibration command to audit the available rays before testing reconstruction.
 2. Add independent model modules for scattering, detector acceptance, noise and optical geometry; test convergence and held-out samples. Add configurable detector placement and multi-angle scattering channels.
 3. Build SEM/EDS import with instrument-specific metadata, standards, repeat measurements and registration; do not use the optical model as an electron-transport surrogate.
 4. Connect DTSA-II, CASINO, then Geant4/PENELOPE as independent adapters only after verified installations and benchmark data. Build model-specific validation gates.
