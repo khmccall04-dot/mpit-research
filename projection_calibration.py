@@ -4,9 +4,10 @@ from datetime import datetime, timezone
 from hashlib import file_digest
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import numpy as np
+
+from run_archive import file_sha256, save_array_run
 
 
 def _real_array(name, value):
@@ -96,7 +97,7 @@ def run_projection_calibration(input_path, root='runs'):
         'timestamp_utc': now.isoformat(),
         'input_file': str(input_path),
         'input_sha256': input_hash,
-        'calibration_code_sha256': _file_digest(Path(__file__)),
+        'calibration_code_sha256': file_sha256(__file__),
         'numpy_version': np.__version__,
         'output_axes': ['band', 'detector', 'angle'],
         'wavelength_nm': wavelengths.tolist(),
@@ -113,23 +114,6 @@ def run_projection_calibration(input_path, root='runs'):
         'next_step': 'Review flagged rays and use independent material calibrations before reconstruction.',
     }
 
-    runs = Path(root) / 'projection_calibration'
-    runs.mkdir(parents=True, exist_ok=True)
-    stamp = now.strftime('%Y%m%dT%H%M%S_%fZ')
-    with TemporaryDirectory(dir=runs, prefix='.pending-') as pending:
-        work = Path(pending)
-        staging = work / 'result'
-        staging.mkdir()
-        destination = runs / f"{stamp}_{work.name.removeprefix('.pending-')}"
-        arrays_file = staging / 'calibration.npz'
-        np.savez_compressed(arrays_file, angles_deg=angles, wavelength_nm=wavelengths, **calibrated)
-        report['calibration_data_sha256'] = _file_digest(arrays_file)
-        (staging / 'manifest.json').write_text(json.dumps(report, indent=2, allow_nan=False) + '\n', encoding='utf-8')
-        staging.rename(destination)
-
-    return destination, report
-
-
-def _file_digest(path):
-    with path.open('rb') as file:
-        return file_digest(file, 'sha256').hexdigest()
+    arrays = dict(angles_deg=angles, wavelength_nm=wavelengths, **calibrated)
+    return save_array_run(Path(root) / 'projection_calibration', 'calibration.npz', arrays, report,
+                          checksum_key='calibration_data_sha256')

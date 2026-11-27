@@ -1,4 +1,4 @@
-# MPIT Research - v0.1.2
+# MPIT Research - v0.1.3
 
 MPIT is a Python desktop research scaffold for optical transmission and reconstruction. The synthetic two-dimensional model compares one- and two-band measurements at matched incident photon counts using illustrative material coefficients. The 440 nm glass benchmark compares an attenuation prediction with published spectrophotometer measurements.
 
@@ -44,6 +44,31 @@ Use `python mpit.py --calibrate-projections scan.npz` to prepare a measured scan
 | `saturation_level` | `(band,)` with one positive detector saturation threshold per band in the raw intensity units |
 
 Reference stacks may have different repeat counts. MPIT averages the repeats and calculates `T = (sample - dark) / (open_beam - dark)` and the attenuation line integral `-ln(T)`. A reading at or above saturation, an invalid reference, or a nonpositive corrected sample signal is masked. Values of `T > 1` remain in the output and are flagged for review. Each run archives the calibrated arrays and masks with a manifest in `runs/projection_calibration/`. The original scan bundle stays in place and is identified by its SHA-256 hash. Material decomposition also requires independent calibration of the material batches and the acquisition geometry.
+
+## Reconstruct calibrated material projections
+
+Run `python mpit.py --reconstruct-projections calibration.npz --material-calibration materials.json` with the NPZ from projection calibration and a JSON file recording independent measurements of the actual material batches at the scan bands.
+
+| JSON field | Meaning |
+| --- | --- |
+| `geometry` | `"centered_parallel_beam"` |
+| `materials` | Two distinct names in coefficient-column order |
+| `wavelength_nm` | One or two wavelengths in the exact scan band order |
+| `attenuation_per_mm` | One row per wavelength and two material columns, in mm⁻¹ |
+| `detector_pitch_mm` | Detector-bin spacing in the sample plane, in mm |
+| `source` | Reference to the material-coefficient measurements and provenance |
+
+The linear model assumes narrow illumination bands, a centered rotation axis, and negligible scattering and refraction. The ramp filtered backprojection requires a complete, evenly spaced 180° sinogram. If the calibration masks contain missing or invalid rays, this mode stops and reports the limitation. It archives nonnegative material-equivalent maps in `runs/material_reconstruction/`. A single band yields the minimum-norm decomposition of two materials, and the manifest reports the rank. A two-band run also reports the coefficient matrix condition number.
+
+## Matched-photon synthetic sweep
+
+Run `python mpit.py --spectral-sweep` to compare a full-budget scan in either band against a split-budget scan in both bands. The default uses 60 views, eight seeds, 500, 2,000 and 20,000 incident photons per ray, two spectral separations, and three coefficient perturbations. The perturbations alternate signs across the 2×2 matrix with magnitudes of 0% or 5%. The sweep reuses each band's split draw as part of that band's full draw, and compares the three outputs at the same total incident count. The analytic forward projections and pixel-based reconstruction use different operators.
+
+The run records all draws, coefficients, trial metrics, and invalid-ray failures in `runs/spectral_sweep/`. The summary reports mean material-map RMSE for each arm and the difference between the two-band error and the lower of the two single-band means. This experiment examines sensitivity to noise and calibration in the synthetic model. A physical comparison requires independently measured material calibrations, known geometry, and a documented resource budget for the experimental scans.
+
+## Published optical reconstruction pilot
+
+Run `python mpit.py --published-optical-pilot Modular_LowCost_CT_Platform_v2.3.zip` with the published v2.3 archive. MPIT verifies the archive checksum and reproduces the authors’ baseline Hamming-filtered backprojection on the measured 36- and 90-view sinograms. The pilot saves the original recorded signals and reconstructed arrays in `runs/published_optical_pilot/`. The output is a relative one-band image. Quantitative material maps require independent calibration, and a spectral comparison requires a second matched band. [Published optical CT archive](https://doi.org/10.5281/zenodo.23484086)
 
 ## Project records
 `RESEARCH_LOG.md` captures the project decisions and earlier discussion; `REFERENCES.md` records initial literature and verification status. Preserve original experimental files separately from processed data; record their hashes, units, calibration, instrument model, detector geometry, beam settings, preparation and provenance. Version code and model changes using Git when ready. Never overwrite raw measurements. Do not compare two configurations with unequal resources without disclosing the comparison basis.

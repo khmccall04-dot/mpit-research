@@ -4,13 +4,16 @@ from pathlib import Path
 from datetime import datetime, timezone
 import numpy as np
 import scipy
-from skimage.transform import iradon, radon
+from skimage.transform import radon
 import skimage
 
 from slab_benchmark import run_glass_benchmark
 from projection_calibration import run_projection_calibration
+from material_reconstruction import filtered_backprojection, run_material_reconstruction
+from published_optical_pilot import run_published_optical_pilot
+from spectral_sweep import run_spectral_sweep
 
-VERSION='0.1.2'
+VERSION='0.1.3'
 # Illustrative attenuation coefficients per pixel, NOT measured material properties.
 MU=np.array([[.045,.015],[.020,.050]])
 N=64
@@ -54,7 +57,7 @@ def validate():
     return {'level':'software and analytical checks only; external experimental validation pending','passed':all(checks.values()),'checks':checks,'slab_mc':float(obs),'slab_analytic':float(expected),'slab_sigma':float(sigma),'projection_relative_error':rel}
 
 def reconstruct(proj,theta):
-    return np.stack([iradon(z,theta=theta,circle=True,filter_name='ramp',output_size=N) for z in proj])
+    return filtered_backprojection(proj, theta, N)
 
 def run(angles=60, photons=20000, seed=42, root='runs'):
     if not 12<=angles<=360 or not 100<=photons<=10000000:raise ValueError('angles 12–360; photons 100–10,000,000')
@@ -145,11 +148,36 @@ if __name__=='__main__':
     p.add_argument('--demo', action='store_true')
     p.add_argument('--glass-benchmark', action='store_true', help='Run the published 440 nm glass comparison.')
     p.add_argument('--calibrate-projections', type=Path, metavar='SCAN.npz', help='Calibrate a raw optical scan bundle.')
+    p.add_argument('--reconstruct-projections', type=Path, metavar='CALIBRATION.npz', help='Reconstruct calibrated optical projections.')
+    p.add_argument('--material-calibration', type=Path, metavar='MATERIALS.json', help='Independent coefficients and geometry for reconstruction.')
+    p.add_argument('--spectral-sweep', action='store_true', help='Compare synthetic acquisition arms at matched budgets.')
+    p.add_argument('--published-optical-pilot', type=Path, metavar='ZENODO.zip', help='Replay the published single-band optical CT baseline.')
     p.add_argument('--angles', type=int, default=60)
     p.add_argument('--photons', type=int, default=20000)
     p.add_argument('--seed', type=int, default=42)
     a = p.parse_args()
-    if a.calibrate_projections is not None:
+    if (a.reconstruct_projections is None) != (a.material_calibration is None):
+        p.error('--reconstruct-projections and --material-calibration must be supplied together')
+    analysis_modes = (a.reconstruct_projections is not None, a.spectral_sweep, a.published_optical_pilot is not None)
+    if any(analysis_modes):
+        if sum((*analysis_modes, a.calibrate_projections is not None, a.glass_benchmark, a.demo, a.validate)) != 1:
+            p.error('reconstruction and benchmarking each run as a separate mode')
+        try:
+            if a.reconstruct_projections is not None:
+                path, report = run_material_reconstruction(a.reconstruct_projections, a.material_calibration)
+            elif a.published_optical_pilot is not None:
+                path, report = run_published_optical_pilot(a.published_optical_pilot)
+            else:
+                if not 12 <= a.angles <= 360 or a.seed < 0:
+                    p.error('the sweep requires 12–360 angles and a nonnegative seed')
+                theta = np.linspace(0, 180, a.angles, endpoint=False)
+                path, report = run_spectral_sweep(theta, chord_data(theta), phantom(), MU, seed=a.seed)
+                report = {key: value for key, value in report.items() if key != 'trials'}
+        except (OSError, TypeError, ValueError) as error:
+            p.error(str(error))
+        print(path)
+        print(json.dumps(report, indent=2))
+    elif a.calibrate_projections is not None:
         if a.validate or a.demo or a.glass_benchmark:
             p.error('--calibrate-projections must run separately from the benchmark modes')
         try:
