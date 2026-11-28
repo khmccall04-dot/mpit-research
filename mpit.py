@@ -1,4 +1,4 @@
-"""MPIT optical reconstruction and glass-transmission benchmarks."""
+"""MPIT optical reconstruction and published-data benchmarks."""
 import argparse, json, hashlib, platform, sys, time
 from pathlib import Path
 from datetime import datetime, timezone
@@ -8,13 +8,15 @@ from skimage.transform import radon
 import skimage
 
 from slab_benchmark import run_glass_benchmark
+from electron_backscatter import run_electron_backscatter
 from projection_calibration import run_projection_calibration
 from material_reconstruction import filtered_backprojection, run_material_reconstruction
 from published_optical_pilot import run_published_optical_pilot
+from optical_view_benchmark import run_optical_view_benchmark
 from regularization_study import PHANTOMS as STUDY_PHANTOMS, run_regularization_study
 from spectral_sweep import run_spectral_sweep
 
-VERSION='0.1.4'
+VERSION='0.1.5'
 # Illustrative attenuation coefficients per pixel, NOT measured material properties.
 MU=np.array([[.045,.015],[.020,.050]])
 N=64
@@ -155,6 +157,10 @@ if __name__=='__main__':
     p.add_argument('--spectral-sweep', action='store_true', help='Compare synthetic acquisition arms at matched budgets.')
     p.add_argument('--regularization-study', action='store_true', help='Select and evaluate ridge on separate synthetic phantoms.')
     p.add_argument('--published-optical-pilot', type=Path, metavar='ZENODO.zip', help='Replay the published single-band optical CT baseline.')
+    p.add_argument('--electron-backscatter', type=Path, metavar='DATA_DIRECTORY',
+                   help='Compare 20 keV electron backscatter predictions with extracted Akbari energy tables.')
+    p.add_argument('--optical-view-benchmark', type=Path, metavar='REPLAY_DIRECTORY',
+                   help='Score angular coverage on held-out views of the published optical CT replay.')
     p.add_argument('--angles', type=int, default=60)
     p.add_argument('--photons', type=int, default=20000)
     p.add_argument('--seed', type=int, default=42)
@@ -164,7 +170,8 @@ if __name__=='__main__':
     if a.ridge_strength != 0 and a.reconstruct_projections is None:
         p.error('--ridge-strength requires --reconstruct-projections')
     analysis_modes = (a.reconstruct_projections is not None, a.spectral_sweep,
-                      a.regularization_study, a.published_optical_pilot is not None)
+                      a.regularization_study, a.published_optical_pilot is not None,
+                      a.electron_backscatter is not None, a.optical_view_benchmark is not None)
     if any(analysis_modes):
         if sum((*analysis_modes, a.calibrate_projections is not None, a.glass_benchmark, a.demo, a.validate)) != 1:
             p.error('reconstruction and benchmarking each run as a separate mode')
@@ -174,6 +181,12 @@ if __name__=='__main__':
                                                            ridge_strength=a.ridge_strength)
             elif a.published_optical_pilot is not None:
                 path, report = run_published_optical_pilot(a.published_optical_pilot)
+            elif a.electron_backscatter is not None:
+                path, report = run_electron_backscatter(a.electron_backscatter)
+                report = {key: value for key, value in report.items() if key != 'rows'}
+            elif a.optical_view_benchmark is not None:
+                path, report = run_optical_view_benchmark(a.optical_view_benchmark)
+                report = {key: value for key, value in report.items() if key != 'trials'}
             else:
                 if not 12 <= a.angles <= 360:
                     p.error('synthetic studies require 12–360 angles')

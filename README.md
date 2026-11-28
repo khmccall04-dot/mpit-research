@@ -1,6 +1,6 @@
-# MPIT Research - v0.1.4
+# MPIT Research - v0.1.5
 
-MPIT is a Python desktop research scaffold for optical transmission and reconstruction. The synthetic two-dimensional model compares one- and two-band measurements at matched incident photon counts using illustrative material coefficients. The 440 nm glass benchmark compares an attenuation prediction with published spectrophotometer measurements.
+MPIT is a Python desktop research scaffold for optical transmission and reconstruction. The synthetic two-dimensional model compares one- and two-band measurements at matched incident photon counts using illustrative material coefficients. Published-data benchmarks cover glass transmission, optical scan geometry, and bulk electron backscatter.
 
 ## Windows quick start
 Install Python from https://www.python.org/downloads/ with the Python launcher and Tcl/Tk enabled. The current app checks were run on Windows with Python 3.14.10. Open the project in a writable folder and double-click `launch_windows.bat`. The launcher creates a private virtual environment and installs the dependencies from PyPI (internet required). Alternatively use the commands below in a terminal.
@@ -78,6 +78,14 @@ Run `python audit_regularization_study.py RUN_DIR` to independently derive the l
 
 Run `python mpit.py --published-optical-pilot Modular_LowCost_CT_Platform_v2.3.zip` with the published v2.3 archive. MPIT verifies the archive checksum and reproduces the authors’ baseline Hamming-filtered backprojection on the measured 36- and 90-view sinograms. The pilot saves the original recorded signals and reconstructed arrays in `runs/published_optical_pilot/`. The output is a relative one-band image. Quantitative material maps require independent calibration, and a spectral comparison requires a second matched band. [Published optical CT archive](https://doi.org/10.5281/zenodo.23484086)
 
+Pass the resulting run directory to `python mpit.py --optical-view-benchmark REPLAY_DIRECTORY` to compare 18 or 36 spread and clustered views at the same view count. Each of five folds withholds 18 different measured views, and a 72-view reconstruction also scores those views. The published Hamming FBP is followed by a forward projection at the withheld angles. The run records every angle selection, observed and predicted voltages, normalized projection errors, and the outer-detector voltage difference between even and odd columns. This is a retrospective check on one scan with nominal angles, essentially measuring how well the reconstruction predicts voltages from the same recording.
+
+## Published electron backscatter benchmark
+
+Download and extract `Energy dependence (txt).rar` from [Akbari's reference dataset](https://doi.org/10.5281/zenodo.7810951). Run `python mpit.py --electron-backscatter "Energy dependence (txt)"` with the path to the extracted folder. MPIT compares Reuter's empirical 20 keV prediction with published normal-incidence bulk measurements for C, Al, Si, Ti, Fe, Ni, Cu, W and Au. The output under `runs/electron_backscatter/` preserves individual measurements, source line and reference numbers, source file hashes, and errors in percentage points. The raw `Au.txt` header says 74. The calculation uses 79, verified against NIST.
+
+These observations have heterogeneous measurement conditions and incomplete uncertainty information. Some may overlap the data used to fit the original formula. The comparison is descriptive and gives a baseline for later independent transport-engine tests. [Reuter formula and attribution](https://ntrs.nasa.gov/api/citations/19970037699/downloads/19970037699.pdf) · [NIST gold data](https://pml.nist.gov/PhysRefData/Handbook/Tables/goldtable1_a.htm)
+
 ## Project records
 `RESEARCH_LOG.md` captures the project decisions and earlier discussion; `REFERENCES.md` records initial literature and verification status. Preserve original experimental files separately from processed data; record their hashes, units, calibration, instrument model, detector geometry, beam settings, preparation and provenance. Version code and model changes using Git when ready. Never overwrite raw measurements. Do not compare two configurations with unequal resources without disclosing the comparison basis.
 
@@ -86,9 +94,9 @@ Run `python mpit.py --published-optical-pilot Modular_LowCost_CT_Platform_v2.3.z
 The current software supports small optical transmission experiments, acquisition-design studies, and reproducible teaching examples. It offers an inspectable baseline for comparing wavelength choices at the same photon budget and exercising a raw-scan pipeline before evaluating a physical instrument. Quantitative two-material measurements still require independently calibrated, paired optical scans. The separate fan-beam, polychromatic X-ray and electron-transport work requires modality-specific models. [Multienergy CT prior art](https://doi.org/10.1002/mp.14157)
 
 ## Next implementation milestones
-1. Obtain paired optical projections of a known two-material specimen and independent measurements of the material batches. Use the new projection-calibration command to audit the available rays before testing reconstruction.
+1. Screen published paired optical projections of known two-material specimens and look for independent material measurements and calibration frames. Use the projection-calibration command to audit compatible scans. Reuse published mixture spectra for an independent spectral check when the raw workbooks are available.
 2. Add independent model modules for scattering, detector acceptance, noise and optical geometry; test convergence and held-out samples. Add configurable detector placement and multi-angle scattering channels.
 3. Build SEM/EDS import with instrument-specific metadata, standards, repeat measurements and registration; do not use the optical model as an electron-transport surrogate.
-4. Connect DTSA-II, CASINO, then Geant4/PENELOPE as independent adapters only after verified installations and benchmark data. Build model-specific validation gates.
+4. Compare CASINO or another established electron-transport engine with the published bulk backscatter measurements under matched conditions. Then connect DTSA-II and Geant4 or PENELOPE as separate adapters with modality-specific validation.
 5. Add budget-aware design optimizer, Pareto fronts and blind reconstructions. Design a low-voltage LED optical test rig only after selecting useful measurements.
 6. Package a Windows executable after desktop testing. PCB/CAD and firmware are later deliverables, not included yet.

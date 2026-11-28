@@ -42,3 +42,11 @@ For each imported dataset, preserve the source DOI or URL, table or figure ident
 ## Optical material design references
 
 - Manufacturer reference internal-transmittance tables for BG40 at 1 mm and OG515 at 3 mm supported a preliminary band-pair calculation. The values describe bulk reference glass. Independent measurements of each actual batch are needed for reconstruction. [SCHOTT BG40](https://us.shop.schott.com/advanced-optics/en/Matt-Filter-Plates/BG40/c/glass-BG40) · [SCHOTT OG515](https://us.shop.schott.com/advanced-optics/en/Matt-Filter-Plates/OG515/c/glass-OG515)
+
+## Published benchmarks added in v0.1.5
+
+- Rodríguez-Dueñas and Bernal-Muñoz published complementary photodiode-voltage profiles and their reconstruction notebook. MPIT uses the 90-view recording for the exploratory angular coverage comparison. [Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13722072/) · [Data](https://doi.org/10.5281/zenodo.23484086)
+- Akbari compiled measurements of bulk backscatter coefficients as a function of normal-incidence electron energy. The comparison uses exactly 20 keV and preserves each source block. The archive and article Table 3 list gold at atomic number 74. NIST lists gold at 79. [Article](https://doi.org/10.1002/mp.16604) · [CC BY 4.0 data](https://doi.org/10.5281/zenodo.7810951) · [NIST gold](https://pml.nist.gov/PhysRefData/Handbook/Tables/goldtable1_a.htm)
+- The Reuter expression is a fit to Heinrich's 20 keV data. It supplies a descriptive empirical baseline for bulk targets. [NASA Technical Reports Server, equation 3.2](https://ntrs.nasa.gov/api/citations/19970037699/downloads/19970037699.pdf)
+- Ali and Rogers report electron backscatter benchmarks for EGSnrc. The companion Carleton user code can serve as a source for scoring electron yield, angles, and energies in future matched-engine runs. [Benchmark article](https://physics.carleton.ca/sites/default/files/clrp/databases/backscatter/AR08.pdf) · [EGSnrc user code](https://physics.carleton.ca/clrp/backscatter.html)
+- Goto archived physical UV-visible measurements of individual dyes and their equimolar mixture. It is a candidate for an independent optical spectroscopy benchmark once the raw files and concentrations are verified. [Data](https://doi.org/10.17632/jp2j9hz6v9.2)
