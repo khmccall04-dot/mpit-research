@@ -1,0 +1,291 @@
+{
+  "dens_a": 0.37,
+  "dens_b": 0.75,
+  "n_cal_null": 200,
+  "n_hold_null": 120,
+  "n_hold_pos": 72,
+  "crn_enabled": true,
+  "elapsed_s": 90.66,
+  "results": [
+    {
+      "condition": "C0_ideal_baseline",
+      "label": "C0: Ideal\nBaseline",
+      "description": "Idealized v0.1.8 baseline (narrowband, 24-bin simultaneous)",
+      "band1": {
+        "threshold": 0.34346,
+        "threshold_driver": "wrong_material",
+        "loc_success": 48,
+        "loc_rate_pct": 66.7,
+        "loc_ci95_pct": [
+          55.2,
+          76.5
+        ],
+        "det_only_pct": 68.1,
+        "fa_blank": 0,
+        "fa_blank_pct": 0.0,
+        "fa_blank_ucl_pct": 3.1,
+        "fa_wrong_mat": 5,
+        "fa_wrong_mat_pct": 4.17,
+        "fa_wrong_mat_ucl_pct": 9.38
+      },
+      "split50": {
+        "threshold": 0.29932,
+        "threshold_driver": "wrong_material",
+        "loc_success": 63,
+        "loc_rate_pct": 87.5,
+        "loc_ci95_pct": [
+          77.9,
+          93.3
+        ],
+        "det_only_pct": 88.9,
+        "fa_blank": 0,
+        "fa_blank_pct": 0.0,
+        "fa_blank_ucl_pct": 3.1,
+        "fa_wrong_mat": 0,
+        "fa_wrong_mat_pct": 0.0,
+        "fa_wrong_mat_ucl_pct": 3.1
+      },
+      "split_minus_band1_loc_pp": 20.8
+    },
+    {
+      "condition": "C1_misreg_0p5bin",
+      "label": "C1: Misreg.\n(0.5 bin)",
+      "description": "Inter-band spatial misregistration (0.5 bin)",
+      "band1": {
+        "threshold": 0.34346,
+        "threshold_driver": "wrong_material",
+        "loc_success": 48,
+        "loc_rate_pct": 66.7,
+        "loc_ci95_pct": [
+          55.2,
+          76.5
+        ],
+        "det_only_pct": 68.1,
+        "fa_blank": 0,
+        "fa_blank_pct": 0.0,
+        "fa_blank_ucl_pct": 3.1,
+        "fa_wrong_mat": 5,
+        "fa_wrong_mat_pct": 4.17,
+        "fa_wrong_mat_ucl_pct": 9.38
+      },
+      "split50": {
+        "threshold": 0.31568,
+        "threshold_driver": "wrong_material",
+        "loc_success": 56,
+        "loc_rate_pct": 77.8,
+        "loc_ci95_pct": [
+          66.9,
+          85.8
+        ],
+        "det_only_pct": 77.8,
+        "fa_blank": 0,
+        "fa_blank_pct": 0.0,
+        "fa_blank_ucl_pct": 3.1,
+        "fa_wrong_mat": 2,
+        "fa_wrong_mat_pct": 1.67,
+        "fa_wrong_mat_ucl_pct": 5.87
+      },
+      "split_minus_band1_loc_pp": 11.1
+    },
+    {
+      "condition": "C2_misreg_1p5bin",
+      "label": "C2: Misreg.\n(1.5 bins)",
+      "description": "Inter-band spatial misregistration (1.5 bins)",
+      "band1": {
+        "threshold": 0.34346,
+        "threshold_driver": "wrong_material",
+        "loc_success": 48,
+        "loc_rate_pct": 66.7,
+        "loc_ci95_pct": [
+          55.2,
+          76.5
+        ],
+        "det_only_pct": 68.1,
+        "fa_blank": 0,
+        "fa_blank_pct": 0.0,
+        "fa_blank_ucl_pct": 3.1,
+        "fa_wrong_mat": 5,
+        "fa_wrong_mat_pct": 4.17,
+        "fa_wrong_mat_ucl_pct": 9.38
+      },
+      "split50": {
+        "threshold": 0.33708,
+        "threshold_driver": "wrong_material",
+        "loc_success": 49,
+        "loc_rate_pct": 68.1,
+        "loc_ci95_pct": [
+          56.6,
+          77.7
+        ],
+        "det_only_pct": 70.8,
+        "fa_blank": 0,
+        "fa_blank_pct": 0.0,
+        "fa_blank_ucl_pct": 3.1,
+        "fa_wrong_mat": 1,
+        "fa_wrong_mat_pct": 0.83,
+        "fa_wrong_mat_ucl_pct": 4.57
+      },
+      "split_minus_band1_loc_pp": 1.4
+    },
+    {
+      "condition": "C3_blur_1p0bin",
+      "label": "C3: PSF Blur\n(sigma=1.0)",
+      "description": "Optical/detector PSF blur (sigma = 1.0 bin)",
+      "band1": {
+        "threshold": 0.31,
+        "threshold_driver": "wrong_material",
+        "loc_success": 27,
+        "loc_rate_pct": 37.5,
+        "loc_ci95_pct": [
+          27.2,
+          49.0
+        ],
+        "det_only_pct": 43.1,
+        "fa_blank": 0,
+        "fa_blank_pct": 0.0,
+        "fa_blank_ucl_pct": 3.1,
+        "fa_wrong_mat": 0,
+        "fa_wrong_mat_pct": 0.0,
+        "fa_wrong_mat_ucl_pct": 3.1
+      },
+      "split50": {
+        "threshold": 0.28918,
+        "threshold_driver": "blank",
+        "loc_success": 46,
+        "loc_rate_pct": 63.9,
+        "loc_ci95_pct": [
+          52.4,
+          74.0
+        ],
+        "det_only_pct": 66.7,
+        "fa_blank": 1,
+        "fa_blank_pct": 0.83,
+        "fa_blank_ucl_pct": 4.57,
+        "fa_wrong_mat": 3,
+        "fa_wrong_mat_pct": 2.5,
+        "fa_wrong_mat_ucl_pct": 7.09
+      },
+      "split_minus_band1_loc_pp": 26.4
+    },
+    {
+      "condition": "C4_polychromatic_unfilt_LED",
+      "label": "C4: Unfiltered\nLEDs (1-pt)",
+      "description": "Unfiltered WP710A10LZGCK/SEC-E + BPW34 on OG515/BG40 (1-pt cal)",
+      "band1": {
+        "threshold": 0.29215,
+        "threshold_driver": "wrong_material",
+        "loc_success": 72,
+        "loc_rate_pct": 100.0,
+        "loc_ci95_pct": [
+          94.9,
+          100.0
+        ],
+        "det_only_pct": 100.0,
+        "fa_blank": 4,
+        "fa_blank_pct": 3.33,
+        "fa_blank_ucl_pct": 8.26,
+        "fa_wrong_mat": 3,
+        "fa_wrong_mat_pct": 2.5,
+        "fa_wrong_mat_ucl_pct": 7.09
+      },
+      "split50": {
+        "threshold": 0.37492,
+        "threshold_driver": "blank",
+        "loc_success": 69,
+        "loc_rate_pct": 95.8,
+        "loc_ci95_pct": [
+          88.5,
+          98.6
+        ],
+        "det_only_pct": 95.8,
+        "fa_blank": 2,
+        "fa_blank_pct": 1.67,
+        "fa_blank_ucl_pct": 5.87,
+        "fa_wrong_mat": 1,
+        "fa_wrong_mat_pct": 0.83,
+        "fa_wrong_mat_ucl_pct": 4.57
+      },
+      "split_minus_band1_loc_pp": -4.2
+    },
+    {
+      "condition": "C5_traversing_photodiode",
+      "label": "C5: Traversing\nPhotodiode",
+      "description": "Sequential 24-bin traversing photodiode (same 60-unit budget)",
+      "band1": {
+        "threshold": 1.55737,
+        "threshold_driver": "wrong_material",
+        "loc_success": 0,
+        "loc_rate_pct": 0.0,
+        "loc_ci95_pct": [
+          0.0,
+          5.1
+        ],
+        "det_only_pct": 1.4,
+        "fa_blank": 2,
+        "fa_blank_pct": 1.67,
+        "fa_blank_ucl_pct": 5.87,
+        "fa_wrong_mat": 0,
+        "fa_wrong_mat_pct": 0.0,
+        "fa_wrong_mat_ucl_pct": 3.1
+      },
+      "split50": {
+        "threshold": 4.23251,
+        "threshold_driver": "blank",
+        "loc_success": 0,
+        "loc_rate_pct": 0.0,
+        "loc_ci95_pct": [
+          0.0,
+          5.1
+        ],
+        "det_only_pct": 1.4,
+        "fa_blank": 0,
+        "fa_blank_pct": 0.0,
+        "fa_blank_ucl_pct": 3.1,
+        "fa_wrong_mat": 0,
+        "fa_wrong_mat_pct": 0.0,
+        "fa_wrong_mat_ucl_pct": 3.1
+      },
+      "split_minus_band1_loc_pp": 0.0
+    },
+    {
+      "condition": "C6_interband_drift_4pct",
+      "label": "C6: Inter-Band\nDrift (+/-4%)",
+      "description": "Uncorrelated +/-4% residual flat/source drift between bands",
+      "band1": {
+        "threshold": 0.34346,
+        "threshold_driver": "wrong_material",
+        "loc_success": 48,
+        "loc_rate_pct": 66.7,
+        "loc_ci95_pct": [
+          55.2,
+          76.5
+        ],
+        "det_only_pct": 68.1,
+        "fa_blank": 0,
+        "fa_blank_pct": 0.0,
+        "fa_blank_ucl_pct": 3.1,
+        "fa_wrong_mat": 5,
+        "fa_wrong_mat_pct": 4.17,
+        "fa_wrong_mat_ucl_pct": 9.38
+      },
+      "split50": {
+        "threshold": 0.33836,
+        "threshold_driver": "wrong_material",
+        "loc_success": 45,
+        "loc_rate_pct": 62.5,
+        "loc_ci95_pct": [
+          51.0,
+          72.8
+        ],
+        "det_only_pct": 62.5,
+        "fa_blank": 1,
+        "fa_blank_pct": 0.83,
+        "fa_blank_ucl_pct": 4.57,
+        "fa_wrong_mat": 6,
+        "fa_wrong_mat_pct": 5.0,
+        "fa_wrong_mat_ucl_pct": 10.48
+      },
+      "split_minus_band1_loc_pp": -4.2
+    }
+  ]
+}

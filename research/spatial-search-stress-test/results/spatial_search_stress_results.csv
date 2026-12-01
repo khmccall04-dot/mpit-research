@@ -1,0 +1,8 @@
+condition,description,b1_loc_pct,b1_ci95_lo,b1_ci95_hi,split50_loc_pct,split50_ci95_lo,split50_ci95_hi,split_minus_b1_pp,b1_fa_blank_pct,b1_fa_wrong_pct,split50_fa_blank_pct,split50_fa_wrong_pct,split50_threshold_driver
+C0_ideal_baseline,"Idealized v0.1.8 baseline (narrowband, 24-bin simultaneous)",66.7,55.2,76.5,87.5,77.9,93.3,20.8,0.0,4.17,0.0,0.0,wrong_material
+C1_misreg_0p5bin,Inter-band spatial misregistration (0.5 bin),66.7,55.2,76.5,77.8,66.9,85.8,11.1,0.0,4.17,0.0,1.67,wrong_material
+C2_misreg_1p5bin,Inter-band spatial misregistration (1.5 bins),66.7,55.2,76.5,68.1,56.6,77.7,1.4,0.0,4.17,0.0,0.83,wrong_material
+C3_blur_1p0bin,Optical/detector PSF blur (sigma = 1.0 bin),37.5,27.2,49.0,63.9,52.4,74.0,26.4,0.0,0.0,0.83,2.5,blank
+C4_polychromatic_unfilt_LED,Unfiltered WP710A10LZGCK/SEC-E + BPW34 on OG515/BG40 (1-pt cal),100.0,94.9,100.0,95.8,88.5,98.6,-4.2,3.33,2.5,1.67,0.83,blank
+C5_traversing_photodiode,Sequential 24-bin traversing photodiode (same 60-unit budget),0.0,0.0,5.1,0.0,0.0,5.1,0.0,1.67,0.0,0.0,0.0,blank
+C6_interband_drift_4pct,Uncorrelated +/-4% residual flat/source drift between bands,66.7,55.2,76.5,62.5,51.0,72.8,-4.2,0.0,4.17,0.83,5.0,wrong_material
