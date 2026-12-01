@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from dataclasses import dataclass
 import json
 from pathlib import Path
 
@@ -74,13 +75,21 @@ def gain_average(phase, start, dwell, amplitude, period):
                for node, weight in zip(NODES, WEIGHTS)) / 2
 
 
-def sample_values(rng_seed, design, templates, detector, nominal, period, band_phase, amplitude, prep_sd, rho):
+@dataclass(frozen=True)
+class BandReads:
+    corrected: np.ndarray
+    start: np.ndarray
+    dwell: np.ndarray
+    is_sample: np.ndarray
+    invalid: np.ndarray
+
+
+def observe(rng_seed, design, templates, detector, nominal, period, band_phase, amplitude, prep_sd, rho):
     rng = np.random.default_rng(rng_seed)
     variation = prep_sd * (np.sqrt(rho)*design["session"] + np.sqrt(1-rho)*design["prep"])
     actual = nominal + variation * np.any(nominal != 0, axis=-1, keepdims=True)
-    exposures = {}
+    exposures = {arm: [] for arm in ARMS}
     for arm_index, (arm, bands) in enumerate(ARMS.items()):
-        attenuation, failed = [], []
         for band in bands:
             band_index = BANDS.index(band)
             first = templates[arm, 0][band]
@@ -101,14 +110,33 @@ def sample_values(rng_seed, design, templates, detector, nominal, period, band_p
             low = np.array([detector[band][str(t)]["raw_min"] for t in dwell])
             high = np.array([detector[band][str(t)]["raw_max"] for t in dwell])
             invalid = ((raw < low) | (raw > high)).any(axis=-1)
-            corrected = raw - dark
-            specimen = corrected[..., is_sample].sum(axis=-1)/dwell[is_sample].sum()
-            reference = corrected[..., ~is_sample].sum(axis=-1)/dwell[~is_sample].sum()
+            exposures[arm].append(BandReads(raw-dark, start, dwell, is_sample, invalid))
+    return exposures
+
+
+def reduce_observations(exposures, reference_rate=None):
+    """Reduce one shared set of detector draws, optionally substituting a reference estimator."""
+    result = {}
+    for arm, bands in exposures.items():
+        attenuation, failed = [], []
+        for band in bands:
+            sample = band.is_sample
+            specimen = band.corrected[..., sample].sum(axis=-1)/band.dwell[sample].sum()
+            if reference_rate is None:
+                reference = band.corrected[..., ~sample].sum(axis=-1)/band.dwell[~sample].sum()
+            else:
+                reference = reference_rate(band)
+            invalid = band.invalid.copy()
             invalid |= (specimen <= 0) | (reference <= 0)
             attenuation.append(np.log(np.where(invalid, 1., reference)) - np.log(np.where(invalid, 1., specimen)))
             failed.append(invalid)
-        exposures[arm] = (np.stack(attenuation, axis=-1), np.logical_or.reduce(failed))
-    return exposures
+        result[arm] = (np.stack(attenuation, axis=-1), np.logical_or.reduce(failed))
+    return result
+
+
+def sample_values(rng_seed, design, templates, detector, nominal, period, band_phase, amplitude, prep_sd, rho):
+    return reduce_observations(observe(rng_seed, design, templates, detector, nominal, period, band_phase,
+                                       amplitude, prep_sd, rho))
 
 
 def outcome(exposures, rules, indices, preparations):

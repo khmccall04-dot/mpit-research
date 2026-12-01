@@ -102,3 +102,5 @@ Overhead events are `insert`, `remove`, `switch`, `settle`, `readout`, and `idle
 The evidence label distinguishes software fixtures from measured acquisitions. The outcome summary covers one acquisition condition, so a failed split is inconclusive for a drift crossover.
 
 The [software sensitivity study](STRESS.md) replays the frozen synthetic rule under time-varying gain and correlated preparation errors, with both single-band controls and the same elapsed budget.
+
+The [equal-time bookend comparison](BOOKENDS.md) checks the symmetric bracket and compares pooled and time-interpolated rates on the same asymmetric simulated readings.
