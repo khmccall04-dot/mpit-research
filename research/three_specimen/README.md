@@ -2,6 +2,8 @@
 
 Core implementation for [issue #1](https://github.com/khmccall04-dot/mpit-research/issues/1). This is a synthetic, known-path transmission screen based on MPIT v0.1.8. Rotational geometry, scatter, LED spectra, and measured material calibration are outside the simulated input.
 
+[Held-out results and decision](RESULTS.md)
+
 ## Locked protocol
 
 | Specimen | Band 1 line attenuation | Band 2 line attenuation |

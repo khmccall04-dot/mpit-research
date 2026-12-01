@@ -1,0 +1,6 @@
+{
+  "audited_calibration_records": 107520,
+  "audited_holdout_trials": 122880,
+  "calibration_hash": "9db0b5365e19c2befd30a946e7c7db1a281329e55406ce2f5f909a1961d7b94e",
+  "holdout_raw_hash": "be7c5769ac2a768bcdf950a6276bfa87103b6a1ea91f904cd9a22ed5b793ca86"
+}

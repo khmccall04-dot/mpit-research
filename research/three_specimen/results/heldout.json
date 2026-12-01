@@ -1,0 +1,2036 @@
+{
+  "design_id": "mpit-three-specimen-v1",
+  "timestamp_utc": "2026-12-01T10:08:34.102690+00:00",
+  "phase": "held-out evaluation",
+  "evidence": "simulation",
+  "code_sha256": "9a257028aa0e666a265417ddd2ecbb89d93149af150a581d6fdbc6508892baf1",
+  "native_calibration_sha256": "f7421acbe966f3c4c69bbcaf70367dad6835438f3d1246d916169c083b25b84b",
+  "calibration_sha256": "9db0b5365e19c2befd30a946e7c7db1a281329e55406ce2f5f909a1961d7b94e",
+  "holdout_per_class": 1024,
+  "seed": 94561,
+  "cases": [
+    {
+      "setting": {
+        "name": "stable_500",
+        "rate": 500,
+        "drift": 0.0,
+        "band_2_rate_ratio": 1.0,
+        "amount_cv": 0.0,
+        "switch": 0.05,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 5,
+              "failed_readings": 0,
+              "rate": 0.0048828125,
+              "rate_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ],
+              "adverse_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 8,
+              "failed_readings": 0,
+              "rate": 0.0078125,
+              "rate_wilson95": [
+                0.0039639345168160835,
+                0.015340072585076319
+              ],
+              "adverse_wilson95": [
+                0.0039639345168160835,
+                0.015340072585076319
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 1,
+              "failed_readings": 0,
+              "rate": 0.0009765625,
+              "rate_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ],
+              "adverse_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 2,
+              "failed_readings": 0,
+              "rate": 0.001953125,
+              "rate_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ],
+              "adverse_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 12,
+              "failed_readings": 0,
+              "rate": 0.01171875,
+              "rate_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ],
+              "adverse_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 1,
+              "failed_readings": 0,
+              "rate": 0.0009765625,
+              "rate_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ],
+              "adverse_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 11,
+              "failed_readings": 0,
+              "rate": 0.0107421875,
+              "rate_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ],
+              "adverse_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 5,
+              "failed_readings": 0,
+              "rate": 0.0048828125,
+              "rate_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ],
+              "adverse_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 12,
+              "failed_readings": 0,
+              "rate": 0.01171875,
+              "rate_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ],
+              "adverse_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 1,
+              "failed_readings": 0,
+              "rate": 0.0009765625,
+              "rate_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ],
+              "adverse_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 3,
+              "failed_readings": 0,
+              "rate": 0.0029296875,
+              "rate_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ],
+              "adverse_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 1,
+              "failed_readings": 0,
+              "rate": 0.0009765625,
+              "rate_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ],
+              "adverse_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ]
+            }
+          },
+          "passes": false
+        }
+      },
+      "eligible": []
+    },
+    {
+      "setting": {
+        "name": "stable_2000",
+        "rate": 2000,
+        "drift": 0.0,
+        "band_2_rate_ratio": 1.0,
+        "amount_cv": 0.0,
+        "switch": 0.05,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 7,
+              "failed_readings": 0,
+              "rate": 0.0068359375,
+              "rate_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ],
+              "adverse_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 5,
+              "failed_readings": 0,
+              "rate": 0.0048828125,
+              "rate_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ],
+              "adverse_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 15,
+              "failed_readings": 0,
+              "rate": 0.0146484375,
+              "rate_wilson95": [
+                0.008896970926209183,
+                0.02402781385482361
+              ],
+              "adverse_wilson95": [
+                0.008896970926209183,
+                0.02402781385482361
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 10,
+              "failed_readings": 0,
+              "rate": 0.009765625,
+              "rate_wilson95": [
+                0.005313035304722443,
+                0.01788262256263864
+              ],
+              "adverse_wilson95": [
+                0.005313035304722443,
+                0.01788262256263864
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 6,
+              "failed_readings": 0,
+              "rate": 0.005859375,
+              "rate_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ],
+              "adverse_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 127,
+              "failed_readings": 0,
+              "rate": 0.1240234375,
+              "rate_wilson95": [
+                0.1052293027800275,
+                0.14562792486725146
+              ],
+              "adverse_wilson95": [
+                0.1052293027800275,
+                0.14562792486725146
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 1,
+              "failed_readings": 0,
+              "rate": 0.0009765625,
+              "rate_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ],
+              "adverse_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 15,
+              "failed_readings": 0,
+              "rate": 0.0146484375,
+              "rate_wilson95": [
+                0.008896970926209183,
+                0.02402781385482361
+              ],
+              "adverse_wilson95": [
+                0.008896970926209183,
+                0.02402781385482361
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 9,
+              "failed_readings": 0,
+              "rate": 0.0087890625,
+              "rate_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ],
+              "adverse_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ]
+            }
+          },
+          "passes": false
+        }
+      },
+      "eligible": []
+    },
+    {
+      "setting": {
+        "name": "stable_8000",
+        "rate": 8000,
+        "drift": 0.0,
+        "band_2_rate_ratio": 1.0,
+        "amount_cv": 0.0,
+        "switch": 0.05,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 3,
+              "failed_readings": 0,
+              "rate": 0.0029296875,
+              "rate_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ],
+              "adverse_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 3,
+              "failed_readings": 0,
+              "rate": 0.0029296875,
+              "rate_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ],
+              "adverse_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 9,
+              "failed_readings": 0,
+              "rate": 0.0087890625,
+              "rate_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ],
+              "adverse_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 9,
+              "failed_readings": 0,
+              "rate": 0.0087890625,
+              "rate_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ],
+              "adverse_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 6,
+              "failed_readings": 0,
+              "rate": 0.005859375,
+              "rate_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ],
+              "adverse_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 482,
+              "failed_readings": 0,
+              "rate": 0.470703125,
+              "rate_wilson95": [
+                0.44029778418850696,
+                0.5013274543294629
+              ],
+              "adverse_wilson95": [
+                0.44029778418850696,
+                0.5013274543294629
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 12,
+              "failed_readings": 0,
+              "rate": 0.01171875,
+              "rate_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ],
+              "adverse_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 1,
+              "failed_readings": 0,
+              "rate": 0.0009765625,
+              "rate_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ],
+              "adverse_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ]
+            }
+          },
+          "passes": false
+        }
+      },
+      "eligible": []
+    },
+    {
+      "setting": {
+        "name": "stable_20000",
+        "rate": 20000,
+        "drift": 0.0,
+        "band_2_rate_ratio": 1.0,
+        "amount_cv": 0.0,
+        "switch": 0.05,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 7,
+              "failed_readings": 0,
+              "rate": 0.0068359375,
+              "rate_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ],
+              "adverse_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 7,
+              "failed_readings": 0,
+              "rate": 0.0068359375,
+              "rate_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ],
+              "adverse_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 10,
+              "failed_readings": 0,
+              "rate": 0.009765625,
+              "rate_wilson95": [
+                0.005313035304722443,
+                0.01788262256263864
+              ],
+              "adverse_wilson95": [
+                0.005313035304722443,
+                0.01788262256263864
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 7,
+              "failed_readings": 0,
+              "rate": 0.0068359375,
+              "rate_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ],
+              "adverse_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 2,
+              "failed_readings": 0,
+              "rate": 0.001953125,
+              "rate_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ],
+              "adverse_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 921,
+              "failed_readings": 0,
+              "rate": 0.8994140625,
+              "rate_wilson95": [
+                0.8794728394507054,
+                0.91636974208764
+              ],
+              "adverse_wilson95": [
+                0.8794728394507054,
+                0.91636974208764
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 9,
+              "failed_readings": 0,
+              "rate": 0.0087890625,
+              "rate_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ],
+              "adverse_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 3,
+              "failed_readings": 0,
+              "rate": 0.0029296875,
+              "rate_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ],
+              "adverse_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ]
+            }
+          },
+          "passes": true
+        }
+      },
+      "eligible": [
+        "split_50_50"
+      ]
+    },
+    {
+      "setting": {
+        "name": "stable_40000",
+        "rate": 40000,
+        "drift": 0.0,
+        "band_2_rate_ratio": 1.0,
+        "amount_cv": 0.0,
+        "switch": 0.05,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 2,
+              "failed_readings": 0,
+              "rate": 0.001953125,
+              "rate_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ],
+              "adverse_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 1,
+              "failed_readings": 0,
+              "rate": 0.0009765625,
+              "rate_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ],
+              "adverse_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 6,
+              "failed_readings": 0,
+              "rate": 0.005859375,
+              "rate_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ],
+              "adverse_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 14,
+              "failed_readings": 0,
+              "rate": 0.013671875,
+              "rate_wilson95": [
+                0.008161286776036565,
+                0.02281767262226188
+              ],
+              "adverse_wilson95": [
+                0.008161286776036565,
+                0.02281767262226188
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 1020,
+              "failed_readings": 0,
+              "rate": 0.99609375,
+              "rate_wilson95": [
+                0.9899993755946205,
+                0.9984799188344246
+              ],
+              "adverse_wilson95": [
+                0.9899993755946205,
+                0.9984799188344246
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 4,
+              "failed_readings": 0,
+              "rate": 0.00390625,
+              "rate_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ],
+              "adverse_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": true
+        }
+      },
+      "eligible": [
+        "split_50_50"
+      ]
+    },
+    {
+      "setting": {
+        "name": "drift_20000",
+        "rate": 20000,
+        "drift": 0.008,
+        "band_2_rate_ratio": 1.0,
+        "amount_cv": 0.0,
+        "switch": 0.05,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 12,
+              "failed_readings": 0,
+              "rate": 0.01171875,
+              "rate_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ],
+              "adverse_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 5,
+              "failed_readings": 0,
+              "rate": 0.0048828125,
+              "rate_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ],
+              "adverse_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 9,
+              "failed_readings": 0,
+              "rate": 0.0087890625,
+              "rate_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ],
+              "adverse_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 11,
+              "failed_readings": 0,
+              "rate": 0.0107421875,
+              "rate_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ],
+              "adverse_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 698,
+              "failed_readings": 0,
+              "rate": 0.681640625,
+              "rate_wilson95": [
+                0.6524748774383041,
+                0.7094486437502833
+              ],
+              "adverse_wilson95": [
+                0.6524748774383041,
+                0.7094486437502833
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 9,
+              "failed_readings": 0,
+              "rate": 0.0087890625,
+              "rate_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ],
+              "adverse_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 2,
+              "failed_readings": 0,
+              "rate": 0.001953125,
+              "rate_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ],
+              "adverse_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ]
+            }
+          },
+          "passes": false
+        }
+      },
+      "eligible": []
+    },
+    {
+      "setting": {
+        "name": "drift_40000",
+        "rate": 40000,
+        "drift": 0.008,
+        "band_2_rate_ratio": 1.0,
+        "amount_cv": 0.0,
+        "switch": 0.05,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 5,
+              "failed_readings": 0,
+              "rate": 0.0048828125,
+              "rate_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ],
+              "adverse_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 6,
+              "failed_readings": 0,
+              "rate": 0.005859375,
+              "rate_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ],
+              "adverse_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 4,
+              "failed_readings": 0,
+              "rate": 0.00390625,
+              "rate_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ],
+              "adverse_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 11,
+              "failed_readings": 0,
+              "rate": 0.0107421875,
+              "rate_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ],
+              "adverse_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 18,
+              "failed_readings": 0,
+              "rate": 0.017578125,
+              "rate_wilson95": [
+                0.011147506606701729,
+                0.027614754322534085
+              ],
+              "adverse_wilson95": [
+                0.011147506606701729,
+                0.027614754322534085
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 903,
+              "failed_readings": 0,
+              "rate": 0.8818359375,
+              "rate_wilson95": [
+                0.860623034920459,
+                0.9001946897286682
+              ],
+              "adverse_wilson95": [
+                0.860623034920459,
+                0.9001946897286682
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 4,
+              "failed_readings": 0,
+              "rate": 0.00390625,
+              "rate_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ],
+              "adverse_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 1,
+              "failed_readings": 0,
+              "rate": 0.0009765625,
+              "rate_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ],
+              "adverse_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ]
+            }
+          },
+          "passes": true
+        }
+      },
+      "eligible": [
+        "split_50_50"
+      ]
+    },
+    {
+      "setting": {
+        "name": "dim_band_2_40000",
+        "rate": 40000,
+        "drift": 0.0,
+        "band_2_rate_ratio": 0.25,
+        "amount_cv": 0.0,
+        "switch": 0.05,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 6,
+              "failed_readings": 0,
+              "rate": 0.005859375,
+              "rate_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ],
+              "adverse_wilson95": [
+                0.002688088875029842,
+                0.01272426746139388
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 14,
+              "failed_readings": 0,
+              "rate": 0.013671875,
+              "rate_wilson95": [
+                0.008161286776036565,
+                0.02281767262226188
+              ],
+              "adverse_wilson95": [
+                0.008161286776036565,
+                0.02281767262226188
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 19,
+              "failed_readings": 0,
+              "rate": 0.0185546875,
+              "rate_wilson95": [
+                0.011910267656436976,
+                0.02879781865553318
+              ],
+              "adverse_wilson95": [
+                0.011910267656436976,
+                0.02879781865553318
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 18,
+              "failed_readings": 0,
+              "rate": 0.017578125,
+              "rate_wilson95": [
+                0.011147506606701729,
+                0.027614754322534085
+              ],
+              "adverse_wilson95": [
+                0.011147506606701729,
+                0.027614754322534085
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 8,
+              "failed_readings": 0,
+              "rate": 0.0078125,
+              "rate_wilson95": [
+                0.0039639345168160835,
+                0.015340072585076319
+              ],
+              "adverse_wilson95": [
+                0.0039639345168160835,
+                0.015340072585076319
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 1006,
+              "failed_readings": 0,
+              "rate": 0.982421875,
+              "rate_wilson95": [
+                0.972385245677466,
+                0.9888524933932983
+              ],
+              "adverse_wilson95": [
+                0.972385245677466,
+                0.9888524933932983
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 5,
+              "failed_readings": 0,
+              "rate": 0.0048828125,
+              "rate_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ],
+              "adverse_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": true
+        }
+      },
+      "eligible": [
+        "split_50_50"
+      ]
+    },
+    {
+      "setting": {
+        "name": "preparation_40000",
+        "rate": 40000,
+        "drift": 0.0,
+        "band_2_rate_ratio": 1.0,
+        "amount_cv": 0.05,
+        "switch": 0.05,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 12,
+              "failed_readings": 0,
+              "rate": 0.01171875,
+              "rate_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ],
+              "adverse_wilson95": [
+                0.0067161566035602565,
+                0.020371152029269507
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 11,
+              "failed_readings": 0,
+              "rate": 0.0107421875,
+              "rate_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ],
+              "adverse_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 3,
+              "failed_readings": 0,
+              "rate": 0.0029296875,
+              "rate_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ],
+              "adverse_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 3,
+              "failed_readings": 0,
+              "rate": 0.0029296875,
+              "rate_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ],
+              "adverse_wilson95": [
+                0.0009968475014902932,
+                0.008578032686730408
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 1012,
+              "failed_readings": 0,
+              "rate": 0.98828125,
+              "rate_wilson95": [
+                0.9796288479707306,
+                0.9932838433964398
+              ],
+              "adverse_wilson95": [
+                0.9796288479707306,
+                0.9932838433964398
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 7,
+              "failed_readings": 0,
+              "rate": 0.0068359375,
+              "rate_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ],
+              "adverse_wilson95": [
+                0.003315209271509724,
+                0.01404297244764834
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 1,
+              "failed_readings": 0,
+              "rate": 0.0009765625,
+              "rate_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ],
+              "adverse_wilson95": [
+                0.0001724080656205127,
+                0.005510821357131506
+              ]
+            }
+          },
+          "passes": true
+        }
+      },
+      "eligible": [
+        "split_50_50"
+      ]
+    },
+    {
+      "setting": {
+        "name": "slow_switch_40000",
+        "rate": 40000,
+        "drift": 0.0,
+        "band_2_rate_ratio": 1.0,
+        "amount_cv": 0.0,
+        "switch": 12,
+        "read_noise": 3.0,
+        "ceiling": 10000,
+        "frame_time": 0.02,
+        "insertion_time": 0.05,
+        "flat_fraction": 0.2
+      },
+      "arms": {
+        "band_1": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 4,
+              "failed_readings": 0,
+              "rate": 0.00390625,
+              "rate_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ],
+              "adverse_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 11,
+              "failed_readings": 0,
+              "rate": 0.0107421875,
+              "rate_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ],
+              "adverse_wilson95": [
+                0.006008712294577323,
+                0.019132770955518102
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "band_2": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 4,
+              "failed_readings": 0,
+              "rate": 0.00390625,
+              "rate_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ],
+              "adverse_wilson95": [
+                0.0015200811655754903,
+                0.01000062440537955
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 5,
+              "failed_readings": 0,
+              "rate": 0.0048828125,
+              "rate_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ],
+              "adverse_wilson95": [
+                0.0020873949741738243,
+                0.011379135979515557
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            }
+          },
+          "passes": false
+        },
+        "split_50_50": {
+          "outcomes": {
+            "A": {
+              "trials": 1024,
+              "correct_A": 1006,
+              "failed_readings": 0,
+              "rate": 0.982421875,
+              "rate_wilson95": [
+                0.972385245677466,
+                0.9888524933932983
+              ],
+              "adverse_wilson95": [
+                0.972385245677466,
+                0.9888524933932983
+              ]
+            },
+            "B_matches_band_1": {
+              "trials": 1024,
+              "false_A": 0,
+              "failed_readings": 0,
+              "rate": 0.0,
+              "rate_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ],
+              "adverse_wilson95": [
+                0.0,
+                0.0037374040400176777
+              ]
+            },
+            "B_matches_band_2": {
+              "trials": 1024,
+              "false_A": 9,
+              "failed_readings": 0,
+              "rate": 0.0087890625,
+              "rate_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ],
+              "adverse_wilson95": [
+                0.004630758161902825,
+                0.01661907432272392
+              ]
+            },
+            "blank": {
+              "trials": 1024,
+              "false_A": 2,
+              "failed_readings": 0,
+              "rate": 0.001953125,
+              "rate_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ],
+              "adverse_wilson95": [
+                0.0005357808273540998,
+                0.007093273978132259
+              ]
+            }
+          },
+          "passes": true
+        }
+      },
+      "eligible": [
+        "split_50_50"
+      ]
+    }
+  ],
+  "data_sha256": "be7c5769ac2a768bcdf950a6276bfa87103b6a1ea91f904cd9a22ed5b793ca86"
+}
