@@ -18,7 +18,7 @@ def _real_array(name, value):
 
 
 def calibrate_projections(sample, dark, open_beam, saturation_level):
-    """Return transmission, line integrals, and validity diagnostics for each ray."""
+    """Calibrate each ray. None selects an ideal detector without saturation."""
     sample = _real_array('sample', sample)
     dark = _real_array('dark', dark)
     open_beam = _real_array('open_beam', open_beam)
@@ -30,13 +30,16 @@ def calibrate_projections(sample, dark, open_beam, saturation_level):
                 or reference.shape[2] != detectors or reference.shape[3] not in (1, angles)):
             raise ValueError(f'{name} must match sample bands and detectors with one or all angles')
 
-    saturation_level = _real_array('saturation_level', saturation_level)
-    if (saturation_level.shape != (bands,) or not np.isfinite(saturation_level).all()
-            or np.any(saturation_level <= 0)):
-        raise ValueError('saturation_level must contain one finite positive threshold per band')
-    limits = saturation_level[:, None, None, None]
-    saturated = (np.any(sample >= limits, axis=1) | np.any(dark >= limits, axis=1)
-                 | np.any(open_beam >= limits, axis=1))
+    if saturation_level is None:
+        saturated = np.zeros((bands, detectors, angles), dtype=bool)
+    else:
+        saturation_level = _real_array('saturation_level', saturation_level)
+        if (saturation_level.shape != (bands,) or not np.isfinite(saturation_level).all()
+                or np.any(saturation_level <= 0)):
+            raise ValueError('saturation_level must contain one finite positive threshold per band')
+        limits = saturation_level[:, None, None, None]
+        saturated = (np.any(sample >= limits, axis=1) | np.any(dark >= limits, axis=1)
+                     | np.any(open_beam >= limits, axis=1))
 
     with np.errstate(invalid='ignore', over='ignore', under='ignore', divide='ignore'):
         dark_mean = np.mean(dark, axis=1, dtype=np.float64)
@@ -60,6 +63,7 @@ def calibrate_projections(sample, dark, open_beam, saturation_level):
         'saturated': saturated,
         'bad_reference': bad_reference,
         'bad_sample': bad_sample,
+        'zero_signal': numerator == 0,
         'invalid_ratio': invalid_ratio,
         'above_open_beam': valid & (transmission > 1),
     }

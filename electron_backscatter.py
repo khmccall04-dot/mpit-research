@@ -16,6 +16,8 @@ ENERGY_KEV = 20.0
 ATOMIC_NUMBERS = {'C': 6, 'Al': 13, 'Si': 14, 'Ti': 22, 'Fe': 26,
                   'Ni': 28, 'Cu': 29, 'W': 74, 'Au': 79}
 GOLD_REFERENCE = 'https://pml.nist.gov/PhysRefData/Handbook/Tables/goldtable1_a.htm'
+GOLD_ARCHIVE_MEMBER = 'Energy dependence (txt)/Au.txt'
+GOLD_ARCHIVE_MEMBER_SHA256 = 'f5aef58fb080a95ca3419cd076025ef4a8d00bbf96a07b9d37e4fd7298b3bc7b'
 BASELINE_REFERENCE = 'https://ntrs.nasa.gov/api/citations/19970037699/downloads/19970037699.pdf'
 
 
@@ -63,7 +65,8 @@ def run_electron_backscatter(source_directory, root='runs'):
     for symbol, atomic_number in ATOMIC_NUMBERS.items():
         path = source_directory / f'{symbol}.txt'
         header_z, digest, rows = read_energy_table(path)
-        if header_z != atomic_number and (symbol, header_z) != ('Au', 74):
+        if header_z != atomic_number and not (symbol == 'Au' and header_z == 74
+                                               and digest == GOLD_ARCHIVE_MEMBER_SHA256):
             raise ValueError(f'{path.name}: unexpected atomic number {header_z}')
 
         # The polynomial returns a fraction of the incident primary-electron count.
@@ -107,7 +110,8 @@ def run_electron_backscatter(source_directory, root='runs'):
                       'are unresolved. No statistical validation decision is assigned.',
         'source_metadata_corrections': [{
             'file': 'Au.txt', 'archive_atomic_number': elements['Au']['archive_header_atomic_number'],
-            'atomic_number_used': 79, 'reference': GOLD_REFERENCE,
+            'atomic_number_used': 79, 'reference': GOLD_REFERENCE, 'archive_member': GOLD_ARCHIVE_MEMBER,
+            'archive_member_sha256': GOLD_ARCHIVE_MEMBER_SHA256, 'archive_doi': ARCHIVE_DOI,
         }] if elements['Au']['archive_header_atomic_number'] != 79 else [],
         'observations': len(report_rows),
         'mean_error_pp': float(errors.mean()),

@@ -5,11 +5,16 @@ import json
 from pathlib import Path
 
 import numpy as np
-from skimage.transform import radon
+from scipy.ndimage import shift
+from scipy.optimize import minimize_scalar
+from skimage.transform import iradon_sart, radon
 
 from material_reconstruction import filtered_backprojection
 from published_optical_pilot import SCANS, ZIP_MD5
 from run_archive import file_sha256, save_array_run
+
+
+SCORE_BINS = slice(25, 665)
 
 
 def view_selections(holdout_offset):
@@ -26,6 +31,92 @@ def view_selections(holdout_offset):
             ])
     selections.append(('spread', available))
     return holdout, selections
+
+
+def _interpolate(training, train, holdout):
+    return np.stack([np.interp(holdout, train, row) for row in training])
+
+
+def estimate_parity_shift(training, train, angles):
+    """Fit odd-to-even detector translation from opposite-parity training brackets."""
+    train_angles = np.asarray(angles)[train]
+    pairs = [[], []]
+    for column, (index, angle) in enumerate(zip(train, train_angles, strict=True)):
+        opposite = (train % 2) != (index % 2)
+        left = np.flatnonzero(opposite & (train_angles < angle))
+        right = np.flatnonzero(opposite & (train_angles > angle))
+        if not left.size or not right.size:
+            continue
+        lo, hi = left[-1], right[0]
+        span = train_angles[hi] - train_angles[lo]
+        if span <= 16:
+            weight = (angle - train_angles[lo]) / span
+            reference = (1-weight)*training[:, lo] + weight*training[:, hi]
+            pairs[index % 2].append(training[:, column])
+            pairs[1-index % 2].append(reference)
+    count = len(pairs[0])
+    if count < 3:
+        return {'status': 'insufficient brackets', 'brackets': count, 'odd_to_even_bins': None}
+    even, odd = (np.stack(group, axis=1) for group in pairs)
+
+    def loss(delta):
+        shifted = shift(odd, (delta, 0), order=1, mode='nearest')
+        return float(np.mean((shifted[40:650] - even[40:650])**2))
+
+    grid = np.arange(-25, 26, dtype=float)
+    scores = np.array([loss(delta) for delta in grid])
+    best = int(np.argmin(scores))
+    if np.ptp(scores) <= 1e-14 * max(1, np.mean(even**2)):
+        return {'status': 'unidentifiable profile', 'brackets': count, 'odd_to_even_bins': None}
+    if best in (0, len(grid)-1):
+        return {'status': 'shift at search boundary', 'brackets': count, 'odd_to_even_bins': None}
+    target = grid[best]
+    solution = minimize_scalar(loss, bounds=(target-1.5, target+1.5), method='bounded')
+    if not solution.success or abs(solution.x) > 25:
+        return {'status': 'shift fit did not converge within support', 'brackets': count, 'odd_to_even_bins': None}
+    return {'status': 'ok', 'brackets': count, 'odd_to_even_bins': float(solution.x)}
+
+
+def _shift_odd(sinogram, indices, delta):
+    output = sinogram.copy()
+    odd = indices % 2 == 1
+    output[:, odd] = shift(output[:, odd], (delta, 0), order=1, mode='nearest')
+    return output
+
+
+def predict_aligned_views(training, train, holdout, angles):
+    """Align training profiles and return predictions to the measured detector frame."""
+    diagnostic = estimate_parity_shift(training, train, angles)
+    delta = diagnostic['odd_to_even_bins']
+    if delta is None:
+        return diagnostic, {}
+    aligned = _shift_odd(training, train, delta)
+    fbp = filtered_backprojection(aligned[None], angles[train], training.shape[0], filter_name='hamming')[0]
+    predictions = {'hamming_fbp_aligned': radon(fbp, theta=angles[holdout], circle=True, preserve_range=True),
+                   'angle_interpolation_aligned': _interpolate(aligned, train, holdout)}
+    return diagnostic, {name: _shift_odd(values, holdout, -delta) for name, values in predictions.items()}
+
+
+def predict_views(training, train, holdout, angles):
+    """Predict voltages using only the supplied training columns."""
+    fbp = filtered_backprojection(training[None], angles[train], training.shape[0], filter_name='hamming')[0]
+    sart = iradon_sart(training, theta=angles[train])
+    parity = np.empty((training.shape[0], len(holdout)))
+    for group in (0, 1):
+        source = train % 2 == group
+        targets = holdout % 2 == group
+        if not np.any(source):
+            raise ValueError('same-parity interpolation requires training views of both parities')
+        parity[:, targets] = _interpolate(training[:, source], train[source], holdout[targets])
+    return {'hamming_fbp': radon(fbp, theta=angles[holdout], circle=True, preserve_range=True),
+            'one_sart_iteration': radon(sart, theta=angles[holdout], circle=True, preserve_range=True),
+            'angle_interpolation': _interpolate(training, train, holdout),
+            'same_parity_interpolation': parity}
+
+
+def _summary(groups):
+    return {key: {'mean': float(np.mean(errors)), 'min': min(errors), 'max': max(errors)}
+            for key, errors in groups.items()}
 
 
 def run_optical_view_benchmark(replay_directory, root='runs'):
@@ -46,7 +137,9 @@ def run_optical_view_benchmark(replay_directory, root='runs'):
         raise ValueError('expected the finite 690-bin scan with nominal 0 to 178 degree views')
 
     trials = []
-    predictions = []
+    predictions = {}
+    aligned_predictions = {'hamming_fbp_aligned': [], 'angle_interpolation_aligned': []}
+    four_nearest_rmse = []
     for offset in range(5):
         holdout, selections = view_selections(offset)
         observed = signal[:, holdout]
@@ -54,32 +147,56 @@ def run_optical_view_benchmark(replay_directory, root='runs'):
         if rms_signal == 0:
             raise ValueError('held-out signal RMS must be positive')
         for strategy, train in selections:
-            image = filtered_backprojection(
-                signal[:, train][None], angles[train], signal.shape[0],
-                filter_name='hamming',
-            )[0]
-            predicted = radon(image, theta=angles[holdout], circle=True, preserve_range=True)
-            residual = predicted - observed
+            training = signal[:, train]
+            estimates = predict_views(training, train, holdout, angles)
+            alignment, adjusted = predict_aligned_views(training, train, holdout, angles)
+            scores = {method: float(np.sqrt(np.mean((predicted - observed)**2)) / rms_signal)
+                      for method, predicted in estimates.items()}
+            rms_interior = np.sqrt(np.mean(observed[SCORE_BINS]**2))
+            if rms_interior == 0:
+                raise ValueError('held-out interior signal RMS must be positive')
+            interior = {method: float(np.sqrt(np.mean((predicted[SCORE_BINS] - observed[SCORE_BINS])**2)) / rms_interior)
+                        for method, predicted in {**estimates, **adjusted}.items()}
             trials.append({
                 'holdout_offset': offset, 'strategy': strategy, 'training_view_count': len(train),
                 'train_indices': train.tolist(), 'holdout_indices': holdout.tolist(),
-                'heldout_relative_rmse': float(np.sqrt(np.mean(residual**2)) / rms_signal),
+                'heldout_relative_rmse': scores['hamming_fbp'],
+                'heldout_relative_rmse_by_method': scores,
+                'alignment': alignment,
+                'interior_relative_rmse_by_method': interior,
+                'aligned_relative_rmse_all_bins': {method: float(np.sqrt(np.mean((predicted-observed)**2)) / rms_signal)
+                                                   for method, predicted in adjusted.items()},
             })
-            predictions.append(predicted)
+            for method, predicted in estimates.items():
+                predictions.setdefault(method, []).append(predicted)
+            for method, values in aligned_predictions.items():
+                values.append(adjusted.get(method, np.full(observed.shape, np.nan)))
+            if len(train) == 72:
+                nearest = np.argsort(np.abs(train[:, None] - holdout), axis=0, kind='stable')[:4]
+                estimate = training[:, nearest].mean(axis=1)
+                four_nearest_rmse.append(float(np.sqrt(np.mean((estimate - observed)**2)) / rms_signal))
 
     grouped = {}
     for trial in trials:
         key = f"{trial['strategy']}_{trial['training_view_count']}"
-        grouped.setdefault(key, []).append(trial['heldout_relative_rmse'])
-    summary = {
-        key: {'mean': float(np.mean(errors)), 'min': min(errors), 'max': max(errors)}
-        for key, errors in grouped.items()
-    }
+        for method, error in trial['heldout_relative_rmse_by_method'].items():
+            grouped.setdefault(method, {}).setdefault(key, []).append(error)
+    method_summary = {method: _summary(groups) for method, groups in grouped.items()}
+    alignment_summary = {}
+    for key in grouped['hamming_fbp']:
+        subset = [trial for trial in trials if f"{trial['strategy']}_{trial['training_view_count']}" == key]
+        fitted = [trial for trial in subset if trial['alignment']['status'] == 'ok']
+        by_method = {}
+        for method in ('hamming_fbp', 'angle_interpolation'):
+            pairs = [[trial['interior_relative_rmse_by_method'][candidate] for candidate in (method, f'{method}_aligned')]
+                     for trial in fitted]
+            by_method[method] = (dict(zip(('uncorrected', 'aligned'), np.mean(pairs, axis=0).tolist())) if pairs else None)
+        alignment_summary[key] = {'fitted': len(fitted), 'total': len(subset), 'interior_paired_means': by_method}
 
     # The edges are detector positions, with no independently measured blank available.
     edges = np.concatenate([signal[:80], signal[-80:]], axis=0).mean(axis=0)
     report = {
-        'schema_version': 1,
+        'schema_version': 3,
         'timestamp_utc': datetime.now(timezone.utc).isoformat(),
         'benchmark': 'published_optical_view_selection',
         'dataset_doi': '10.5281/zenodo.23484086',
@@ -87,19 +204,31 @@ def run_optical_view_benchmark(replay_directory, root='runs'):
         'replay_manifest_sha256': file_sha256(manifest_path),
         'replay_data_sha256': replay_hash,
         'analysis_code_sha256': file_sha256(__file__),
-        'method': 'Exploratory five-fold comparison on one measured scan. Hold out every fifth '
-                  'view. Reconstruct from the selected remaining views using Hamming FBP and '
-                  'score the forward-projected signal on the held-out views. Relative RMSE is '
-                  'normalized by the observed held-out signal RMS.',
+        'method': 'Five-fold voltage prediction on one measured scan with Hamming FBP, one native SART '
+                  'iteration, ordinary angle interpolation and same-parity interpolation. Relative RMSE '
+                  'uses the observed held-out voltage RMS. Summaries give each trial equal weight.',
         'measurement_limits': 'The recording is one uncalibrated detector-voltage scan. '
                               'Angles are nominal. The comparison measures prediction of unseen '
                               'voltages in the same scan and gives no recovered material accuracy '
                               'or photon dose. Folds share measured views across trials.',
+        'sart_support': 'Forward-projected the native SART image with circle=True, as in the review. '
+                        'The library reports nonzero values outside its assumed circular support.',
         'outer_detector_mean_voltage_even_columns': float(edges[::2].mean()),
         'outer_detector_mean_voltage_odd_columns': float(edges[1::2].mean()),
-        'summary': summary,
+        'summary': method_summary['hamming_fbp'],
+        'summary_by_method': method_summary,
+        'alignment_summary': alignment_summary,
+        'alignment_method': 'Opposite-parity training brackets span at most 16 degrees. Fit on bins [40:650] '
+                            'from at least three brackets, score the original predictions and the inverse-shifted '
+                            'predictions on the same held-out bins [25:665]. A failed fit leaves aligned outputs unavailable.',
+        'alignment_score_bin_range': [SCORE_BINS.start, SCORE_BINS.stop],
+        'four_nearest_angle_control_72_views': {'fold_relative_rmse': four_nearest_rmse,
+                                               'mean_relative_rmse': float(np.mean(four_nearest_rmse))},
         'trials': trials,
     }
     arrays = {'recorded_signal': signal, 'angles_deg': angles,
-              'predicted_holdout_signal': np.stack(predictions)}
+              'predicted_holdout_signal': np.stack(predictions['hamming_fbp'])}
+    arrays.update({f'predicted_{method}': np.stack(values) for method, values in predictions.items()
+                   if method != 'hamming_fbp'})
+    arrays.update({f'predicted_{method}': np.stack(values) for method, values in aligned_predictions.items()})
     return save_array_run(Path(root) / 'optical_view_benchmark', 'predictions.npz', arrays, report)

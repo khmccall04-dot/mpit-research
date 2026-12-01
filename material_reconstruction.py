@@ -18,7 +18,8 @@ def filtered_backprojection(projections, angles_deg, output_size, *, filter_name
     ])
 
 
-def reconstruct_materials(attenuation, valid, angles_deg, coefficients_per_mm, detector_pitch_mm, *, ridge_strength=0.0):
+def reconstruct_materials(attenuation, valid, angles_deg, coefficients_per_mm, detector_pitch_mm, *,
+                          ridge_strength=0.0, clip_negative=True):
     attenuation = np.asarray(attenuation, dtype=np.float64)
     valid = np.asarray(valid)
     angles = np.asarray(angles_deg, dtype=np.float64)
@@ -62,7 +63,77 @@ def reconstruct_materials(attenuation, valid, angles_deg, coefficients_per_mm, d
     maps = filtered_backprojection(path_lengths_in_bins, angles, detectors)
     if not np.isfinite(maps).all():
         raise ValueError('material reconstruction produced nonfinite values')
-    return np.maximum(maps, 0)
+    return np.maximum(maps, 0) if clip_negative else maps
+
+
+def calibration_diagnostics(coefficients, ridge_strength, *, nominal=None, relative_uncertainty=0.001):
+    """Screen recovery under a stated relative operator-norm perturbation."""
+    matrix = np.asarray(coefficients, dtype=np.float64)
+    reference = matrix if nominal is None else np.asarray(nominal, dtype=np.float64)
+    if reference.shape != matrix.shape or not np.isfinite(reference).all() or np.any(reference < 0):
+        raise ValueError('nominal coefficients must match the working matrix in band and material order')
+    if not np.isfinite(relative_uncertainty) or relative_uncertainty < 0:
+        raise ValueError('relative calibration uncertainty must be finite and nonnegative')
+    singular = np.linalg.svd(matrix, compute_uv=False)
+    dual = matrix.shape[0] == 2
+    ratio = singular[-1] / singular[0] if singular[0] else 0.0
+    resolved = ratio > np.finfo(matrix.dtype).eps * max(matrix.shape)
+    condition = float(1 / ratio) if dual and resolved else None
+    amplification = condition * relative_uncertainty if condition is not None else None
+    weak_gain = float(ratio**2 / (ratio**2 + ridge_strength**2)) if dual and resolved else None
+    reference_sign = int(np.linalg.slogdet(reference)[0]) if dual else None
+    working_sign = int(np.linalg.slogdet(matrix)[0]) if dual else None
+    crossing = dual and reference_sign != 0 and working_sign != reference_sign
+    if condition is None or amplification >= 1 or crossing:
+        status = 'indeterminate'
+    elif amplification >= .1 or weak_gain < .9:
+        status = 'degraded'
+    else:
+        status = 'within stated screening tolerances'
+    return {'singular_values': singular.tolist(), 'condition_number': condition,
+            'relative_calibration_uncertainty': float(relative_uncertainty),
+            'condition_times_uncertainty': amplification, 'weak_mode_gain': weak_gain,
+            'nominal_determinant_sign': reference_sign, 'working_determinant_sign': working_sign,
+            'crosses_nominal_orientation': bool(crossing), 'recovery_status': status}
+
+
+def material_map_metrics(signed, clipped, truth=None, *, nominal=None):
+    """Report integral bias and contrast against independently supplied truth where available."""
+    weak_truth = None
+    if truth is not None and nominal is not None and len(nominal) == 2:
+        weak_direction = np.linalg.svd(nominal, full_matrices=False)[2][-1]
+        weak_truth = weak_direction @ truth.reshape(2, -1)
+        weak_truth -= np.mean(weak_truth)
+    result = {}
+    for name, maps in (('signed', signed), ('clipped', clipped)):
+        metrics = {'total_material': maps.sum(axis=(1, 2)).tolist(),
+                   'minimum': maps.min(axis=(1, 2)).tolist(), 'maximum': maps.max(axis=(1, 2)).tolist()}
+        if truth is not None:
+            foreground = truth > 0
+            blank = ~foreground.any(axis=0)
+            bias, leakage = [], []
+            for predicted, target, region in zip(maps, truth, foreground, strict=True):
+                bias.append(float(np.mean((predicted - target)[region])) if np.any(region) else None)
+                leakage.append(float(np.mean(np.abs(predicted[blank]))) if np.any(blank) else None)
+            expected = truth.sum(axis=(1, 2))
+            metrics.update(region_bias=bias, background_mean_absolute_leakage=leakage,
+                           truth_total_material=expected.tolist(),
+                           total_material_error=(maps.sum(axis=(1, 2)) - expected).tolist())
+            if weak_truth is not None and np.dot(weak_truth, weak_truth) > 0:
+                projected = weak_direction @ maps.reshape(2, -1)
+                metrics['weak_contrast_fraction'] = float(np.dot(projected, weak_truth) / np.dot(weak_truth, weak_truth))
+        result[name] = metrics
+    return result
+
+
+def reconstruction_errors(maps, truth):
+    """Report whole-map and material-region RMSE with independent truth masks."""
+    squared = (maps - truth)**2
+    foreground = truth > 0
+    return {'rmse': float(np.sqrt(squared.mean())),
+            'rmse_by_material': np.sqrt(squared.mean(axis=(1, 2))).tolist(),
+            'region_rmse_by_material': [float(np.sqrt(err[mask].mean())) if mask.any() else None
+                                        for err, mask in zip(squared, foreground, strict=True)]}
 
 
 def run_material_reconstruction(scan_path, material_path, root='runs', *, ridge_strength=0.0):
@@ -102,7 +173,15 @@ def run_material_reconstruction(scan_path, material_path, root='runs', *, ridge_
     if type(pitch) not in (int, float):
         raise ValueError('detector_pitch_mm must be a number')
     coefficients = np.asarray(calibration['attenuation_per_mm'], dtype=np.float64)
-    maps = reconstruct_materials(attenuation, valid, angles, coefficients, pitch, ridge_strength=ridge_strength)
+    uncertainty = calibration.get('relative_calibration_uncertainty', 0.001)
+    if type(uncertainty) not in (int, float):
+        raise ValueError('relative_calibration_uncertainty must be a number')
+    signed = reconstruct_materials(attenuation, valid, angles, coefficients, pitch, ridge_strength=ridge_strength,
+                                   clip_negative=False)
+    maps = np.maximum(signed, 0)
+    diagnostics = calibration_diagnostics(coefficients, ridge_strength,
+                                          nominal=calibration.get('nominal_attenuation_per_mm'),
+                                          relative_uncertainty=uncertainty)
     report = {
         'schema_version': 1,
         'timestamp_utc': datetime.now(timezone.utc).isoformat(),
@@ -114,6 +193,10 @@ def run_material_reconstruction(scan_path, material_path, root='runs', *, ridge_
         'reconstruction_code_sha256': file_sha256(__file__),
         'rank': int(np.linalg.matrix_rank(coefficients)),
         'condition_number': float(np.linalg.cond(coefficients)) if coefficients.shape[0] == 2 else None,
+        'calibration_diagnostics': diagnostics,
+        'uncertainty_basis': ('supplied relative operator-norm bound' if 'relative_calibration_uncertainty' in calibration
+                              else 'illustrative 0.1% relative operator-norm screen'),
+        'material_map_metrics': material_map_metrics(signed, maps),
         'map_axes': ['material', 'row', 'column'],
         'pixel_pitch_mm': pitch,
         'projection_inverse': 'ridge' if ridge_strength else 'minimum norm',
@@ -121,5 +204,5 @@ def run_material_reconstruction(scan_path, material_path, root='runs', *, ridge_
         'method': 'Projection unmixing, ramp filtered backprojection, and nonnegative clipping.',
         'next_step': 'Compare maps against independent phantom geometry at a documented acquisition budget.',
     }
-    arrays = dict(material_maps=maps, angles_deg=angles, wavelength_nm=wavelengths)
+    arrays = dict(material_maps=maps, signed_material_maps=signed, angles_deg=angles, wavelength_nm=wavelengths)
     return save_array_run(Path(root) / 'material_reconstruction', 'reconstruction.npz', arrays, report)

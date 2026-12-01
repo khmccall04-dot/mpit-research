@@ -7,19 +7,9 @@ import numpy as np
 import skimage
 
 from run_archive import file_sha256, save_array_run
-from spectral_sweep import (CALIBRATION_OFFSETS, CALIBRATION_PATTERN, NEAR_PARALLEL, PHOTON_BUDGETS,
-                            calibrated_acquisition_arms, score_acquisition_arm)
-
-
-PHANTOMS = {
-    'development_1': ((-10, -4, 9, 0), (11, 4, 7, 1), (2, 16, 4, 1)),
-    'development_2': ((-13, 12, 6, 0), (10, 10, 6, 1), (-8, -13, 7, 1), (14, -12, 5, 0)),
-    'holdout_1': ((-16, -8, 5, 0), (-3, 8, 8, 1), (14, -7, 9, 0)),
-    'holdout_2': ((-10, 8, 11, 1), (11, -8, 10, 0), (-13, -14, 5, 0)),
-}
-DEVELOPMENT_SEEDS = tuple(range(7001, 7007))
-HOLDOUT_SEEDS = tuple(range(8101, 8107))
-RIDGE_STRENGTHS = (0.0, 0.01, 0.02, 0.05, 0.10, 0.20)
+from regularization_design import (CALIBRATION_OFFSETS, CALIBRATION_PATTERN, DESIGN_ID, DEVELOPMENT_SEEDS,
+                                   HOLDOUT_SEEDS, PHANTOMS, PHOTON_BUDGETS, RIDGE_STRENGTHS, SPECTRA)
+from spectral_sweep import calibrated_acquisition_arms, score_acquisition_arm
 
 
 def _mean_error(records):
@@ -46,7 +36,10 @@ def _trials(phantoms, names, seeds, coefficients, split, spectrum_index, budget_
 
 
 def run_regularization_study(angles, phantoms, separated_coefficients, root='runs'):
-    spectra = {'well_separated': separated_coefficients, 'near_parallel': NEAR_PARALLEL}
+    if set(phantoms) != set(PHANTOMS) or not np.array_equal(separated_coefficients, SPECTRA['well_separated']):
+        raise ValueError(f'inputs differ from design {DESIGN_ID}')
+    spectra = {name: np.asarray(matrix) for name, matrix in SPECTRA.items()}
+    pattern = np.asarray(CALIBRATION_PATTERN)
     arrays = {'angles_deg': angles}
     selection = []
     development = []
@@ -61,7 +54,7 @@ def run_regularization_study(angles, phantoms, separated_coefficients, root='run
         weak_ratio = singular_values[-1] / singular_values[0]
         for budget_index, total in enumerate(PHOTON_BUDGETS):
             split = np.array([total // 2, total - total // 2])
-            calibration_matrices = {offset: coefficients * (1 + offset * CALIBRATION_PATTERN)
+            calibration_matrices = {offset: coefficients * (1 + offset * pattern)
                                     for offset in CALIBRATION_OFFSETS}
             candidate_errors = {strength: [] for strength in RIDGE_STRENGTHS}
             heldout_by_offset = {offset: [] for offset in CALIBRATION_OFFSETS}
@@ -75,7 +68,8 @@ def run_regularization_study(angles, phantoms, separated_coefficients, root='run
                     candidates = []
                     for strength in RIDGE_STRENGTHS:
                         score = score_acquisition_arm(dual_data, dual_budget, angles, estimated, truth,
-                                                      ridge_strength=strength)
+                                                      ridge_strength=strength, nominal=coefficients,
+                                                      relative_uncertainty=max(.001, abs(offset)))
                         candidate_errors[strength].append(score)
                         candidates.append(dict(score, ridge_strength=strength))
                     development.append(dict(context, phantom=name, seed=seed, calibration_offset=offset,
@@ -93,11 +87,16 @@ def run_regularization_study(angles, phantoms, separated_coefficients, root='run
             for name, seed, truth, arms in evaluation:
                 _, dual_budget, dual_data = arms['two_bands']
                 for offset, estimated in calibration_matrices.items():
-                    tested = {arm: score_acquisition_arm(calibrated, budget, angles, estimated[bands], truth)
+                    tested = {arm: score_acquisition_arm(calibrated, budget, angles, estimated[bands], truth,
+                                                        nominal=coefficients[bands],
+                                                        relative_uncertainty=max(.001, abs(offset)))
                               for arm, (bands, budget, calibrated) in arms.items()}
                     ridge = None if selected is None else score_acquisition_arm(
-                        dual_data, dual_budget, angles, estimated, truth, ridge_strength=selected)
-                    tested['selected_ridge'] = ridge or {'rmse': None, 'reason': 'no valid development candidate'}
+                        dual_data, dual_budget, angles, estimated, truth, ridge_strength=selected,
+                        nominal=coefficients, relative_uncertainty=max(.001, abs(offset)))
+                    tested['selected_ridge'] = ridge or {
+                        'rmse': None, 'rmse_by_material': None, 'status': 'skipped',
+                        'reason': 'no valid development candidate'}
                     heldout_by_offset[offset].append(tested)
                     holdout.append(dict(context, phantom=name, seed=seed, calibration_offset=offset,
                                         selected_strength=selected, results=tested))
@@ -108,21 +107,26 @@ def run_regularization_study(angles, phantoms, separated_coefficients, root='run
                                   'calibration_offset': offset, 'selected_strength': selected, 'mean_rmse': means})
 
     report = {
-        'schema_version': 1,
+        'schema_version': 2,
+        'design_id': DESIGN_ID,
         'timestamp_utc': datetime.now(timezone.utc).isoformat(),
         'scientific_status': 'synthetic holdout benchmark',
         'phantoms': PHANTOMS,
         'development_seeds': DEVELOPMENT_SEEDS,
         'holdout_seeds': HOLDOUT_SEEDS,
         'true_coefficients_per_pixel': {name: matrix.tolist() for name, matrix in spectra.items()},
-        'calibration_pattern': CALIBRATION_PATTERN.tolist(),
+        'calibration_pattern': pattern.tolist(),
         'ridge_definition': 'The absolute penalty parameter is the listed strength times the largest singular value.',
         'selection_rule': 'Minimize development mean dual-band map RMSE per spectrum and photon budget across all offsets. Select the lower strength on a tie.',
         'counts_axes': ['replicate', 'partition', 'band', 'detector', 'angle'],
         'count_pairing': 'Use partition 0 for the split budget and the sum of both partitions for each full-budget single band.',
+        'photon_model': 'fixed',
+        'incident_count_kind': 'realized fixed count',
+        'detector_mode': 'ideal without saturation',
         'software': {'numpy': np.__version__, 'scikit_image': skimage.__version__},
         'code_sha256': {name: file_sha256(Path(__file__).with_name(name)) for name in (
-            'mpit.py', 'spectral_sweep.py', 'regularization_study.py', 'material_reconstruction.py', 'projection_calibration.py')},
+            'mpit.py', 'spectral_sweep.py', 'regularization_study.py', 'regularization_design.py',
+            'material_reconstruction.py', 'projection_calibration.py', 'run_archive.py')},
         'selection': selection,
         'holdout_summaries': summaries,
         'development_trials': development,

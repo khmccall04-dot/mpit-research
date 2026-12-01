@@ -1,5 +1,5 @@
 """MPIT optical reconstruction and published-data benchmarks."""
-import argparse, json, hashlib, platform, sys, time
+import argparse, json, platform, sys
 from pathlib import Path
 from datetime import datetime, timezone
 import numpy as np
@@ -10,13 +10,17 @@ import skimage
 from slab_benchmark import run_glass_benchmark
 from electron_backscatter import run_electron_backscatter
 from projection_calibration import run_projection_calibration
-from material_reconstruction import filtered_backprojection, run_material_reconstruction
+from material_reconstruction import (calibration_diagnostics, filtered_backprojection, material_map_metrics,
+                                     reconstruct_materials, run_material_reconstruction)
 from published_optical_pilot import run_published_optical_pilot
 from optical_view_benchmark import run_optical_view_benchmark
+from reference_exposure_study import VIEWS as REFERENCE_STUDY_VIEWS, run_reference_exposure_study
+from regularization_design import SPLIT_PHANTOMS
 from regularization_study import PHANTOMS as STUDY_PHANTOMS, run_regularization_study
-from spectral_sweep import run_spectral_sweep
+from spectral_sweep import PHOTON_MODELS, run_spectral_sweep
+from run_archive import file_sha256, save_array_run
 
-VERSION='0.1.5'
+VERSION='0.1.8'
 # Illustrative attenuation coefficients per pixel, NOT measured material properties.
 MU=np.array([[.045,.015],[.020,.050]])
 N=64
@@ -57,6 +61,11 @@ def validate():
     pixel=np.stack([radon(z,theta=a,circle=True) for z in p2])
     rel=float(np.linalg.norm(pixel-exact)/np.linalg.norm(exact))
     checks['pixel_vs_continuous_projection']=bool(rel<.2)
+    theta = np.linspace(0, 180, 60, endpoint=False)
+    measured = np.einsum('bm,mda->bda', MU, chord_data(theta))
+    maps = reconstruct_materials(measured, np.ones_like(measured, dtype=bool), theta, MU, 1.0)
+    errors = np.linalg.norm((maps - p2).reshape(2, -1), axis=1) / np.linalg.norm(p2.reshape(2, -1), axis=1)
+    checks['production_asymmetric_material_maps'] = bool(np.all(errors < .35))
     return {'level':'software and analytical checks only; external experimental validation pending','passed':all(checks.values()),'checks':checks,'slab_mc':float(obs),'slab_analytic':float(expected),'slab_sigma':float(sigma),'projection_relative_error':rel}
 
 def reconstruct(proj,theta):
@@ -68,24 +77,38 @@ def run(angles=60, photons=20000, seed=42, root='runs'):
     if not audit['passed']:raise RuntimeError('Validation failed; run blocked: '+str(audit))
     theta=np.linspace(0,180,angles,endpoint=False); truth=phantom(); paths=chord_data(theta)
     ideal=np.einsum('wm,mia->wia',MU,paths); rng=np.random.default_rng(seed)
-    report={}; saved={}; stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ'); folder=Path(root)/stamp; folder.mkdir(parents=True)
+    report, saved = {}, {}
     for label,w in [('one_band',1),('two_bands',2)]:
         budget=np.array([photons] if w==1 else [photons//2,photons-photons//2])[:,None,None]
         p=np.exp(-ideal[:w]); detected=rng.binomial(budget,p)
         measured=-np.log(np.clip((detected+.5)/(budget+.5),1e-12,1))
-        unmixed=np.einsum('mw,wia->mia',np.linalg.pinv(MU[:w]),measured)
-        rec=np.maximum(reconstruct(unmixed,theta),0)
+        signed = reconstruct_materials(measured, np.ones_like(measured, dtype=bool), theta, MU[:w], 1.0,
+                                       clip_negative=False)
+        rec = np.maximum(signed, 0)
         err=float(np.sqrt(np.mean((rec-truth)**2)))
         # Evaluate in an independent, unmeasured set of angles with pixel forward operator.
         hold=np.array([13.7,47.3,101.1,154.6])+0.00001
         pred=np.stack([radon(z,theta=hold,circle=True) for z in rec]); actual=chord_data(hold)
         report[label]={'rmse':err,'heldout_material_path_relative_error':float(np.linalg.norm(pred-actual)/np.linalg.norm(actual)), 'photons_per_ray_total':int(photons),'rank':int(np.linalg.matrix_rank(MU[:w]))}
+        report[label]['material_map_metrics'] = material_map_metrics(signed, rec, truth, nominal=MU[:w])
+        report[label]['calibration_diagnostics'] = calibration_diagnostics(MU[:w], 0.0)
         saved[label+'_counts']=detected;saved[label+'_incident']=budget;saved[label+'_reconstruction']=rec
+        saved[label+'_signed_reconstruction'] = signed
         if np.any(detected<0) or np.any(detected>budget) or not np.isfinite(rec).all():raise RuntimeError('Run invariant failed')
-    np.savez_compressed(folder/'data.npz',truth=truth,angles=theta,analytic_paths=paths,attenuation=MU,**saved)
-    datahash=hashlib.sha256((folder/'data.npz').read_bytes()).hexdigest()
-    manifest={'version':VERSION,'timestamp_utc':stamp,'model':'synthetic 2D optical transmission; no scattering, refraction, real material constants or electron transport','seed':seed,'angles':angles,'photons_per_ray':photons,'software':{'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__,'scikit-image':skimage.__version__},'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'data_sha256':datahash,'validation':audit,'results':report,'scientific_status':'illustrative; not externally validated'}
-    (folder/'manifest.json').write_text(json.dumps(manifest,indent=2));return folder,manifest
+    modules = {name: file_sha256(Path(__file__).with_name(name))
+               for name in ('mpit.py', 'material_reconstruction.py', 'run_archive.py')}
+    manifest = {
+        'version': VERSION, 'timestamp_utc': datetime.now(timezone.utc).isoformat(),
+        'model': 'synthetic 2D optical transmission; no scattering, refraction, real material constants or electron transport',
+        'seed': seed, 'angles': angles, 'photons_per_ray': photons,
+        'photon_model': 'fixed', 'incident_count_kind': 'realized fixed count', 'detector_mode': 'ideal without saturation',
+        'software': {'python': platform.python_version(), 'numpy': np.__version__, 'scipy': scipy.__version__,
+                     'scikit-image': skimage.__version__},
+        'code_sha256': modules['mpit.py'], 'module_sha256': modules, 'validation': audit, 'results': report,
+        'scientific_status': 'illustrative; not externally validated',
+    }
+    arrays = dict(truth=truth, angles=theta, analytic_paths=paths, attenuation=MU, **saved)
+    return save_array_run(Path(root), 'data.npz', arrays, manifest)
 
 def gui():
     import tkinter as tk
@@ -156,21 +179,31 @@ if __name__=='__main__':
     p.add_argument('--ridge-strength', type=float, default=0.0, help='Optional dimensionless ridge strength for two-band reconstruction.')
     p.add_argument('--spectral-sweep', action='store_true', help='Compare synthetic acquisition arms at matched budgets.')
     p.add_argument('--regularization-study', action='store_true', help='Select and evaluate ridge on separate synthetic phantoms.')
+    p.add_argument('--reference-exposure-study', action='store_true',
+                   help='Compare optical reference cadences and band choices at matched elapsed time.')
     p.add_argument('--published-optical-pilot', type=Path, metavar='ZENODO.zip', help='Replay the published single-band optical CT baseline.')
     p.add_argument('--electron-backscatter', type=Path, metavar='DATA_DIRECTORY',
                    help='Compare 20 keV electron backscatter predictions with extracted Akbari energy tables.')
     p.add_argument('--optical-view-benchmark', type=Path, metavar='REPLAY_DIRECTORY',
                    help='Score angular coverage on held-out views of the published optical CT replay.')
     p.add_argument('--angles', type=int, default=60)
-    p.add_argument('--photons', type=int, default=20000)
+    p.add_argument('--photons', type=int, help='Fixed incident count for --demo (default 20000).')
+    p.add_argument('--photon-model', choices=PHOTON_MODELS, help='Photon model for --spectral-sweep (default fixed).')
+    p.add_argument('--detector-saturation', type=float, help='Finite saturation threshold for --spectral-sweep.')
     p.add_argument('--seed', type=int, default=42)
     a = p.parse_args()
+    if a.photons is not None and not a.demo:
+        p.error('--photons is supported only by --demo; the sweep and study use fixed design budgets')
+    if (a.photon_model is not None or a.detector_saturation is not None) and not a.spectral_sweep:
+        p.error('--photon-model and --detector-saturation require --spectral-sweep')
     if (a.reconstruct_projections is None) != (a.material_calibration is None):
         p.error('--reconstruct-projections and --material-calibration must be supplied together')
     if a.ridge_strength != 0 and a.reconstruct_projections is None:
         p.error('--ridge-strength requires --reconstruct-projections')
+    if a.reference_exposure_study and (a.angles != REFERENCE_STUDY_VIEWS or a.seed != 42):
+        p.error('--reference-exposure-study uses a fixed 60-view design and a fixed seed grid')
     analysis_modes = (a.reconstruct_projections is not None, a.spectral_sweep,
-                      a.regularization_study, a.published_optical_pilot is not None,
+                      a.regularization_study, a.reference_exposure_study, a.published_optical_pilot is not None,
                       a.electron_backscatter is not None, a.optical_view_benchmark is not None)
     if any(analysis_modes):
         if sum((*analysis_modes, a.calibrate_projections is not None, a.glass_benchmark, a.demo, a.validate)) != 1:
@@ -195,10 +228,17 @@ if __name__=='__main__':
                     phantoms = {name: (chord_data(theta, disks=disks), phantom(disks=disks))
                                 for name, disks in STUDY_PHANTOMS.items()}
                     path, report = run_regularization_study(theta, phantoms, MU)
+                elif a.reference_exposure_study:
+                    phantoms = {name: (chord_data(theta, disks=STUDY_PHANTOMS[name]), phantom(disks=STUDY_PHANTOMS[name]))
+                                for name in SPLIT_PHANTOMS['holdout']}
+                    path, report = run_reference_exposure_study(phantoms)
+                    report = {key: report[key] for key in ('design_id', 'data_sha256', 'scientific_status')}
                 else:
                     if a.seed < 0:
                         p.error('the sweep requires a nonnegative seed')
-                    path, report = run_spectral_sweep(theta, chord_data(theta), phantom(), MU, seed=a.seed)
+                    path, report = run_spectral_sweep(theta, chord_data(theta), phantom(), MU, seed=a.seed,
+                                                      photon_model=a.photon_model or 'fixed',
+                                                      saturation_level=a.detector_saturation)
                 report = {key: value for key, value in report.items()
                           if key not in ('trials', 'development_trials', 'holdout_trials')}
         except (OSError, TypeError, ValueError) as error:
@@ -223,5 +263,5 @@ if __name__=='__main__':
     elif a.validate:
         v=validate();print(json.dumps(v,indent=2));sys.exit(0 if v['passed'] else 1)
     elif a.demo:
-        f,m=run(a.angles,a.photons,a.seed);print(f);print(json.dumps(m,indent=2))
+        f,m=run(a.angles,20000 if a.photons is None else a.photons,a.seed);print(f);print(json.dumps(m,indent=2))
     else:gui()
