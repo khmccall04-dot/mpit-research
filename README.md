@@ -96,6 +96,8 @@ The benchmark also estimates an odd-to-even translation from training brackets, 
 
 The separate [unknown-location spatial search](research/spatial-search/DECISION.md) tests equal-time detection and localization with material and blank controls. Its pinned solver snapshot, trial-level results and scoring scripts are preserved with the study.
 
+The [timed direct-transmission pilot](research/timed_transmission/README.md) validates raw acquisition ledgers, freezes a calibration-only decision rule, and scores two single-band controls and the split on equal elapsed time. The CLI can replay passing and failing synthetic studies.
+
 ## Published electron backscatter benchmark
 
 Download and extract `Energy dependence (txt).rar` from [Akbari's reference dataset](https://doi.org/10.5281/zenodo.7810951). Run `python mpit.py --electron-backscatter "Energy dependence (txt)"` with the path to the extracted folder. MPIT compares Reuter's empirical 20 keV prediction with published normal-incidence bulk measurements for C, Al, Si, Ti, Fe, Ni, Cu, W and Au. Outputs preserve source lines, reference numbers, file hashes, and errors in percentage points. The correction from 74 to 79 applies only to the verified published `Au.txt` member, whose SHA-256 and archive DOI are recorded.
