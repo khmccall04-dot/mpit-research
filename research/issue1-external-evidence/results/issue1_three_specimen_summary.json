@@ -1,0 +1,396 @@
+{
+  "issue_url": "https://github.com/khmccall04-dot/mpit-research/issues/1",
+  "dataset_doi": "10.5281/zenodo.5713544",
+  "lake2021_three_specimen_results": [
+    {
+      "window": "visible_400_730nm",
+      "system": "Soil1_vs_Soil4_63-125",
+      "lam1_nm": 500.0,
+      "lam2_nm": 710.0,
+      "cond_2band": 54.55,
+      "match_closeness": {
+        "A_conc_mgL": 600.0,
+        "B1_conc_mgL": 800.0,
+        "B2_conc_mgL": 800.0,
+        "band1_diff_B1_minus_A": 0.5415,
+        "band1_repeat_sd_A": 0.1709,
+        "band1_match_in_sigmas": 3.17,
+        "band2_diff_B2_minus_A": 0.9757,
+        "band2_repeat_sd_A": 0.1897,
+        "band2_match_in_sigmas": 5.14
+      },
+      "specimen_results": [
+        {
+          "window": "visible_400_730nm",
+          "system": "Soil1_vs_Soil4_63-125",
+          "specimen_role": "A_target",
+          "label": "Soil_1_(63-125)_600mgL",
+          "conc_mgL": 600.0,
+          "lam1_nm": 500.0,
+          "lam2_nm": 710.0,
+          "cond_2band": 54.55,
+          "abs_band1_4scan": 7.4992,
+          "abs_band2_4scan": 7.2,
+          "cA_band1_4scan": 573.8,
+          "cA_band2_4scan": 577.8,
+          "cA_2band_split_mean": 522.8,
+          "cB_2band_split_mean": 66.8,
+          "cA_2band_split_sd": 186.7,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 0.833,
+          "callA_2band_retro_4p4": 1
+        },
+        {
+          "window": "visible_400_730nm",
+          "system": "Soil1_vs_Soil4_63-125",
+          "specimen_role": "B1_band1_confuser",
+          "label": "Soil_4_(63-125)_800mgL",
+          "conc_mgL": 800.0,
+          "lam1_nm": 500.0,
+          "lam2_nm": 710.0,
+          "cond_2band": 54.55,
+          "abs_band1_4scan": 8.0407,
+          "abs_band2_4scan": 8.1758,
+          "cA_band1_4scan": 615.2,
+          "cA_band2_4scan": 656.1,
+          "cA_2band_split_mean": 93.0,
+          "cB_2band_split_mean": 683.7,
+          "cA_2band_split_sd": 187.7,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 0.167,
+          "callA_2band_retro_4p4": 0
+        },
+        {
+          "window": "visible_400_730nm",
+          "system": "Soil1_vs_Soil4_63-125",
+          "specimen_role": "B2_band2_confuser",
+          "label": "Soil_4_(63-125)_800mgL",
+          "conc_mgL": 800.0,
+          "lam1_nm": 500.0,
+          "lam2_nm": 710.0,
+          "cond_2band": 54.55,
+          "abs_band1_4scan": 8.0407,
+          "abs_band2_4scan": 8.1758,
+          "cA_band1_4scan": 615.2,
+          "cA_band2_4scan": 656.1,
+          "cA_2band_split_mean": 93.0,
+          "cB_2band_split_mean": 683.7,
+          "cA_2band_split_sd": 187.7,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 0.167,
+          "callA_2band_retro_4p4": 0
+        }
+      ],
+      "blank_false_alarm_rate_42_blanks": {
+        "band1_4scan": 0.0,
+        "band2_4scan": 0.0,
+        "twoband_2plus2_split": 0.0794,
+        "twoband_4plus4_retro": 0.0476
+      }
+    },
+    {
+      "window": "visible_400_730nm",
+      "system": "Soil1_vs_Soil2_32-63",
+      "lam1_nm": 400.0,
+      "lam2_nm": 670.0,
+      "cond_2band": 90.64,
+      "match_closeness": {
+        "A_conc_mgL": 600.0,
+        "B1_conc_mgL": 600.0,
+        "B2_conc_mgL": 600.0,
+        "band1_diff_B1_minus_A": 3.035,
+        "band1_repeat_sd_A": 0.2,
+        "band1_match_in_sigmas": 15.18,
+        "band2_diff_B2_minus_A": 2.1014,
+        "band2_repeat_sd_A": 0.2041,
+        "band2_match_in_sigmas": 10.3
+      },
+      "specimen_results": [
+        {
+          "window": "visible_400_730nm",
+          "system": "Soil1_vs_Soil2_32-63",
+          "specimen_role": "A_target",
+          "label": "Soil_1_(32-63)_600mgL",
+          "conc_mgL": 600.0,
+          "lam1_nm": 400.0,
+          "lam2_nm": 670.0,
+          "cond_2band": 90.64,
+          "abs_band1_4scan": 16.7633,
+          "abs_band2_4scan": 16.6601,
+          "cA_band1_4scan": 582.1,
+          "cA_band2_4scan": 585.3,
+          "cA_2band_split_mean": 656.3,
+          "cB_2band_split_mean": -63.5,
+          "cA_2band_split_sd": 158.4,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 1.0,
+          "callA_2band_retro_4p4": 1
+        },
+        {
+          "window": "visible_400_730nm",
+          "system": "Soil1_vs_Soil2_32-63",
+          "specimen_role": "B1_band1_confuser",
+          "label": "Soil_2_(32-63)_600mgL",
+          "conc_mgL": 600.0,
+          "lam1_nm": 400.0,
+          "lam2_nm": 670.0,
+          "cond_2band": 90.64,
+          "abs_band1_4scan": 19.7983,
+          "abs_band2_4scan": 18.7616,
+          "cA_band1_4scan": 687.5,
+          "cA_band2_4scan": 659.1,
+          "cA_2band_split_mean": 37.4,
+          "cB_2band_split_mean": 556.6,
+          "cA_2band_split_sd": 185.1,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 0.0,
+          "callA_2band_retro_4p4": 0
+        },
+        {
+          "window": "visible_400_730nm",
+          "system": "Soil1_vs_Soil2_32-63",
+          "specimen_role": "B2_band2_confuser",
+          "label": "Soil_2_(32-63)_600mgL",
+          "conc_mgL": 600.0,
+          "lam1_nm": 400.0,
+          "lam2_nm": 670.0,
+          "cond_2band": 90.64,
+          "abs_band1_4scan": 19.7983,
+          "abs_band2_4scan": 18.7616,
+          "cA_band1_4scan": 687.5,
+          "cA_band2_4scan": 659.1,
+          "cA_2band_split_mean": 37.4,
+          "cB_2band_split_mean": 556.6,
+          "cA_2band_split_sd": 185.1,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 0.0,
+          "callA_2band_retro_4p4": 0
+        }
+      ],
+      "blank_false_alarm_rate_42_blanks": {
+        "band1_4scan": 0.0,
+        "band2_4scan": 0.0,
+        "twoband_2plus2_split": 0.0873,
+        "twoband_4plus4_retro": 0.0714
+      }
+    },
+    {
+      "window": "full_uvvis_200_730nm",
+      "system": "Soil1_vs_Soil4_63-125",
+      "lam1_nm": 205.0,
+      "lam2_nm": 500.0,
+      "cond_2band": 18.63,
+      "match_closeness": {
+        "A_conc_mgL": 600.0,
+        "B1_conc_mgL": 600.0,
+        "B2_conc_mgL": 800.0,
+        "band1_diff_B1_minus_A": -0.1783,
+        "band1_repeat_sd_A": 0.1514,
+        "band1_match_in_sigmas": 1.18,
+        "band2_diff_B2_minus_A": 0.5415,
+        "band2_repeat_sd_A": 0.1709,
+        "band2_match_in_sigmas": 3.17
+      },
+      "specimen_results": [
+        {
+          "window": "full_uvvis_200_730nm",
+          "system": "Soil1_vs_Soil4_63-125",
+          "specimen_role": "A_target",
+          "label": "Soil_1_(63-125)_600mgL",
+          "conc_mgL": 600.0,
+          "lam1_nm": 205.0,
+          "lam2_nm": 500.0,
+          "cond_2band": 18.63,
+          "abs_band1_4scan": 7.6161,
+          "abs_band2_4scan": 7.4992,
+          "cA_band1_4scan": 566.3,
+          "cA_band2_4scan": 573.8,
+          "cA_2band_split_mean": 604.5,
+          "cB_2band_split_mean": -40.2,
+          "cA_2band_split_sd": 55.5,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 1.0,
+          "callA_2band_retro_4p4": 1
+        },
+        {
+          "window": "full_uvvis_200_730nm",
+          "system": "Soil1_vs_Soil4_63-125",
+          "specimen_role": "B1_band1_confuser",
+          "label": "Soil_4_(63-125)_600mgL",
+          "conc_mgL": 600.0,
+          "lam1_nm": 205.0,
+          "lam2_nm": 500.0,
+          "cond_2band": 18.63,
+          "abs_band1_4scan": 7.4378,
+          "abs_band2_4scan": 5.8317,
+          "cA_band1_4scan": 553.0,
+          "cA_band2_4scan": 446.2,
+          "cA_2band_split_mean": 10.6,
+          "cB_2band_split_mean": 570.3,
+          "cA_2band_split_sd": 51.9,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 0.0,
+          "callA_2band_retro_4p4": 0
+        },
+        {
+          "window": "full_uvvis_200_730nm",
+          "system": "Soil1_vs_Soil4_63-125",
+          "specimen_role": "B2_band2_confuser",
+          "label": "Soil_4_(63-125)_800mgL",
+          "conc_mgL": 800.0,
+          "lam1_nm": 205.0,
+          "lam2_nm": 500.0,
+          "cond_2band": 18.63,
+          "abs_band1_4scan": 10.3669,
+          "abs_band2_4scan": 8.0407,
+          "cA_band1_4scan": 770.8,
+          "cA_band2_4scan": 615.2,
+          "cA_2band_split_mean": -19.3,
+          "cB_2band_split_mean": 830.6,
+          "cA_2band_split_sd": 60.5,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 0.0,
+          "callA_2band_retro_4p4": 0
+        }
+      ],
+      "blank_false_alarm_rate_42_blanks": {
+        "band1_4scan": 0.0714,
+        "band2_4scan": 0.0,
+        "twoband_2plus2_split": 0.2857,
+        "twoband_4plus4_retro": 0.2857
+      }
+    },
+    {
+      "window": "full_uvvis_200_730nm",
+      "system": "Soil1_vs_Soil2_32-63",
+      "lam1_nm": 215.0,
+      "lam2_nm": 670.0,
+      "cond_2band": 66.47,
+      "match_closeness": {
+        "A_conc_mgL": 600.0,
+        "B1_conc_mgL": 600.0,
+        "B2_conc_mgL": 600.0,
+        "band1_diff_B1_minus_A": 3.3314,
+        "band1_repeat_sd_A": 0.2081,
+        "band1_match_in_sigmas": 16.01,
+        "band2_diff_B2_minus_A": 2.1014,
+        "band2_repeat_sd_A": 0.2041,
+        "band2_match_in_sigmas": 10.3
+      },
+      "specimen_results": [
+        {
+          "window": "full_uvvis_200_730nm",
+          "system": "Soil1_vs_Soil2_32-63",
+          "specimen_role": "A_target",
+          "label": "Soil_1_(32-63)_600mgL",
+          "conc_mgL": 600.0,
+          "lam1_nm": 215.0,
+          "lam2_nm": 670.0,
+          "cond_2band": 66.47,
+          "abs_band1_4scan": 16.2538,
+          "abs_band2_4scan": 16.6601,
+          "cA_band1_4scan": 578.6,
+          "cA_band2_4scan": 585.3,
+          "cA_2band_split_mean": 691.6,
+          "cB_2band_split_mean": -95.1,
+          "cA_2band_split_sd": 119.8,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 1.0,
+          "callA_2band_retro_4p4": 1
+        },
+        {
+          "window": "full_uvvis_200_730nm",
+          "system": "Soil1_vs_Soil2_32-63",
+          "specimen_role": "B1_band1_confuser",
+          "label": "Soil_2_(32-63)_600mgL",
+          "conc_mgL": 600.0,
+          "lam1_nm": 215.0,
+          "lam2_nm": 670.0,
+          "cond_2band": 66.47,
+          "abs_band1_4scan": 19.5851,
+          "abs_band2_4scan": 18.7616,
+          "cA_band1_4scan": 697.2,
+          "cA_band2_4scan": 659.1,
+          "cA_2band_split_mean": 51.2,
+          "cB_2band_split_mean": 544.3,
+          "cA_2band_split_sd": 136.2,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 0.0,
+          "callA_2band_retro_4p4": 0
+        },
+        {
+          "window": "full_uvvis_200_730nm",
+          "system": "Soil1_vs_Soil2_32-63",
+          "specimen_role": "B2_band2_confuser",
+          "label": "Soil_2_(32-63)_600mgL",
+          "conc_mgL": 600.0,
+          "lam1_nm": 215.0,
+          "lam2_nm": 670.0,
+          "cond_2band": 66.47,
+          "abs_band1_4scan": 19.5851,
+          "abs_band2_4scan": 18.7616,
+          "cA_band1_4scan": 697.2,
+          "cA_band2_4scan": 659.1,
+          "cA_2band_split_mean": 51.2,
+          "cB_2band_split_mean": 544.3,
+          "cA_2band_split_sd": 136.2,
+          "callA_band1_4scan": 1,
+          "callA_band2_4scan": 1,
+          "callA_2band_split_rate": 0.0,
+          "callA_2band_retro_4p4": 0
+        }
+      ],
+      "blank_false_alarm_rate_42_blanks": {
+        "band1_4scan": 0.0,
+        "band2_4scan": 0.0,
+        "twoband_2plus2_split": 0.3095,
+        "twoband_4plus4_retro": 0.3095
+      }
+    }
+  ],
+  "bg40_og515_bench_recipes": {
+    "Config_A_unfiltered_515_630": {
+      "BG40_2mm_OD_green_red": [
+        0.0522,
+        1.0911
+      ],
+      "OG515_1mm_OD_green_red": [
+        0.2965,
+        0.0047
+      ],
+      "OG515_2mm_OD_green_red": [
+        0.4901,
+        0.0095
+      ],
+      "OG515_mm_matching_BG40_2mm_in_green": 0.14,
+      "note": "OG515 is nearly transparent at 630 nm (OD ~0.002/mm), so OG515 can match BG40 in green (Band 1) cleanly, whereas a red-band confuser requires a second absorber with non-zero 630 nm absorption (e.g. ND filter or blue/cyan dye)."
+    },
+    "Config_B1a_510nm_filtered_630": {
+      "BG40_2mm_OD_green_red": [
+        0.0384,
+        1.0911
+      ],
+      "OG515_1mm_OD_green_red": [
+        0.3683,
+        0.0047
+      ],
+      "OG515_2mm_OD_green_red": [
+        0.728,
+        0.0095
+      ],
+      "OG515_mm_matching_BG40_2mm_in_green": 0.1,
+      "note": "OG515 is nearly transparent at 630 nm (OD ~0.002/mm), so OG515 can match BG40 in green (Band 1) cleanly, whereas a red-band confuser requires a second absorber with non-zero 630 nm absorption (e.g. ND filter or blue/cyan dye)."
+    }
+  }
+}

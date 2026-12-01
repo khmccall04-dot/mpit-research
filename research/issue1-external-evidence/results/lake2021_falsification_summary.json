@@ -1,0 +1,397 @@
+{
+  "dataset": {
+    "citation": "Lake et al. (2021), Journal of Soils and Sediments, doi:10.1007/s11368-021-03107-6",
+    "zenodo_doi": "10.5281/zenodo.5713544",
+    "zenodo_url": "https://zenodo.org/records/5713544",
+    "license": "CC-BY-NC-4.0 (noted in workbook header; Zenodo metadata lists cc-by-4.0)",
+    "files_used": {
+      "SPECTRAS_absorbance data_raw.xlsx": {
+        "sha256": "8d843a109bee3ad249021fcb6bf992cbe8bdd423f981fbacdf67c19c8dbf158f",
+        "url": "https://zenodo.org/api/records/5713544/files/SPECTRAS_absorbance%20data_raw.xlsx/content"
+      },
+      "Measured concentrations.xlsx": {
+        "sha256": "d3ea263399c95a21703e52b446e1b00f86f3260e60e2db8b3f7b83bcec7390e8",
+        "url": "https://zenodo.org/api/records/5713544/files/Measured%20concentrations.xlsx/content"
+      }
+    }
+  },
+  "systems_evaluated": [
+    {
+      "window": "visible_400_730nm",
+      "soil_pair": "Soil1_Soil2",
+      "grain_um": "32-63",
+      "n_mixtures": 20,
+      "cos_sim_pure_spectra": 0.99994,
+      "lam1_nm": 400.0,
+      "lam2_nm": 670.0,
+      "cond_2band": 91.88,
+      "methods": {
+        "band1_4scan": {
+          "rmse_soilA_mgL": 426.71,
+          "rmse_soilB_mgL": 282.43,
+          "bias_soilA_mgL": 299.47,
+          "bias_soilB_mgL": 216.43,
+          "dominant_material_id_acc": 0.5
+        },
+        "band2_4scan": {
+          "rmse_soilA_mgL": 407.63,
+          "rmse_soilB_mgL": 293.38,
+          "bias_soilA_mgL": 285.88,
+          "bias_soilB_mgL": 226.37,
+          "dominant_material_id_acc": 0.5
+        },
+        "twoband_2plus2_split": {
+          "rmse_soilA_mgL": 176.64,
+          "rmse_soilB_mgL": 151.28,
+          "bias_soilA_mgL": -16.47,
+          "bias_soilB_mgL": -4.73,
+          "dominant_material_id_acc": 0.6
+        },
+        "twoband_4plus4_retro": {
+          "rmse_soilA_mgL": 118.66,
+          "rmse_soilB_mgL": 98.94,
+          "bias_soilA_mgL": -16.47,
+          "bias_soilB_mgL": -4.73,
+          "dominant_material_id_acc": 0.85
+        },
+        "fullspec_4scan": {
+          "rmse_soilA_mgL": 134.2,
+          "rmse_soilB_mgL": 130.1,
+          "bias_soilA_mgL": 14.42,
+          "bias_soilB_mgL": -31.66,
+          "dominant_material_id_acc": 0.8
+        }
+      }
+    },
+    {
+      "window": "visible_400_730nm",
+      "soil_pair": "Soil1_Soil2",
+      "grain_um": "63-125",
+      "n_mixtures": 20,
+      "cos_sim_pure_spectra": 0.99991,
+      "lam1_nm": 405.0,
+      "lam2_nm": 650.0,
+      "cond_2band": 80.85,
+      "methods": {
+        "band1_4scan": {
+          "rmse_soilA_mgL": 504.76,
+          "rmse_soilB_mgL": 235.2,
+          "bias_soilA_mgL": 342.4,
+          "bias_soilB_mgL": 170.39,
+          "dominant_material_id_acc": 0.5
+        },
+        "band2_4scan": {
+          "rmse_soilA_mgL": 481.98,
+          "rmse_soilB_mgL": 248.17,
+          "bias_soilA_mgL": 329.2,
+          "bias_soilB_mgL": 184.08,
+          "dominant_material_id_acc": 0.5
+        },
+        "twoband_2plus2_split": {
+          "rmse_soilA_mgL": 418.05,
+          "rmse_soilB_mgL": 319.47,
+          "bias_soilA_mgL": 81.46,
+          "bias_soilB_mgL": -86.76,
+          "dominant_material_id_acc": 0.8
+        },
+        "twoband_4plus4_retro": {
+          "rmse_soilA_mgL": 157.32,
+          "rmse_soilB_mgL": 141.16,
+          "bias_soilA_mgL": 81.46,
+          "bias_soilB_mgL": -86.76,
+          "dominant_material_id_acc": 0.7
+        },
+        "fullspec_4scan": {
+          "rmse_soilA_mgL": 200.47,
+          "rmse_soilB_mgL": 169.42,
+          "bias_soilA_mgL": 85.43,
+          "bias_soilB_mgL": -88.19,
+          "dominant_material_id_acc": 0.7
+        }
+      }
+    },
+    {
+      "window": "visible_400_730nm",
+      "soil_pair": "Soil1_Soil2",
+      "grain_um": "<32",
+      "n_mixtures": 20,
+      "cos_sim_pure_spectra": 0.99995,
+      "lam1_nm": 400.0,
+      "lam2_nm": 710.0,
+      "cond_2band": 117.74,
+      "methods": {
+        "band1_4scan": {
+          "rmse_soilA_mgL": 450.93,
+          "rmse_soilB_mgL": 268.68,
+          "bias_soilA_mgL": 334.73,
+          "bias_soilB_mgL": 200.91,
+          "dominant_material_id_acc": 0.5
+        },
+        "band2_4scan": {
+          "rmse_soilA_mgL": 436.62,
+          "rmse_soilB_mgL": 278.78,
+          "bias_soilA_mgL": 325.7,
+          "bias_soilB_mgL": 210.5,
+          "dominant_material_id_acc": 0.5
+        },
+        "twoband_2plus2_split": {
+          "rmse_soilA_mgL": 246.78,
+          "rmse_soilB_mgL": 198.19,
+          "bias_soilA_mgL": 71.3,
+          "bias_soilB_mgL": -69.39,
+          "dominant_material_id_acc": 0.65
+        },
+        "twoband_4plus4_retro": {
+          "rmse_soilA_mgL": 148.86,
+          "rmse_soilB_mgL": 121.95,
+          "bias_soilA_mgL": 71.3,
+          "bias_soilB_mgL": -69.39,
+          "dominant_material_id_acc": 0.7
+        },
+        "fullspec_4scan": {
+          "rmse_soilA_mgL": 145.49,
+          "rmse_soilB_mgL": 123.68,
+          "bias_soilA_mgL": 105.14,
+          "bias_soilB_mgL": -96.34,
+          "dominant_material_id_acc": 0.75
+        }
+      }
+    },
+    {
+      "window": "visible_400_730nm",
+      "soil_pair": "Soil1_Soil4",
+      "grain_um": "63-125",
+      "n_mixtures": 10,
+      "cos_sim_pure_spectra": 0.99993,
+      "lam1_nm": 500.0,
+      "lam2_nm": 710.0,
+      "cond_2band": 56.9,
+      "methods": {
+        "band1_4scan": {
+          "rmse_soilA_mgL": 226.6,
+          "rmse_soilB_mgL": 538.68,
+          "bias_soilA_mgL": 187.86,
+          "bias_soilB_mgL": 461.48,
+          "dominant_material_id_acc": 0.0
+        },
+        "band2_4scan": {
+          "rmse_soilA_mgL": 225.78,
+          "rmse_soilB_mgL": 482.86,
+          "bias_soilA_mgL": 187.82,
+          "bias_soilB_mgL": 413.88,
+          "dominant_material_id_acc": 0.0
+        },
+        "twoband_2plus2_split": {
+          "rmse_soilA_mgL": 490.99,
+          "rmse_soilB_mgL": 604.85,
+          "bias_soilA_mgL": 188.37,
+          "bias_soilB_mgL": -220.67,
+          "dominant_material_id_acc": 0.5
+        },
+        "twoband_4plus4_retro": {
+          "rmse_soilA_mgL": 238.92,
+          "rmse_soilB_mgL": 263.35,
+          "bias_soilA_mgL": 188.37,
+          "bias_soilB_mgL": -220.67,
+          "dominant_material_id_acc": 1.0
+        },
+        "fullspec_4scan": {
+          "rmse_soilA_mgL": 133.46,
+          "rmse_soilB_mgL": 161.09,
+          "bias_soilA_mgL": -71.19,
+          "bias_soilB_mgL": 118.34,
+          "dominant_material_id_acc": 0.3
+        }
+      }
+    },
+    {
+      "window": "full_uvvis_200_730nm",
+      "soil_pair": "Soil1_Soil2",
+      "grain_um": "32-63",
+      "n_mixtures": 20,
+      "cos_sim_pure_spectra": 0.99983,
+      "lam1_nm": 215.0,
+      "lam2_nm": 670.0,
+      "cond_2band": 65.19,
+      "methods": {
+        "band1_4scan": {
+          "rmse_soilA_mgL": 434.12,
+          "rmse_soilB_mgL": 278.88,
+          "bias_soilA_mgL": 303.76,
+          "bias_soilB_mgL": 211.24,
+          "dominant_material_id_acc": 0.5
+        },
+        "band2_4scan": {
+          "rmse_soilA_mgL": 407.63,
+          "rmse_soilB_mgL": 293.38,
+          "bias_soilA_mgL": 285.88,
+          "bias_soilB_mgL": 226.37,
+          "dominant_material_id_acc": 0.5
+        },
+        "twoband_2plus2_split": {
+          "rmse_soilA_mgL": 196.75,
+          "rmse_soilB_mgL": 169.88,
+          "bias_soilA_mgL": 6.42,
+          "bias_soilB_mgL": -25.19,
+          "dominant_material_id_acc": 0.65
+        },
+        "twoband_4plus4_retro": {
+          "rmse_soilA_mgL": 171.56,
+          "rmse_soilB_mgL": 147.88,
+          "bias_soilA_mgL": 6.42,
+          "bias_soilB_mgL": -25.19,
+          "dominant_material_id_acc": 0.7
+        },
+        "fullspec_4scan": {
+          "rmse_soilA_mgL": 146.94,
+          "rmse_soilB_mgL": 136.57,
+          "bias_soilA_mgL": 9.65,
+          "bias_soilB_mgL": -27.46,
+          "dominant_material_id_acc": 0.8
+        }
+      }
+    },
+    {
+      "window": "full_uvvis_200_730nm",
+      "soil_pair": "Soil1_Soil2",
+      "grain_um": "63-125",
+      "n_mixtures": 20,
+      "cos_sim_pure_spectra": 0.99976,
+      "lam1_nm": 215.0,
+      "lam2_nm": 650.0,
+      "cond_2band": 57.46,
+      "methods": {
+        "band1_4scan": {
+          "rmse_soilA_mgL": 517.6,
+          "rmse_soilB_mgL": 233.54,
+          "bias_soilA_mgL": 349.68,
+          "bias_soilB_mgL": 166.07,
+          "dominant_material_id_acc": 0.5
+        },
+        "band2_4scan": {
+          "rmse_soilA_mgL": 481.98,
+          "rmse_soilB_mgL": 248.17,
+          "bias_soilA_mgL": 329.2,
+          "bias_soilB_mgL": 184.08,
+          "dominant_material_id_acc": 0.5
+        },
+        "twoband_2plus2_split": {
+          "rmse_soilA_mgL": 359.92,
+          "rmse_soilB_mgL": 280.38,
+          "bias_soilA_mgL": 60.18,
+          "bias_soilB_mgL": -70.59,
+          "dominant_material_id_acc": 0.8
+        },
+        "twoband_4plus4_retro": {
+          "rmse_soilA_mgL": 228.0,
+          "rmse_soilB_mgL": 192.41,
+          "bias_soilA_mgL": 60.18,
+          "bias_soilB_mgL": -70.59,
+          "dominant_material_id_acc": 0.65
+        },
+        "fullspec_4scan": {
+          "rmse_soilA_mgL": 220.24,
+          "rmse_soilB_mgL": 187.21,
+          "bias_soilA_mgL": 95.12,
+          "bias_soilB_mgL": -95.42,
+          "dominant_material_id_acc": 0.65
+        }
+      }
+    },
+    {
+      "window": "full_uvvis_200_730nm",
+      "soil_pair": "Soil1_Soil2",
+      "grain_um": "<32",
+      "n_mixtures": 20,
+      "cos_sim_pure_spectra": 0.99988,
+      "lam1_nm": 210.0,
+      "lam2_nm": 710.0,
+      "cond_2band": 89.24,
+      "methods": {
+        "band1_4scan": {
+          "rmse_soilA_mgL": 458.61,
+          "rmse_soilB_mgL": 266.84,
+          "bias_soilA_mgL": 338.9,
+          "bias_soilB_mgL": 198.83,
+          "dominant_material_id_acc": 0.5
+        },
+        "band2_4scan": {
+          "rmse_soilA_mgL": 436.62,
+          "rmse_soilB_mgL": 278.78,
+          "bias_soilA_mgL": 325.7,
+          "bias_soilB_mgL": 210.5,
+          "dominant_material_id_acc": 0.5
+        },
+        "twoband_2plus2_split": {
+          "rmse_soilA_mgL": 251.07,
+          "rmse_soilB_mgL": 199.5,
+          "bias_soilA_mgL": 45.61,
+          "bias_soilB_mgL": -48.62,
+          "dominant_material_id_acc": 0.7
+        },
+        "twoband_4plus4_retro": {
+          "rmse_soilA_mgL": 201.38,
+          "rmse_soilB_mgL": 160.61,
+          "bias_soilA_mgL": 45.61,
+          "bias_soilB_mgL": -48.62,
+          "dominant_material_id_acc": 0.75
+        },
+        "fullspec_4scan": {
+          "rmse_soilA_mgL": 133.97,
+          "rmse_soilB_mgL": 112.56,
+          "bias_soilA_mgL": 77.56,
+          "bias_soilB_mgL": -74.27,
+          "dominant_material_id_acc": 0.75
+        }
+      }
+    },
+    {
+      "window": "full_uvvis_200_730nm",
+      "soil_pair": "Soil1_Soil4",
+      "grain_um": "63-125",
+      "n_mixtures": 10,
+      "cos_sim_pure_spectra": 0.99893,
+      "lam1_nm": 205.0,
+      "lam2_nm": 500.0,
+      "cond_2band": 18.83,
+      "methods": {
+        "band1_4scan": {
+          "rmse_soilA_mgL": 274.56,
+          "rmse_soilB_mgL": 435.83,
+          "bias_soilA_mgL": 225.75,
+          "bias_soilB_mgL": 368.58,
+          "dominant_material_id_acc": 0.0
+        },
+        "band2_4scan": {
+          "rmse_soilA_mgL": 226.6,
+          "rmse_soilB_mgL": 538.68,
+          "bias_soilA_mgL": 187.86,
+          "bias_soilB_mgL": 461.48,
+          "dominant_material_id_acc": 0.0
+        },
+        "twoband_2plus2_split": {
+          "rmse_soilA_mgL": 151.91,
+          "rmse_soilB_mgL": 182.74,
+          "bias_soilA_mgL": 31.65,
+          "bias_soilB_mgL": -14.43,
+          "dominant_material_id_acc": 0.9
+        },
+        "twoband_4plus4_retro": {
+          "rmse_soilA_mgL": 37.35,
+          "rmse_soilB_mgL": 56.27,
+          "bias_soilA_mgL": 31.65,
+          "bias_soilB_mgL": -14.43,
+          "dominant_material_id_acc": 1.0
+        },
+        "fullspec_4scan": {
+          "rmse_soilA_mgL": 48.66,
+          "rmse_soilB_mgL": 75.55,
+          "bias_soilA_mgL": 41.18,
+          "bias_soilB_mgL": -28.12,
+          "dominant_material_id_acc": 1.0
+        }
+      }
+    }
+  ],
+  "total_mixture_rows": 140
+}

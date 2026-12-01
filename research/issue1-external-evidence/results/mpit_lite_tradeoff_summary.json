@@ -1,0 +1,322 @@
+{
+  "quote_date": "2026-12-01",
+  "digitized_curve_checks": {
+    "WP710A10LZGCK_green": {
+      "peak_nm": 515.0,
+      "fwhm_nm": 34.0,
+      "datasheet_typ_peak_nm": 515.0,
+      "datasheet_typ_fwhm_nm": 35.0
+    },
+    "WP710A10SEC-E_red": {
+      "peak_nm": 630.0,
+      "fwhm_nm": 20.0,
+      "datasheet_typ_peak_nm": 630.0,
+      "datasheet_typ_fwhm_nm": 20.0
+    },
+    "BPW34_Si_PD": {
+      "peak_nm": 911.0,
+      "lambda_0p1_nm": [
+        434.0,
+        1099.0
+      ],
+      "derived_R_515nm_A_W": 0.1944,
+      "derived_R_630nm_A_W": 0.3734
+    }
+  },
+  "configurations_tradeoff": {
+    "Config_A_unfiltered_515_630": {
+      "description": "Unfiltered WP710A10LZGCK (515nm) + WP710A10SEC/E (630nm)",
+      "open_beam_throughput_green": 1.0,
+      "open_beam_throughput_red": 1.0,
+      "open_beam_exposure_mult_green": 1.0,
+      "open_beam_exposure_mult_red": 1.0,
+      "midpoint_1p5mm_exposure_mult_green": 1.0,
+      "total_50_50_exposure_mult": 1.0,
+      "cond_number_1pt": 2.07,
+      "linear_1pt": {
+        "rms_mm": 0.2037,
+        "max_abs_mm": 0.5929,
+        "og_worst_mm": -0.5929,
+        "bg_worst_mm": -0.0677
+      },
+      "quad_pure_8pt": {
+        "rms_mm": 0.0589,
+        "max_abs_mm": 0.261,
+        "og_worst_mm": 0.261,
+        "bg_worst_mm": -0.0036
+      },
+      "poly_forward": {
+        "rms_mm": 0.0,
+        "max_abs_mm": 0.0,
+        "og_worst_mm": -0.0,
+        "bg_worst_mm": 0.0
+      }
+    },
+    "Config_B1a_green510_redUnfilt": {
+      "description": "Green filtered #65-091 (510nm/10nm) + Unfiltered Red (630nm/20nm)",
+      "open_beam_throughput_green": 0.2062,
+      "open_beam_throughput_red": 1.0,
+      "open_beam_exposure_mult_green": 4.85,
+      "open_beam_exposure_mult_red": 1.0,
+      "midpoint_1p5mm_exposure_mult_green": 5.54,
+      "total_50_50_exposure_mult": 2.92,
+      "cond_number_1pt": 1.51,
+      "linear_1pt": {
+        "rms_mm": 0.0283,
+        "max_abs_mm": 0.0666,
+        "og_worst_mm": -0.0509,
+        "bg_worst_mm": -0.0666
+      },
+      "quad_pure_8pt": {
+        "rms_mm": 0.0008,
+        "max_abs_mm": 0.0017,
+        "og_worst_mm": 0.0012,
+        "bg_worst_mm": -0.0017
+      },
+      "poly_forward": {
+        "rms_mm": 0.0,
+        "max_abs_mm": 0.0,
+        "og_worst_mm": 0.0,
+        "bg_worst_mm": 0.0
+      }
+    },
+    "Config_B1b_green520_redUnfilt": {
+      "description": "Green filtered #65-093 (520nm/10nm) + Unfiltered Red (630nm/20nm)",
+      "open_beam_throughput_green": 0.2231,
+      "open_beam_throughput_red": 1.0,
+      "open_beam_exposure_mult_green": 4.48,
+      "open_beam_exposure_mult_red": 1.0,
+      "midpoint_1p5mm_exposure_mult_green": 3.7,
+      "total_50_50_exposure_mult": 2.74,
+      "cond_number_1pt": 3.76,
+      "linear_1pt": {
+        "rms_mm": 0.0245,
+        "max_abs_mm": 0.0667,
+        "og_worst_mm": -0.0283,
+        "bg_worst_mm": -0.0667
+      },
+      "quad_pure_8pt": {
+        "rms_mm": 0.0011,
+        "max_abs_mm": 0.0025,
+        "og_worst_mm": 0.0025,
+        "bg_worst_mm": -0.0017
+      },
+      "poly_forward": {
+        "rms_mm": 0.0,
+        "max_abs_mm": 0.0,
+        "og_worst_mm": 0.0,
+        "bg_worst_mm": 0.0
+      }
+    },
+    "Config_B2a_dual_510_632": {
+      "description": "Dual filtered #65-091 (510nm/10nm) + #65-105 (632nm/10nm)",
+      "open_beam_throughput_green": 0.2062,
+      "open_beam_throughput_red": 0.3736,
+      "open_beam_exposure_mult_green": 4.85,
+      "open_beam_exposure_mult_red": 2.68,
+      "midpoint_1p5mm_exposure_mult_green": 5.54,
+      "total_50_50_exposure_mult": 3.76,
+      "cond_number_1pt": 1.55,
+      "linear_1pt": {
+        "rms_mm": 0.0171,
+        "max_abs_mm": 0.0505,
+        "og_worst_mm": -0.0505,
+        "bg_worst_mm": -0.0061
+      },
+      "quad_pure_8pt": {
+        "rms_mm": 0.0003,
+        "max_abs_mm": 0.0012,
+        "og_worst_mm": 0.0012,
+        "bg_worst_mm": -0.0001
+      },
+      "poly_forward": {
+        "rms_mm": 0.0,
+        "max_abs_mm": 0.0,
+        "og_worst_mm": 0.0,
+        "bg_worst_mm": -0.0
+      }
+    },
+    "Config_B2b_dual_520_632": {
+      "description": "Dual filtered #65-093 (520nm/10nm) + #65-105 (632nm/10nm)",
+      "open_beam_throughput_green": 0.2231,
+      "open_beam_throughput_red": 0.3736,
+      "open_beam_exposure_mult_green": 4.48,
+      "open_beam_exposure_mult_red": 2.68,
+      "midpoint_1p5mm_exposure_mult_green": 3.7,
+      "total_50_50_exposure_mult": 3.58,
+      "cond_number_1pt": 3.88,
+      "linear_1pt": {
+        "rms_mm": 0.009,
+        "max_abs_mm": 0.0271,
+        "og_worst_mm": -0.0271,
+        "bg_worst_mm": -0.0061
+      },
+      "quad_pure_8pt": {
+        "rms_mm": 0.0007,
+        "max_abs_mm": 0.0025,
+        "og_worst_mm": 0.0025,
+        "bg_worst_mm": -0.0001
+      },
+      "poly_forward": {
+        "rms_mm": 0.0,
+        "max_abs_mm": 0.0,
+        "og_worst_mm": 0.0,
+        "bg_worst_mm": -0.0
+      }
+    }
+  },
+  "uncertainty_audit": [
+    {
+      "uncertainty": "OG515 batch tolerance (+6 nm)",
+      "Config_A_unfiltered_515_630": {
+        "linear_1pt_rms_mm": 0.4173,
+        "quad_8pt_rms_mm": 0.9299,
+        "poly_rms_mm": 1.0176
+      },
+      "Config_B1a_green510_redUnfilt": {
+        "linear_1pt_rms_mm": 0.8928,
+        "quad_8pt_rms_mm": 0.96,
+        "poly_rms_mm": 0.9575
+      },
+      "Config_B1b_green520_redUnfilt": {
+        "linear_1pt_rms_mm": 1.0933,
+        "quad_8pt_rms_mm": 1.1361,
+        "poly_rms_mm": 1.1338
+      }
+    },
+    {
+      "uncertainty": "OG515 batch tolerance (-6 nm)",
+      "Config_A_unfiltered_515_630": {
+        "linear_1pt_rms_mm": 0.5502,
+        "quad_8pt_rms_mm": 0.5729,
+        "poly_rms_mm": 0.5793
+      },
+      "Config_B1a_green510_redUnfilt": {
+        "linear_1pt_rms_mm": 0.5962,
+        "quad_8pt_rms_mm": 0.5976,
+        "poly_rms_mm": 0.5978
+      },
+      "Config_B1b_green520_redUnfilt": {
+        "linear_1pt_rms_mm": 0.6055,
+        "quad_8pt_rms_mm": 0.6074,
+        "poly_rms_mm": 0.6078
+      }
+    },
+    {
+      "uncertainty": "OG515 thermal drift (+10 C = +1.1 nm)",
+      "Config_A_unfiltered_515_630": {
+        "linear_1pt_rms_mm": 0.1601,
+        "quad_8pt_rms_mm": 0.3438,
+        "poly_rms_mm": 0.1462
+      },
+      "Config_B1a_green510_redUnfilt": {
+        "linear_1pt_rms_mm": 0.1222,
+        "quad_8pt_rms_mm": 0.1388,
+        "poly_rms_mm": 0.1384
+      },
+      "Config_B1b_green520_redUnfilt": {
+        "linear_1pt_rms_mm": 0.1522,
+        "quad_8pt_rms_mm": 0.1598,
+        "poly_rms_mm": 0.159
+      }
+    },
+    {
+      "uncertainty": "Green LED lot peak shift (+5 nm)",
+      "Config_A_unfiltered_515_630": {
+        "linear_1pt_rms_mm": 0.478,
+        "quad_8pt_rms_mm": 0.4793,
+        "poly_rms_mm": 0.4789
+      },
+      "Config_B1a_green510_redUnfilt": {
+        "linear_1pt_rms_mm": 0.0433,
+        "quad_8pt_rms_mm": 0.0227,
+        "poly_rms_mm": 0.0229
+      },
+      "Config_B1b_green520_redUnfilt": {
+        "linear_1pt_rms_mm": 0.038,
+        "quad_8pt_rms_mm": 0.0239,
+        "poly_rms_mm": 0.0246
+      }
+    },
+    {
+      "uncertainty": "Green LED lot peak shift (-5 nm)",
+      "Config_A_unfiltered_515_630": {
+        "linear_1pt_rms_mm": 0.3078,
+        "quad_8pt_rms_mm": 0.7524,
+        "poly_rms_mm": 0.7592
+      },
+      "Config_B1a_green510_redUnfilt": {
+        "linear_1pt_rms_mm": 0.0264,
+        "quad_8pt_rms_mm": 0.023,
+        "poly_rms_mm": 0.0227
+      },
+      "Config_B1b_green520_redUnfilt": {
+        "linear_1pt_rms_mm": 0.0311,
+        "quad_8pt_rms_mm": 0.0266,
+        "poly_rms_mm": 0.0259
+      }
+    },
+    {
+      "uncertainty": "Green LED thermal (+20 C = +1.0 nm)",
+      "Config_A_unfiltered_515_630": {
+        "linear_1pt_rms_mm": 0.256,
+        "quad_8pt_rms_mm": 0.1145,
+        "poly_rms_mm": 0.1142
+      },
+      "Config_B1a_green510_redUnfilt": {
+        "linear_1pt_rms_mm": 0.0307,
+        "quad_8pt_rms_mm": 0.0045,
+        "poly_rms_mm": 0.0047
+      },
+      "Config_B1b_green520_redUnfilt": {
+        "linear_1pt_rms_mm": 0.0261,
+        "quad_8pt_rms_mm": 0.0046,
+        "poly_rms_mm": 0.0052
+      }
+    },
+    {
+      "uncertainty": "Filter CWL tol (+2 nm)",
+      "Config_A_unfiltered_515_630": {
+        "linear_1pt_rms_mm": 0.2037,
+        "quad_8pt_rms_mm": 0.0589,
+        "poly_rms_mm": 0.0
+      },
+      "Config_B1a_green510_redUnfilt": {
+        "linear_1pt_rms_mm": 0.2235,
+        "quad_8pt_rms_mm": 0.2158,
+        "poly_rms_mm": 0.216
+      },
+      "Config_B1b_green520_redUnfilt": {
+        "linear_1pt_rms_mm": 0.235,
+        "quad_8pt_rms_mm": 0.2318,
+        "poly_rms_mm": 0.2324
+      }
+    },
+    {
+      "uncertainty": "Filter AOI cone blue-shift (-1.5 nm)",
+      "Config_A_unfiltered_515_630": {
+        "linear_1pt_rms_mm": 0.2037,
+        "quad_8pt_rms_mm": 0.0589,
+        "poly_rms_mm": 0.0
+      },
+      "Config_B1a_green510_redUnfilt": {
+        "linear_1pt_rms_mm": 0.1644,
+        "quad_8pt_rms_mm": 0.1836,
+        "poly_rms_mm": 0.1832
+      },
+      "Config_B1b_green520_redUnfilt": {
+        "linear_1pt_rms_mm": 0.2,
+        "quad_8pt_rms_mm": 0.2094,
+        "poly_rms_mm": 0.2085
+      }
+    }
+  ],
+  "cost_totals_usd_excl_shipping_tax": {
+    "config_A_unfiltered_transmission_rig": 45.4,
+    "config_B1_green_filtered_OD4_510nm": 231.4,
+    "config_B1_alt_green_filtered_trad_520nm": 150.4,
+    "config_B2_dual_filtered_OD4_510_632nm": 416.4,
+    "test_glass_standards_separate": 176.0,
+    "stock_openflexure_microscope_separate": 378.0
+  }
+}
