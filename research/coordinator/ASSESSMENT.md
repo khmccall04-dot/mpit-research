@@ -1,0 +1,16 @@
+# Workspace assessment and integration queue
+
+Keep the original submissions immutable. Separate preparation-benchmark audit corrections from new spatial or empirical features and retain each review decision on its own scope.
+
+| Submission | Checked status | Routing |
+| --- | --- | --- |
+| Preparation benchmark `05cb41836a3d2b26dae2e663be3334c93f6bc386` | Original Git bundle is present. Its parent is the v0.1.8 commit `3c632681b8be5d58256e2d1754bc4b0e31c21ea0`. A local independent-statistics replay is available. | Baseline for both revised preparation audits. |
+| Spatial `8ce2558` and consolidation `28df565` | Neither prefix resolved in the shared checkout or against the canonical GitHub repository. The reported branch and exact ZIP were absent from the checked sources. | Await `gemini-mpit-merged-update-28df565.zip` or fetchable full refs. Preserve unchanged on arrival. |
+| Empirical `e027c5e` and consolidation `1e57197` | Same availability result as the Spatial consolidation. The old preparation bundle has the same branch name as the reported newer revision. | Await `gemini-prep-variability-1e57197.zip` or fetchable full refs. Preserve unchanged on arrival. |
+| Spatial mitigation `d5c80d992c8c281a7f02441fa5f135f4be8b3aca` | Original bundle verifies. It diverges from published spatial tip `ce9295441bc68f5135a0256594270b7607c4b4ce`. The mitigation runner, report and three result files are absent at that tip. A local replay log is available. | Preserve as a separate research-feature receipt. Keep separate review until inclusion and path equivalence with `28df565` can be established. |
+
+Both new preparation revisions are tracked as possible overlapping audit corrections. Their exact ancestry, file differences against one another, content hashes, and independent review status remain unverified. Once both arrive, inspect the Git heads, verify SHA-256, compare `05cb418` to both revisions, compare the revised paths to one another, and check mitigation-path equivalence against the Original consolidation. Review should check proposed statistical corrections independently. Core can then propose a minimal integration that accounts for both submissions.
+
+For the 2D result, retain the original acceptance criteria. Review should prospectively distinguish the pooled estimand from each individual-session gate, check session heterogeneity and power, and document proposed amendments separately. Keep both B1/B2 specimen geometries. The fixed-material hypothesis varies the amount of one composition. The two-mixture hypothesis changes component ratios. They have different implications for the intended single-band matches and frozen decision geometry.
+
+The [Lite fixed-path workflow](https://github.com/khmccall04-dot/mpit-research/blob/b9bd1ff0b2da88995ced9d1f100e8b02117aa13e/research/timed_transmission/COLLABORATION.md) accepts the refreshed synthetic packet. Its candidate 515/627 nm LEDs and 18 s fixture schedule are illustrative. A measured through-path response, detector headroom, and synchronized per-event overhead would be required to establish the physical arm budget in a later authorized phase. Acquisition, purchasing and construction remain outside this computational-only phase.

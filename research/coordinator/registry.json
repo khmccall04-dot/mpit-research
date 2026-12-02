@@ -1,0 +1,18 @@
+{
+  "schema": "mpit-coordinator-registry-v1",
+  "workspaces": {
+    "headquarters": {"role": "development", "name": "Headquarters", "owns": "Research direction, strategic decisions, and collaboration."},
+    "core": {"role": "development", "name": "MPIT Core", "owns": "Canonical integration, 1D timed transmission, calibration, reconstruction infrastructure, and software."},
+    "review": {"role": "independent", "name": "Review", "owns": "Independent reproduction, statistical audits, blinded evaluation oversight, and formal verification."},
+    "gemini-original": {"role": "independent", "name": "Gemini Original / Spatial", "owns": "2D search, tomography, registration, polychromatic solvers, spatial power, and 2D intake and QC."},
+    "gemini-new": {"role": "independent", "name": "Gemini New / Empirical", "owns": "Optical metrology datasets, preparation variability, material models, recipes, protocols, and empirical intake."},
+    "lite": {"role": "development", "name": "MPIT Lite", "owns": "Affordable open-source hardware research and engineering."},
+    "external": {"role": "external", "name": "External research collaborator", "owns": "Collaborator-defined submissions and acquisition metadata."},
+    "blind-evaluation": {"role": "blind", "name": "Blinded evaluator", "owns": "Scoring from approved opaque data and separately frozen protocols."}
+  },
+  "review_resource": {
+    "id": "business-account",
+    "description": "Temporary Business account for independent review",
+    "expires_on": null
+  }
+}

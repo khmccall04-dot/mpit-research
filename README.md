@@ -109,6 +109,8 @@ These observations have heterogeneous measurement conditions and incomplete unce
 
 The current software supports small optical transmission experiments, acquisition-design studies, and reproducible teaching examples. It offers an inspectable baseline for comparing wavelength choices at the same photon budget and exercising a raw-scan pipeline before evaluating a physical instrument. Quantitative two-material measurements still require independently calibrated, paired optical scans. The separate fan-beam, polychromatic X-ray and electron-transport work requires modality-specific models. [Multienergy CT prior art](https://doi.org/10.1002/mp.14157)
 
+The [research coordinator](research/coordinator/README.md) tracks workspace ownership, versioned draft handoffs and immutable local review receipts.
+
 ## Next implementation milestones
 1. Screen published paired optical projections of known two-material specimens and look for independent material measurements and calibration frames. Use the projection-calibration command to audit compatible scans. Reuse published mixture spectra for an independent spectral check when the raw workbooks are available.
 2. Add independent model modules for scattering, detector acceptance, noise and optical geometry; test convergence and held-out samples. Add configurable detector placement and multi-angle scattering channels.
