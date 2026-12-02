@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0.0",
+  "owner": "MPIT Empirical",
+  "purpose": "Structured, traceable physical parameter evidence library for MPIT Core, Spatial, and Lite. Separates direct measured evidence, metrology analogs, and explicitly unsupported parameters.",
+  "base_commit": "90639aa",
+  "related_frozen_package": {
+    "branch": "research/prep-variability-benchmark",
+    "commit": "1e5719707e4e4baf4c5ff7338f9753ebfd460b48",
+    "note": "Preserved untouched for Core/Review reconciliation."
+  },
+  "categories": {
+    "material_absorption_coefficients": [
+      {
+        "id": "abs_brilliant_blue_fcf_630nm",
+        "material": "Brilliant Blue FCF (FD&C Blue No. 1, CAS 3844-45-9)",
+        "evidence_tier": "published_measured_reference",
+        "value": {
+          "specific_absorptivity_L_per_g_cm": 164.0,
+          "molar_extinction_M_inv_cm_inv_derived": 130027.0,
+          "molar_mass_g_per_mol": 792.85,
+          "lambda_max_nm": "629-630"
+        },
+        "conditions": "Aqueous solution (FAO/WHO: 0.04 M aqueous ammonium acetate; optimal stability pH 4.0-7.0, linear Beer-Lambert below ~4.68e-5 M / ~37 mg/L).",
+        "uncertainty": "Not stated as a formal GUM expanded uncertainty in the monograph; source disagreement documented below.",
+        "source_disagreements": [
+          "FAO/WHO JECFA monograph and Cornell Soil & Water Lab report a = 164 L/(g*cm) (~130,000 M^-1 cm^-1) at 629-630 nm, whereas Smolecule cites alternative studies reporting 48,000 M^-1 cm^-1 at 628 nm and peak-shape shifts at >=4.68e-5 M due to molecular self-aggregation, solvent polarity, or ionic strength (>0.5 M)."
+        ],
+        "limitations": "Peak narrowband absorptivity; broadband 25 nm FWHM LED effective absorptivity and green-tail overlap at 510-525 nm are NOT yet experimentally verified on MPIT LEDs.",
+        "provenance": [
+          "https://openknowledge.fao.org/server/api/core/bitstreams/e947d1a0-5682-4de6-bf14-6b806d200cce/content",
+          "https://soilandwaterlab.cornell.edu/wp-content/uploads/legacy/pfweb/regulators/labfield/dye.htm",
+          "https://www.smolecule.com/products/s522034"
+        ]
+      },
+      {
+        "id": "abs_allura_red_ac_504nm",
+        "material": "Allura Red AC (FD&C Red No. 40, CAS 25956-17-6)",
+        "evidence_tier": "published_measured_reference",
+        "value": {
+          "molar_extinction_M_inv_cm_inv": 25900.0,
+          "E_1pct_1cm": 540.0,
+          "specific_absorptivity_L_per_g_cm_range": [52.17, 54.0],
+          "molar_mass_g_per_mol": 496.42,
+          "lambda_max_nm": 504.0
+        },
+        "conditions": "Aqueous solution, neutral pH (stable across pH 3-8), 1.0 cm path length.",
+        "uncertainty": "~3.5% spread between literature E(1%,1cm)=540 (54.0 L/(g*cm)) and eps=25,900 M^-1 cm^-1 (52.17 L/(g*cm)); commercial dye lot purity varies.",
+        "source_disagreements": [
+          "Frontiers in Microbiology (2016) cites E(1%,1cm)=540 at 504 nm (pH 7), while IO Rodeo / lab references cite eps=25,900 M^-1 cm^-1 (52.17 L/(g*cm))."
+        ],
+        "limitations": "Peak is 504 nm, offset from 510-525 nm green LEDs; hygroscopic and light-sensitive powder requires gravimetric drying/storage control.",
+        "provenance": [
+          "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2016.00798/full",
+          "https://blog.iorodeo.com/newsletter-12/"
+        ]
+      },
+      {
+        "id": "abs_k2cr2o7_srm935_uv",
+        "material": "Potassium Dichromate in 0.001 N HClO4 (NBS SRM 935 / 935a)",
+        "evidence_tier": "published_metrology_analog",
+        "value": {
+          "eps_a_kg_per_g_cm_20mgkg": {"235nm": 12.263, "257nm": 14.263, "313nm": 4.803, "350nm": 10.674},
+          "eps_a_kg_per_g_cm_100mgkg": {"235nm": 12.435, "257nm": 14.484, "313nm": 4.826, "350nm": 10.712}
+        },
+        "conditions": "Certified 10.00 mm quartz cuvettes, 23.5 +/- 0.2 C, 0.8-1.2 nm spectral bandpass, assay purity >99.97%.",
+        "uncertainty": "Between-prep SD of eps_a across n=6 preps: 0.002-0.013 kg/(g*cm) (see NBS SP 260-54 Table 3).",
+        "source_disagreements": [],
+        "limitations": "UV bands (235-350 nm) and narrowband monochromator; concentration-dependent equilibrium causes slight Beer's-law slope drift with concentration. Analog only for visible MPIT.",
+        "provenance": [
+          "https://www.govinfo.gov/content/pkg/GOVPUB-C13-124027dbc5d7ba8b8e7ef8f7b1184882/pdf/GOVPUB-C13-124027dbc5d7ba8b8e7ef8f7b1184882.pdf",
+          "https://tsapps.nist.gov/srmext/certificates/archives/935a.pdf"
+        ]
+      }
+    ],
+    "spectral_transmission_curves": [
+      {
+        "id": "curve_schott_bg40_og515",
+        "material": "SCHOTT BG40 (1 mm ref) and OG515 (3 mm ref) optical filter glass",
+        "evidence_tier": "manufacturer_reference_curve",
+        "value": {
+          "broadband_a_nat_per_mm_510filt_630": {
+            "BG40": [0.0192, 0.5545],
+            "OG515": [0.3683, 0.0047]
+          }
+        },
+        "conditions": "Digitized bulk internal transmittance tables integrated against digitized Kingbright WP710A10LZGCK (+ 510 nm 10 nm FWHM filter) and WP710A10SEC-E + Vishay BPW34 (origin/research/issue1-external-evidence).",
+        "uncertainty": "Melt-to-melt batch transmittance tolerance and Fresnel reflection losses not included in internal transmittance tables.",
+        "source_disagreements": [],
+        "limitations": "Bulk reference data, not measured batch coupons. OG515 is nearly transparent at 630 nm (a_nat ~0.0047/mm), preventing OG515 alone from acting as a red-band confuser for BG40.",
+        "provenance": [
+          "https://us.shop.schott.com/advanced-optics/en/Matt-Filter-Plates/BG40/c/glass-BG40",
+          "https://us.shop.schott.com/advanced-optics/en/Matt-Filter-Plates/OG515/c/glass-OG515"
+        ]
+      },
+      {
+        "id": "curve_goto_2026_rejected",
+        "material": "Goto (2026) UV-Vis pH Indicator Dye Archive (6 dyes + 1 equimolar MR-BPB mixture)",
+        "evidence_tier": "rejected_for_prep_variability_and_concentration_matching",
+        "value": {"wavelength_range_nm": [250, 800], "step_nm": 1},
+        "conditions": "Single independently prepared sample set per pH titration series; measured once with no replicate series. One file (20150824MO-MR-simulation.xlsx) is a numerical simulation, not a physical mixture.",
+        "uncertainty": "No replicate uncertainty recorded.",
+        "source_disagreements": [],
+        "limitations": "Varies pH equilibrium rather than nominal concentration or replicate preparation. Preserved as rejected candidate.",
+        "provenance": [
+          "https://data.mendeley.com/datasets/jp2j9hz6v9"
+        ]
+      }
+    ],
+    "detector_responsivity_and_noise": [
+      {
+        "id": "det_vishay_bpw34",
+        "material": "Vishay BPW34 Silicon PIN Photodiode",
+        "evidence_tier": "manufacturer_datasheet_and_peer_reviewed",
+        "value": {
+          "active_area_mm2": 7.5,
+          "spectral_range_nm": [430, 1100],
+          "peak_sensitivity_nm": 900,
+          "reverse_dark_current_nA_typ_at_10V_25C": 2.0,
+          "reverse_dark_current_nA_max_at_10V_25C": 30.0,
+          "capacitance_pF_0V": 70.0,
+          "capacitance_pF_3V_typ": 25.0,
+          "nep_W_per_sqrt_Hz": 4e-14
+        },
+        "conditions": "25 C ambient; dark current doubles roughly every ~10 C and depends strongly on reverse bias (zero-bias photovoltaic mode minimizes dark current).",
+        "uncertainty": "15x max-to-typ dark current spread (2 nA typ vs 30 nA max at 10 V).",
+        "source_disagreements": [],
+        "limitations": "Datasheet device parameters only; does NOT include MPIT's actual transimpedance amplifier (TIA), ADC quantization, 1/f noise, or dark-offset drift.",
+        "provenance": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11902648/",
+          "http://www.arduino32.ru/bpw34_mkpochtoi_ds.pdf"
+        ]
+      },
+      {
+        "id": "det_mpit_readout_noise_unsupported",
+        "material": "MPIT Benchtop Readout Chain (BPW34 + TIA + ADC)",
+        "evidence_tier": "UNSUPPORTED_REQUIRES_MEASUREMENT",
+        "value": null,
+        "conditions": "Core synthetic models assume 3.0 counts Gaussian read noise + Poisson shot noise.",
+        "uncertainty": "UNMEASURED on MPIT hardware.",
+        "source_disagreements": [],
+        "limitations": "Unsupported parameter: requires dark-frame and illuminated Allan-variance / repeat-read characterization once hardware exists.",
+        "provenance": [
+          "repo:research/timed_transmission/synthetic.py"
+        ]
+      }
+    ],
+    "illumination_spectra_and_stability": [
+      {
+        "id": "led_kingbright_wp710a10",
+        "material": "Kingbright WP710A10LZGCK (InGaN green) & WP710A10SEC/E (AlGaInP hyper red)",
+        "evidence_tier": "manufacturer_datasheet",
+        "value": {
+          "green_dominant_wavelength_nm_25C": 525.0,
+          "green_dominant_wavelength_tol_nm": 1.0,
+          "green_luminous_intensity_tol_pct": 15.0,
+          "operating_temp_C": [-40, 85],
+          "vishay_dc_self_heating_caution_s": 1.0
+        },
+        "conditions": "25 C ambient; note WP710A10LZGCK is a 2 mA low-current green LED (dominant 525 nm vs ~515 nm peak in repo curve filename); WP710A10SEC/E is AlGaInP hyper red.",
+        "uncertainty": "+/-15% part-to-part luminous intensity tolerance; +/-1 nm dominant wavelength tolerance.",
+        "source_disagreements": [
+          "Repo curve filename refers to WP710A10LZGCK as 515 nm (peak), whereas distributor/datasheet summary lists 525 nm dominant wavelength at 2 mA."
+        ],
+        "limitations": "Measured intensity thermal drift (%/C), spectral shift (nm/C), and 12.8 s / 60 s DC self-heating droop for these exact LEDs are UNSUPPORTED until bench-characterized.",
+        "provenance": [
+          "https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10SEC-E.pdf",
+          "https://www.tti.com/content/ttiinc/en/apps/part-detail.html?partsNumber=WP710A10LZGCK&mfgShortname=KBR",
+          "https://www.yic-electronics.com/pdf/Kingbright%2FWP710A10LZGCK.html",
+          "http://www.arduino32.ru/bpw34_mkpochtoi_ds.pdf"
+        ]
+      },
+      {
+        "id": "led_mpit_thermal_drift_unsupported",
+        "material": "MPIT LED Thermal & Temporal Gain Drift Over 12.8 s / 60 s Cycles",
+        "evidence_tier": "UNSUPPORTED_REQUIRES_MEASUREMENT",
+        "value": null,
+        "conditions": "Core assumes zero gain drift in primary 0965766 follow-up and 0.8% or 4% symmetric/independent drift in earlier stress runs.",
+        "uncertainty": "UNMEASURED for Kingbright WP710A10SEC/E (AlGaInP) vs WP710A10LZGCK (InGaN) under MPIT's duty cycle.",
+        "source_disagreements": [],
+        "limitations": "AlGaInP red LEDs typically exhibit much stronger negative thermal intensity droop than InGaN green LEDs; equal-SD symmetric channel drift is physically unsupported.",
+        "provenance": [
+          "http://www.arduino32.ru/bpw34_mkpochtoi_ds.pdf"
+        ]
+      }
+    ],
+    "calibration_and_reference_uncertainty": [
+      {
+        "id": "cal_nist_sp260_140_transfer_spec",
+        "material": "NIST SP 260-140 Qualified Transfer Spectrophotometer Specifications",
+        "evidence_tier": "published_metrology_standard",
+        "value": {
+          "photometric_uncertainty_AU": [0.0022, 0.005],
+          "photometric_uncertainty_a_nat": [0.00507, 0.01151],
+          "photometric_repeatability_AU": [0.001, 0.002],
+          "photometric_repeatability_a_nat": [0.00230, 0.00461],
+          "stability_AU_per_h_max": 0.0005,
+          "stability_a_nat_per_h_max": 0.00115
+        },
+        "conditions": "SRM 930-10 (0.1 T) and SRM 1930-1 transfer spectrophotometer qualification (ASTM E 925 / E 275).",
+        "uncertainty": "Qualification ceiling specs for modern laboratory scanning spectrophotometers.",
+        "source_disagreements": [],
+        "limitations": "Represents high-resolution laboratory spectrophotometers, not low-cost broad-LED benchtop colorimeters; real DIY LED instruments may have larger drift/repeatability.",
+        "provenance": [
+          "https://www.nist.gov/system/files/documents/srm/SP260-140.PDF"
+        ]
+      },
+      {
+        "id": "cal_nist_sp260_116_srm930",
+        "material": "NIST SP 260-116 SRM 930 Set 100 (30% T Schott NG Glass, 546.1 vs 635 nm)",
+        "evidence_tier": "published_metrology_analog",
+        "value": {
+          "within_session_rescan_sd_a_nat_table4": 0.00010,
+          "multisession_19yr_sd_a_nat_546_635": [0.000981, 0.001074],
+          "multisession_19yr_corr_r": 0.7301,
+          "year_to_year_jump_sd_a_nat_546_635": [0.000632, 0.000549],
+          "year_to_year_jump_corr_r": 0.8914
+        },
+        "conditions": "19 annual sessions (1974-1992) on the same physical glass filter; ambient 22 +/- 1 C (SRM 930e).",
+        "uncertainty": "95% CI on 19-yr SD: [0.000741, 0.001451] (546.1 nm), [0.000812, 0.001589] (635 nm). i.i.d. CI omitted for overlapping year-to-year differences.",
+        "source_disagreements": [],
+        "limitations": "Single fixed solid filter on a national reference spectrophotometer (zero new preparation).",
+        "provenance": [
+          "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication260-116.pdf",
+          "https://tsapps.nist.gov/srmext/certificates/archives/930e.pdf"
+        ]
+      }
+    ],
+    "preparation_covariance": [
+      {
+        "id": "prep_nbs_sp260_54_uv_analog",
+        "material": "NBS SP 260-54 SRM 935 (30 Independent Aqueous Preps, 257 vs 313 nm)",
+        "evidence_tier": "published_metrology_analog",
+        "value": {
+          "mode_a_raw_corr_r_range": [0.9711, 0.9982],
+          "mode_a_sd_ratio_range": [0.274, 0.3439],
+          "mode_b_mass_norm_corr_r_range": [0.4021, 0.8608],
+          "mode_b_ci95_includes_zero_count": 3,
+          "within_prep_235nm_repeat_sd_a_nat": 0.000297
+        },
+        "conditions": "n=6 independent gravimetric preparations per level (20-100 mg/kg), fixed 10.00 mm quartz cuvettes, 23.5 +/- 0.2 C.",
+        "uncertainty": "Small n=6/level yields wide Mode B Fisher-z CIs (3 of 5 levels include zero: 40, 60, 100 mg/kg).",
+        "source_disagreements": [],
+        "limitations": "UV analog only. Does NOT rule out r=0 for non-mass benchtop errors; r=0 must be retained as a sensitivity case.",
+        "provenance": [
+          "https://www.govinfo.gov/content/pkg/GOVPUB-C13-124027dbc5d7ba8b8e7ef8f7b1184882/pdf/GOVPUB-C13-124027dbc5d7ba8b8e7ef8f7b1184882.pdf"
+        ]
+      },
+      {
+        "id": "prep_mpit_b2_benchtop_unsupported",
+        "material": "MPIT Benchtop B2 Session/Prep/Repeat 2x2 Covariance",
+        "evidence_tier": "UNSUPPORTED_REQUIRES_MEASUREMENT",
+        "value": null,
+        "conditions": "Core 0965766 assumes 0.003 vs 0.015 SD, 75/25 session/prep split, and r in {0, +0.9, +1} + shared scaling.",
+        "uncertainty": "UNMEASURED on MPIT broad-LED visible-band B2 preparations.",
+        "source_disagreements": [],
+        "limitations": "Unsupported parameter: requires the pre-registered multi-session B2 pilot analyzed via ingest_b2_pilot.py.",
+        "provenance": [
+          "repo:MPIT_B2_audit_and_followup_0965766.md"
+        ]
+      }
+    ],
+    "path_length_uncertainty": [
+      {
+        "id": "path_precision_quartz_10mm",
+        "material": "Precision Optical Quartz/Glass 10 mm Cuvettes (Starna / Hellma)",
+        "evidence_tier": "manufacturer_specification",
+        "value": {
+          "nominal_mm": 10.0,
+          "tolerance_mm": 0.01,
+          "relative_tolerance_pct": 0.10,
+          "window_flatness_um": 1.0,
+          "b2_equivalent_a_nat_shift_green": 0.000375
+        },
+        "conditions": "Standard 10 mm absorption cells (Starna Cells / Hellma Analytics).",
+        "uncertainty": "+/-0.01 mm (+/-0.10%) manufacturing bound.",
+        "source_disagreements": [],
+        "limitations": "Assumes clean, unrotated, matched orientation in a repeatable holder; does not include cuvette-to-cuvette wall reflection differences.",
+        "provenance": [
+          "https://www.starnacells.com/d_download/StarnaCat_2022.pdf",
+          "https://www.hellma.com/fileadmin/fos/Website/Broschueren_Flyer_Handhabung/Hellma_Analytics/Englisch/Hellma_Kuevettenkatalog_EN_2025_gross.pdf"
+        ]
+      },
+      {
+        "id": "path_ep10_pharma_and_rotation",
+        "material": "European Pharmacopoeia 10.0 Cuvette Path & 180-deg Rotation Limit",
+        "evidence_tier": "published_metrology_standard",
+        "value": {
+          "path_length_tolerance_pct": 0.50,
+          "path_length_tolerance_mm_on_10mm": 0.05,
+          "b2_equivalent_a_nat_shift_green_path": 0.001873,
+          "rotation_180deg_max_diff_AU": 0.005,
+          "rotation_180deg_max_diff_a_nat": 0.011513
+        },
+        "conditions": "European Pharmacopoeia 10.0 spectrophotometer cell compliance (10 mm cell rotated 180 deg in holder).",
+        "uncertainty": "Compliance ceiling: <0.005 AU (0.0115 a_nat) upon 180 deg rotation.",
+        "source_disagreements": [],
+        "limitations": "CRITICAL FALSIFICATION FINDING: Even a pharma-compliant cuvette rotated 180 deg can shift attenuation by up to 0.0115 a_nat — 3.8x Core's 0.003 low-SD benchmark and close to Core's 0.015 high-SD failure regime. Fixed cuvette orientation and single-cuvette/matched-cuvette protocol are mandatory.",
+        "provenance": [
+          "https://www.spectroscopyeurope.com/article/your-spectrophotometer-still-%E2%80%9Cpharma-compliant%E2%80%9D-review-new-european-pharmacopoeia-10th"
+        ]
+      }
+    ],
+    "environmental_variability": [
+      {
+        "id": "env_metrology_temp_and_dye_stability",
+        "material": "NIST Reference Temperature Windows & Aqueous Dye Environmental Sensitivity",
+        "evidence_tier": "published_metrology_and_reference",
+        "value": {
+          "srm935a_certified_temp_C": [23.3, 23.7],
+          "srm930e_certified_temp_C": [21.0, 23.0],
+          "brilliant_blue_fcf_stable_pH": [4.0, 7.0],
+          "brilliant_blue_fcf_high_temp_eps_drop_pct_per_10C_above_40C": [5.0, 8.0],
+          "allura_red_ac_stable_pH": [3.0, 8.0]
+        },
+        "conditions": "NIST SRM certificates (935a, 930e) and aqueous dye literature.",
+        "uncertainty": "Room-temperature (20-25 C) d(eps)/dT for Allura Red AC and Brilliant Blue FCF in MPIT's specific buffer is UNMEASURED.",
+        "source_disagreements": [],
+        "limitations": "Benchtop ambient temperature drift, cuvette evaporation across multi-repeat runs, and photobleaching under continuous LED illumination remain UNSUPPORTED parameters requiring direct measurement.",
+        "provenance": [
+          "https://tsapps.nist.gov/srmext/certificates/archives/935a.pdf",
+          "https://tsapps.nist.gov/srmext/certificates/archives/930e.pdf",
+          "https://eureka.patsnap.com/materials/blue-1-molar-absorptivity",
+          "https://www.chemicalbook.com/ChemicalProductProperty_EN_CB8140658.htm"
+        ]
+      }
+    ]
+  }
+}
