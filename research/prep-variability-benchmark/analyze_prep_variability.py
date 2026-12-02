@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 """
-MPIT Independent Measurement Study — Between-Preparation Two-Band Transmission Variability
-and Inter-Band Covariance (Benchmarking Core's B2 Audit, Commit 0965766).
+MPIT Independent Measurement Study — Published Optical-Metrology Analogs for
+Between-Preparation Two-Band Transmission Variability and Inter-Band Covariance
+(Benchmarking Core's B2 Audit, Commit 0965766).
+
+Framing:
+  The published NIST/NBS datasets below are narrowband UV solution and visible
+  solid-glass metrology analogs, not direct measurements of MPIT's broad-LED
+  visible-band benchtop B2 material system. They bound plausible regimes and
+  test shared concentration/path-length scaling behavior, while r = 0 is
+  retained as a sensitivity case until direct multi-session MPIT B2 data exist.
 
 Primary Verified Sources:
   1. NBS Special Publication 260-54 (Burke & Mavrodineanu, 1977):
@@ -14,7 +22,8 @@ Primary Verified Sources:
        paired across 4 wavelengths: 235, 257, 313, 350 nm.
        (Note: original print header on p. 21 has a typo "322(1.2) nm" for the 235 nm column.)
      - Table 2 (p. 16 / PDF p. 30): Raw teletype printout of 3 consecutive repeat turntable
-       cycles (50 DVM readings/point, air-bookended) on the same loaded cuvettes at 235 nm.
+       cycles (50 DVM readings/point, air-bookended) on the same loaded cuvettes at a
+       single wavelength (235 nm).
 
   2. NIST Special Publication 260-116 (Mavrodineanu, Burke, Baldwin & Smith, 1994):
      "Glass Filters as a Standard Reference Material for Spectrophotometry — Selection,
@@ -23,7 +32,7 @@ Primary Verified Sources:
      - Table 10c (p. 50 / PDF p. 74): 19 independent annual sessions (1974-1992) on the
        same physical SRM 930 Set No. 100 nominal 30% T Schott NG glass filter across
        5 visible wavelengths (440, 465, 546.1, 590, 635 nm) — isolates multi-session drift +
-       repositioning in MPIT's visible green/red bands with zero new preparation.
+       repositioning in visible green/red bands with zero new preparation.
      - Table 4 (p. 42 / PDF p. 66): 6 within-session repeat scans of 7 Schott NG filters
        (pooled RSD = 0.010% -> ~0.00010 natural-log attenuation SD).
 
@@ -38,7 +47,7 @@ import json
 import math
 from pathlib import Path
 import numpy as np
-from scipy.stats import chi2, t as student_t
+from scipy.stats import chi2
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -196,13 +205,14 @@ def main():
         w.writeheader()
         w.writerows(spec_rows)
 
-    # 2. Analyze NBS SP 260-54 paired bands: choose (257 nm Max, 313 nm Min) because
-    #    their attenuation ratio is ~2.97:1 (very close to Core's B2 ratio 0.3747/0.1700 = 2.20:1!),
-    #    and ALSO analyze (235 nm, 350 nm) (ratio ~1.15:1) as a second pair!
+    # 2. Analyze NBS SP 260-54 paired bands: (257 nm Max, 313 nm Min) has attenuation
+    #    ratio ~2.97:1 (analogous to Core's B2 ratio 0.3747/0.1700 = 2.20:1);
+    #    also check (235 nm, 350 nm) (ratio ~1.15:1) as a secondary UV pair.
     sp54_results = {}
-    print("\n=== NBS SP 260-54 (SRM 935): 30 Independent Preparations (n=6/level), Pair = (257 nm, 313 nm) ===")
-    print(f"{'Nom mg/kg':>9s} | {'Mean a_nat (257, 313)':>22s} | {'Mode A Raw SD (257, 313)':>26s} {'r_raw':>7s} | {'Mode B Norm SD (257, 313)':>27s} {'r_norm':>7s} | {'Conc CV%'}")
-    print("-" * 116)
+    mode_b_ci_includes_zero = 0
+    print("\n=== NBS SP 260-54 (SRM 935) UV Analog: 30 Independent Preparations (n=6/level), Pair = (257 nm, 313 nm) ===")
+    print(f"{'Nom mg/kg':>9s} | {'Mean a_nat (257, 313)':>22s} | {'Mode A Raw SD (257, 313)':>26s} {'r_raw':>7s} | {'Mode B Norm SD (257, 313)':>27s} {'r_norm (95% CI)':>24s} | {'Conc CV%'}")
+    print("-" * 135)
     for nom in (20, 40, 60, 80, 100):
         sub = [r for r in spec_rows if r["nominal_conc_mg_kg"] == nom]
         c_arr = np.array([r["weighed_conc_mg_kg"] for r in sub])
@@ -224,6 +234,9 @@ def main():
         sy_n, sy_n_lo, sy_n_hi = sd_ci95(y_nrm)
         r_nrm, r_nrm_lo, r_nrm_hi = corr_ci95(x_nrm, y_nrm)
         cov_nrm = float(np.cov(x_nrm, y_nrm, ddof=1)[0, 1])
+        ci_includes_zero = bool(r_nrm_lo <= 0.0 <= r_nrm_hi)
+        if ci_includes_zero:
+            mode_b_ci_includes_zero += 1
 
         # Also check pair (235 nm, 350 nm) for robustness
         x2_r = np.array([r["a_nat_235"] for r in sub])
@@ -253,25 +266,27 @@ def main():
                 "observed_sd_ratio": round(sy_n / sx_n, 4),
                 "cov_257_313": round(cov_nrm, 8),
                 "corr_r": round(r_nrm, 4), "corr_r_ci95": [round(r_nrm_lo, 4), round(r_nrm_hi, 4)],
+                "corr_r_ci95_includes_zero": ci_includes_zero,
                 "corr_235_350": round(float(np.corrcoef(x2_n, y2_n)[0, 1]), 4),
             },
         }
         print(
             f"{nom:6d} mg | ({x_raw.mean():.4f}, {y_raw.mean():.4f})       | "
             f"({sx_r:.5f}, {sy_r:.5f})      {r_raw:+6.3f} | "
-            f"({sx_n:.5f}, {sy_n:.5f})       {r_nrm:+6.3f} | {conc_cv_pct:5.2f}%"
+            f"({sx_n:.5f}, {sy_n:.5f})  {r_nrm:+6.3f} [{r_nrm_lo:+.2f}, {r_nrm_hi:+.2f}] | {conc_cv_pct:5.2f}%"
         )
+    print(f"Mode B mass-normalized 95% CIs including zero: {mode_b_ci_includes_zero} / 5 levels")
 
-    # 3. Within-preparation repeat-scan noise from NBS SP 260-54 Table 2 (3 cycles at 235 nm)
+    # 3. Within-preparation repeat-scan noise from NBS SP 260-54 Table 2 (3 cycles at 235 nm only)
     repeat_sds_nat = {}
     for k, vals in SP260_54_TABLE2_CYCLES_AU.items():
         a_nat = np.array(vals) * LN10
         repeat_sds_nat[k] = round(float(np.std(a_nat, ddof=1)), 6)
     pooled_within_scan_sd = math.sqrt(float(np.mean([v ** 2 for v in repeat_sds_nat.values()])))
-    print(f"\nWithin-preparation repeat-scan SD (NBS SP 260-54 Table 2, 3 cycles @ 235 nm): "
+    print(f"\nWithin-preparation repeat-scan SD (NBS SP 260-54 Table 2, 3 cycles @ 235 nm single-wavelength ref): "
           f"pooled = {pooled_within_scan_sd:.6f} nat-log units (range {min(repeat_sds_nat.values()):.6f} - {max(repeat_sds_nat.values()):.6f})")
 
-    # 4. Visible-Band Multi-Session Drift + Repositioning: NIST SP 260-116 Table 10c (1974-1992, n=19)
+    # 4. Visible-Band Multi-Session Drift + Repositioning Analog: NIST SP 260-116 Table 10c (1974-1992, n=19)
     sess_rows = []
     for yr, t440, t465, t546, t590, t635 in SP260_116_TABLE10C:
         sess_rows.append({
@@ -290,10 +305,11 @@ def main():
     s546, s546_lo, s546_hi = sd_ci95(a546)
     s635, s635_lo, s635_hi = sd_ci95(a635)
     r_vis, r_vis_lo, r_vis_hi = corr_ci95(a546, a635)
-    # Also compute year-to-year first differences (detrended session-to-session jump SD!)
+    # Year-to-year first differences (descriptive point estimates only; adjacent differences overlap
+    # and share endpoints, so an i.i.d. Fisher-z CI is omitted).
     d546 = np.diff(a546) / math.sqrt(2.0)
     d635 = np.diff(a635) / math.sqrt(2.0)
-    r_vis_diff, r_vis_diff_lo, r_vis_diff_hi = corr_ci95(d546, d635)
+    r_vis_diff = float(np.corrcoef(d546, d635)[0, 1])
 
     sp116_summary = {
         "n_sessions": 19,
@@ -304,23 +320,29 @@ def main():
         "sd_635": round(s635, 6), "sd_635_ci95": [round(s635_lo, 6), round(s635_hi, 6)],
         "cov_546_635": round(float(np.cov(a546, a635, ddof=1)[0, 1]), 8),
         "corr_r": round(r_vis, 4), "corr_r_ci95": [round(r_vis_lo, 4), round(r_vis_hi, 4)],
+        "corr_r_ci95_note": "i.i.d. Fisher-z interval on longitudinal annual series; serial drift may widen true uncertainty.",
+        "n_overlapping_year_diffs": len(d546),
         "detrended_session_sd_546p1": round(float(np.std(d546, ddof=1)), 6),
         "detrended_session_sd_635": round(float(np.std(d635, ddof=1)), 6),
         "detrended_corr_r": round(r_vis_diff, 4),
-        "detrended_corr_ci95": [round(r_vis_diff_lo, 4), round(r_vis_diff_hi, 4)],
-        "within_session_rescan_sd_table4": 0.00010,  # 0.010% RSD from SP 260-116 Table 4
+        "detrended_corr_ci95_note": "Omitted: adjacent year-to-year differences overlap and violate i.i.d. Fisher-z assumptions.",
+        "within_session_rescan_sd_table4": 0.00010,  # 0.010% pooled RSD from SP 260-116 Table 4
     }
-    print(f"\nNIST SP 260-116 Table 10c (19 annual sessions, SRM 930 30% T, 546.1 nm vs 635 nm):")
-    print(f"  Total multi-year SD: 546.1nm={s546:.5f} [{s546_lo:.5f}-{s546_hi:.5f}], 635nm={s635:.5f} [{s635_lo:.5f}-{s635_hi:.5f}], r={r_vis:+.3f} [{r_vis_lo:+.3f}, {r_vis_hi:+.3f}]")
-    print(f"  Detrended session-to-session SD: 546.1nm={sp116_summary['detrended_session_sd_546p1']:.5f}, 635nm={sp116_summary['detrended_session_sd_635']:.5f}, r={r_vis_diff:+.3f} [{r_vis_diff_lo:+.3f}, {r_vis_diff_hi:+.3f}]")
+    print(f"\nNIST SP 260-116 Table 10c Visible Glass Analog (19 annual sessions, SRM 930 30% T, 546.1 nm vs 635 nm):")
+    print(f"  Total multi-year SD: 546.1nm={s546:.5f} [{s546_lo:.5f}-{s546_hi:.5f}], 635nm={s635:.5f} [{s635_lo:.5f}-{s635_hi:.5f}], r={r_vis:+.3f} [i.i.d. CI {r_vis_lo:+.3f}, {r_vis_hi:+.3f}]")
+    print(f"  Year-to-year jump SD (descriptive, overlapping diffs, CI omitted): 546.1nm={sp116_summary['detrended_session_sd_546p1']:.5f}, 635nm={sp116_summary['detrended_session_sd_635']:.5f}, r={r_vis_diff:+.3f}")
 
     # 5. Save comprehensive JSON summary
     summary = {
         "study": "mpit_between_preparation_variability",
+        "framing": "Published optical-metrology analogs (narrowband UV K2Cr2O7 solutions and visible Schott NG glass) for Core's B2 scenarios; not direct measurements of MPIT broad-LED B2 covariance. Retain r = 0 as a sensitivity case.",
         "context_reference": "MPIT_B2_audit_and_followup_0965766.md (Core B2 nominal a_nat = (0.37467, 0.17000); additive SD benchmarks 0.003 and 0.015)",
         "unit_conversion": "a_nat = -ln(T_sample/T_blank) = ln(10) * A_decadic = 2.302585093 * A_decadic",
+        "sp260_54_mode_b_ci95_includes_zero_count": mode_b_ci_includes_zero,
         "sp260_54_independent_preparations": sp54_results,
         "sp260_54_within_prep_repeat_scan_table2": {
+            "wavelength_nm": 235,
+            "single_wavelength_reference": True,
             "per_position_sd_nat": repeat_sds_nat,
             "pooled_within_scan_sd_nat": round(pooled_within_scan_sd, 6),
         },
@@ -329,9 +351,11 @@ def main():
     (OUT_DIR / "prep_variability_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     # 6. Build 2-panel comparison figure
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.4), dpi=180, gridspec_kw={"width_ratios": [1.35, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.5), dpi=180, gridspec_kw={"width_ratios": [1.38, 1.0]})
 
-    # Panel A: Natural-log attenuation SD across regimes vs Core's 0.003 and 0.015 lines
+    # Panel A: Natural-log attenuation SD across published analog regimes vs Core's 0.003 and 0.015 lines.
+    # Show single-value repeatability references (SP260-116 T4 pooled RSD and SP260-54 T2 235 nm) ONCE as
+    # single centered bars rather than duplicating them across paired-band bars.
     cats = [
         "Within-Scan\n(SP260-116 T4)",
         "Within-Scan\n(SP260-54 T2)",
@@ -342,9 +366,27 @@ def main():
         "Raw Nominal Prep\n(40 mg/kg)",
         "Raw Nominal Prep\n(80 mg/kg)",
     ]
+    x = np.arange(len(cats))
+    w = 0.36
+
+    # Single-value within-scan references at x[0] and x[1]
+    ax1.bar(
+        [x[0], x[1]],
+        [0.00010, pooled_within_scan_sd],
+        width=w * 1.15,
+        color="#64748b",
+        alpha=0.88,
+        edgecolor="#334155",
+        linewidth=0.7,
+        label="Single-Wavelength / Pooled Repeatability Ref.",
+        zorder=3,
+    )
+    ax1.text(x[0], 0.00010 * 1.18, "pooled", ha="center", va="bottom", fontsize=7.0, color="#334155")
+    ax1.text(x[1], pooled_within_scan_sd * 1.18, "235 nm\n(1-band)", ha="center", va="bottom", fontsize=7.0, color="#334155")
+
+    # Paired-band categories at x[2:]
+    paired_x = x[2:]
     b1_sds = [
-        0.00010,
-        pooled_within_scan_sd,
         sp54_results["nom_20mgkg"]["mode_b_mass_normalized"]["sd_257"],
         sp54_results["nom_40mgkg"]["mode_b_mass_normalized"]["sd_257"],
         sp116_summary["sd_546p1"],
@@ -353,8 +395,6 @@ def main():
         sp54_results["nom_80mgkg"]["mode_a_raw_uncorrected"]["sd_257"],
     ]
     b2_sds = [
-        0.00010,
-        pooled_within_scan_sd,
         sp54_results["nom_20mgkg"]["mode_b_mass_normalized"]["sd_313"],
         sp54_results["nom_40mgkg"]["mode_b_mass_normalized"]["sd_313"],
         sp116_summary["sd_635"],
@@ -362,22 +402,21 @@ def main():
         sp54_results["nom_40mgkg"]["mode_a_raw_uncorrected"]["sd_313"],
         sp54_results["nom_80mgkg"]["mode_a_raw_uncorrected"]["sd_313"],
     ]
-    x = np.arange(len(cats))
-    w = 0.36
-    ax1.bar(x - w / 2, b1_sds, w, label="Stronger Band (257 nm / 546.1 nm)", color="#0284c7", alpha=0.9, zorder=3)
-    ax1.bar(x + w / 2, b2_sds, w, label="Weaker Band (313 nm / 635 nm)", color="#059669", alpha=0.88, zorder=3)
+    ax1.bar(paired_x - w / 2, b1_sds, w, label="Stronger Band (257 nm / 546.1 nm)", color="#0284c7", alpha=0.9, zorder=3)
+    ax1.bar(paired_x + w / 2, b2_sds, w, label="Weaker Band (313 nm / 635 nm)", color="#059669", alpha=0.88, zorder=3)
+
     ax1.axhline(0.003, color="#d97706", ls="--", lw=1.3, label="Core Low-SD Benchmark (0.003)", zorder=4)
     ax1.axhline(0.015, color="#dc2626", ls="--", lw=1.3, label="Core High-SD Benchmark (0.015)", zorder=4)
     ax1.set_yscale("log")
-    ax1.set_ylim(5e-5, 3e-2)
+    ax1.set_ylim(5e-5, 3.2e-2)
     ax1.set_xticks(x)
-    ax1.set_xticklabels(cats, fontsize=7.6, rotation=18, ha="right")
+    ax1.set_xticklabels(cats, fontsize=7.4, rotation=18, ha="right")
     ax1.set_ylabel("Natural-Log Attenuation SD (log scale)", fontsize=9.2)
-    ax1.set_title("A. Empirical Variability Regimes vs. Core B2 Benchmarks", fontsize=10.0, fontweight="bold", pad=10)
-    ax1.legend(loc="upper left", fontsize=7.6, framealpha=0.95)
+    ax1.set_title("A. Published Analog Regimes vs. Core B2 Benchmarks", fontsize=10.0, fontweight="bold", pad=10)
+    ax1.legend(loc="upper left", fontsize=7.3, framealpha=0.95)
     ax1.grid(axis="y", which="both", alpha=0.25, zorder=0)
 
-    # Panel B: Paired two-band deviations at 20 mg/kg (closest to Core B2: a_nat ~ 0.66, 0.22)
+    # Panel B: Paired two-band deviations at 20 mg/kg UV analog (a_nat ~ 0.66, 0.22)
     sub20 = [r for r in spec_rows if r["nominal_conc_mg_kg"] == 20]
     xr = np.array([r["a_nat_257"] for r in sub20]); xr = xr - xr.mean()
     yr = np.array([r["a_nat_313"] for r in sub20]); yr = yr - yr.mean()
@@ -399,8 +438,8 @@ def main():
     ax2.axvline(0, color="#94a3b8", lw=0.7)
     ax2.set_xlabel("Band 1 Deviation: Delta a_nat(257 nm) [x 10^-3]", fontsize=9.0)
     ax2.set_ylabel("Band 2 Deviation: Delta a_nat(313 nm) [x 10^-3]", fontsize=9.0)
-    ax2.set_title("B. Paired Deviations Across 6 Independent Preps (20 mg/kg)", fontsize=10.0, fontweight="bold", pad=10)
-    ax2.legend(loc="upper left", fontsize=8.0, framealpha=0.95)
+    ax2.set_title("B. UV Analog Paired Deviations (6 Preps, 20 mg/kg)", fontsize=10.0, fontweight="bold", pad=10)
+    ax2.legend(loc="upper left", fontsize=7.8, framealpha=0.95)
     ax2.grid(alpha=0.3, zorder=0)
 
     plt.tight_layout()

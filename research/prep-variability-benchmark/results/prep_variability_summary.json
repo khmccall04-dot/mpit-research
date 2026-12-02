@@ -1,7 +1,9 @@
 {
   "study": "mpit_between_preparation_variability",
+  "framing": "Published optical-metrology analogs (narrowband UV K2Cr2O7 solutions and visible Schott NG glass) for Core's B2 scenarios; not direct measurements of MPIT broad-LED B2 covariance. Retain r = 0 as a sensitivity case.",
   "context_reference": "MPIT_B2_audit_and_followup_0965766.md (Core B2 nominal a_nat = (0.37467, 0.17000); additive SD benchmarks 0.003 and 0.015)",
   "unit_conversion": "a_nat = -ln(T_sample/T_blank) = ln(10) * A_decadic = 2.302585093 * A_decadic",
+  "sp260_54_mode_b_ci95_includes_zero_count": 3,
   "sp260_54_independent_preparations": {
     "nom_20mgkg": {
       "n_preps": 6,
@@ -49,6 +51,7 @@
           0.0893,
           0.9821
         ],
+        "corr_r_ci95_includes_zero": false,
         "corr_235_350": 0.9546
       }
     },
@@ -98,6 +101,7 @@
           -0.6078,
           0.9151
         ],
+        "corr_r_ci95_includes_zero": true,
         "corr_235_350": 0.4219
       }
     },
@@ -147,6 +151,7 @@
           -0.4974,
           0.9375
         ],
+        "corr_r_ci95_includes_zero": true,
         "corr_235_350": 0.1451
       }
     },
@@ -196,6 +201,7 @@
           0.1635,
           0.9846
         ],
+        "corr_r_ci95_includes_zero": false,
         "corr_235_350": 0.4651
       }
     },
@@ -245,11 +251,14 @@
           -0.2614,
           0.9637
         ],
+        "corr_r_ci95_includes_zero": true,
         "corr_235_350": -0.7103
       }
     }
   },
   "sp260_54_within_prep_repeat_scan_table2": {
+    "wavelength_nm": 235,
+    "single_wavelength_reference": true,
     "per_position_sd_nat": {
       "pos2_blank": 0.000266,
       "pos4_20mgkg": 0.00023,
@@ -282,13 +291,12 @@
       0.4128,
       0.8894
     ],
+    "corr_r_ci95_note": "i.i.d. Fisher-z interval on longitudinal annual series; serial drift may widen true uncertainty.",
+    "n_overlapping_year_diffs": 18,
     "detrended_session_sd_546p1": 0.000632,
     "detrended_session_sd_635": 0.000549,
     "detrended_corr_r": 0.8914,
-    "detrended_corr_ci95": [
-      0.727,
-      0.9591
-    ],
+    "detrended_corr_ci95_note": "Omitted: adjacent year-to-year differences overlap and violate i.i.d. Fisher-z assumptions.",
     "within_session_rescan_sd_table4": 0.0001
   }
 }
