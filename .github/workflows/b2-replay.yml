@@ -1,0 +1,62 @@
+name: B2 audit replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/b2-replay.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the audited MPIT source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: 0965766fba12547f327610da5b0e01130fa58b65
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+
+      - name: Install replay dependencies
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.5.5 scipy==1.18.1
+
+      - name: Generate the pilot, lock calibration and replay the primary grid
+        run: |
+          python -m research.timed_transmission generate --scenario passing --out runs/pilot-pass
+          python -m research.timed_transmission lock --input runs/pilot-pass/calibration --out runs/pilot-pass/lock.json
+          python -m research.timed_transmission.bookends --calibration runs/pilot-pass/calibration --lock runs/pilot-pass/lock.json --seed 967702 --out runs/bookends-primary
+
+      - name: Verify the pooled split-arm B2 result
+        shell: python
+        run: |
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads(Path("runs/bookends-primary/summary.json").read_text())
+          cell, = [row for row in report["cells"] if row["gain_amplitude"] == 0 and row["preparation_sd"] == 0.015]
+          b2 = cell["pooled"]["outcome"]["arms"]["split_50_50"]["classes"]["B2"]
+          observed = (b2["session_events"], report["sessions_per_cell"], b2["calls_A"], b2["n"])
+          expected = (297, 768, 438, 1536)
+          summary = (
+              "## Synthetic B2 replay\n\n"
+              "| Metric | Expected | Observed |\n| --- | ---: | ---: |\n"
+              f"| Sessions with a false B2 call | 297/768 | {observed[0]}/{observed[1]} |\n"
+              f"| B2 preparations called A | 438/1536 | {observed[2]}/{observed[3]} |\n"
+              f"| Upper 95% session bound | 42.16% | {b2['session_bound95'][1]:.2%} |\n"
+              "\nSource `0965766`, seed 967702, pooled bookends, two-band split, zero drift, preparation SD 0.015.\n"
+          )
+          print(summary)
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as output:
+              output.write(summary)
+          if observed != expected or round(100 * b2["session_bound95"][1], 2) != 42.16:
+              raise SystemExit("B2 result differs from the independent audit.")
