@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite MPIT Research when using this software. For results from a research branch, also identify the exact study commit you used."
+title: "MPIT Research"
+type: software
+authors:
+  - name: "khmccall04-dot"
+    website: "https://github.com/khmccall04-dot"
+version: "0.1.8"
+date-released: "2026-12-01"
+commit: "3c632681b8be5d58256e2d1754bc4b0e31c21ea0"
+repository-code: "https://github.com/khmccall04-dot/mpit-research"
