@@ -132,14 +132,17 @@ def coefficients(windows, values, recipe):
             "condition_number": float(singular[0]/singular[-1])}
 
 
-def train(packet, values):
+def train(packet, values, geometry=None):
     rules = {}
     fit = packet.stage("fit")
     cutoff = packet.stage("cutoff")
     for arm in ARMS:
-        training = np.array([[values[w.id] for w in fit if w.arm == arm and w.label == label]
-                             for label in CLASSES])
-        rule = fit_rule(training)
+        if geometry is None:
+            training = np.array([[values[w.id] for w in fit if w.arm == arm and w.label == label]
+                                 for label in CLASSES])
+            rule = fit_rule(training)
+        else:
+            rule = {key: geometry[arm][key] for key in ("directions", "offsets")}
         thresholds = {}
         cutoff_counts = {}
         for label in CLASSES[1:]:
@@ -265,7 +268,7 @@ def blank_qc(root):
                             ("dark", "linearity", *BLANK_STAGES)}, **report})
 
 
-def make_lock(root):
+def make_lock(root, *, geometry_lock=None):
     packet = load_packet(root, "calibration")
     ledgers = validate_timelines(packet)
     groups = group_preparations(packet)
@@ -305,7 +308,23 @@ def make_lock(root):
     if lock["stops"]:
         return finish_lock(lock)
 
-    lock["rules"] = train(packet, values)
+    geometry = None
+    if geometry_lock is not None:
+        source = read_sealed(geometry_lock, "lock")
+        usable = {"withheld_blank_calls", "split_prediction_inconclusive"}
+        require(source.get("rules") and all(stop["code"] in usable for stop in source["stops"])
+                and source["review_commit"] == REVIEW and source["implementation_sha256"] == source_hashes(),
+                "geometry requires a compatible lock with completed fitting")
+        require(source["evidence"] == lock["evidence"] and source["rig"] == packet.rig
+                and source["schedules"] == lock["schedules"], "geometry lock does not match evidence, rig, or schedule")
+        protected = (*packet.stage("cutoff"), *packet.stage("predict"))
+        require(not any(w.session in source["calibration_sessions"] or
+                        w.preparation in source["calibration_preparations"] for w in protected),
+                "geometry lock overlaps new cutoff or prediction preparations/sessions")
+        geometry = source["rules"]
+        lock["geometry_lock_sha256"] = source["sha256"]
+        lock["calibration_policy"] = "threshold_only"
+    lock["rules"] = train(packet, values, geometry)
     predicted = [{**score_row(w, values[w.id], [], lock["rules"][w.arm]), "label": w.label}
                  for w in packet.stage("predict")]
     lock["prediction"] = outcome_summary(predicted)

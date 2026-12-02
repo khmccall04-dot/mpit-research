@@ -106,3 +106,5 @@ The [software sensitivity study](STRESS.md) replays the frozen synthetic rule un
 The [equal-time bookend comparison](BOOKENDS.md) checks the symmetric bracket and compares pooled and time-interpolated rates on the same asymmetric simulated readings.
 
 The [preregistered B2 recalibration comparison](B2_RESULTS.md) tests the frozen rule, threshold-only recalibration, and full refitting across matched and transferred preparation models.
+
+The [collaborator workflow](COLLABORATION.md) and [capture template v1](capture-v1/README.md) cover a fixed-path blank-only packet, a one-command QC report, and the separate path from specimen calibration to blind scoring.

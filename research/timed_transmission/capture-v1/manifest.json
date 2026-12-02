@@ -1,0 +1,37 @@
+{
+  "schema": "mpit-timed-transmission-v1",
+  "capture_version": "mpit-capture-v1",
+  "kind": "calibration",
+  "evidence": "measured",
+  "rig": {
+    "id": "",
+    "clock": "",
+    "detector": {
+      "model": "",
+      "settings": {},
+      "gain": "",
+      "raw_unit": "",
+      "mode": "",
+      "clip_low": null,
+      "clip_high": null
+    },
+    "bands": {
+      "band_1": {"id": "", "center_nm": null},
+      "band_2": {"id": "", "center_nm": null}
+    },
+    "recipe": {
+      "constituents": ["pending constituent 1", "pending constituent 2"],
+      "amount_unit": "pending",
+      "path_length_mm": null
+    },
+    "policy": {
+      "elapsed_s": null,
+      "clock_tolerance_s": null,
+      "linearity_rel_tol": null,
+      "min_sample_integration_s_per_band": null,
+      "max_abs_blank_log_residual": null,
+      "budget_basis": "measured_overhead",
+      "budget_note": ""
+    }
+  }
+}

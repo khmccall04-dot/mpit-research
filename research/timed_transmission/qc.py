@@ -125,7 +125,7 @@ def characterization(packet):
     return result
 
 
-def reduce_window(window, rig, calibration):
+def reduce_window(window, rig, calibration, *, interpolate=False):
     detector = rig["detector"]
     selected = defaultdict(list)
     local_dark = defaultdict(list)
@@ -158,8 +158,22 @@ def reduce_window(window, rig, calibration):
 
     attenuation = []
     for band in ARMS[window.arm]:
-        reference = rate(selected[band, "open_before"] + selected[band, "open_after"])
-        specimen = rate(selected[band, "sample"])
+        before = selected[band, "open_before"]
+        sample = selected[band, "sample"]
+        after = selected[band, "open_after"]
+        specimen = rate(sample)
+        if interpolate:
+            def centroid(group):
+                return sum((event.start + event.end)*event.dwell/2 for event, _ in group) / sum(
+                    event.dwell for event, _ in group)
+
+            first, middle, last = map(centroid, (before, sample, after))
+            if not first < middle < last:
+                return None, [f"{band}: sample centroid outside the reference bracket"]
+            weight = (middle-first)/(last-first)
+            reference = (1-weight)*rate(before) + weight*rate(after)
+        else:
+            reference = rate(before + after)
         if specimen <= 0 or reference <= 0:
             return None, [f"{band}: nonpositive dark-subtracted signal"]
         attenuation.append(float(np.log(reference) - np.log(specimen)))
