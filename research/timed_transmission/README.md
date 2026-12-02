@@ -104,3 +104,5 @@ The evidence label distinguishes software fixtures from measured acquisitions. T
 The [software sensitivity study](STRESS.md) replays the frozen synthetic rule under time-varying gain and correlated preparation errors, with both single-band controls and the same elapsed budget.
 
 The [equal-time bookend comparison](BOOKENDS.md) checks the symmetric bracket and compares pooled and time-interpolated rates on the same asymmetric simulated readings.
+
+The [preregistered B2 recalibration comparison](B2_RESULTS.md) tests the frozen rule, threshold-only recalibration, and full refitting across matched and transferred preparation models.

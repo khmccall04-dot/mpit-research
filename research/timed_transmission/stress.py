@@ -85,9 +85,13 @@ class BandReads:
 
 
 def observe(rng_seed, design, templates, detector, nominal, period, band_phase, amplitude, prep_sd, rho):
-    rng = np.random.default_rng(rng_seed)
     variation = prep_sd * (np.sqrt(rho)*design["session"] + np.sqrt(1-rho)*design["prep"])
     actual = nominal + variation * np.any(nominal != 0, axis=-1, keepdims=True)
+    return observe_attenuation(rng_seed, design, templates, detector, actual, period, band_phase, amplitude)
+
+
+def observe_attenuation(rng_seed, design, templates, detector, actual, period, band_phase, amplitude):
+    rng = np.random.default_rng(rng_seed)
     exposures = {arm: [] for arm in ARMS}
     for arm_index, (arm, bands) in enumerate(ARMS.items()):
         for band in bands:
