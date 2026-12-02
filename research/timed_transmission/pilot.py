@@ -64,7 +64,8 @@ def group_preparations(packet):
     session_stages = defaultdict(set)
     for window in packet.windows:
         by_preparation[window.preparation].append(window)
-        session_stages[window.session].add(window.stage)
+        if window.stage not in ("dark", "linearity"):
+            session_stages[window.session].add(window.stage)
     require(all(len(stages) == 1 for stages in session_stages.values()), "sessions must be disjoint across stages")
     groups = defaultdict(list)
     for prep, windows in by_preparation.items():

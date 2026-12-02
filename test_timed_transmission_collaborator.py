@@ -57,6 +57,22 @@ class CollaboratorWorkflowTests(unittest.TestCase):
 
     def test_csv_command_archives_raw_and_compares_both_references(self):
         folder, _ = self.copy_capture("received", ("dark", "linearity", "blank_check", "blank_verify"))
+        windows = read_csv(folder / "windows.csv")
+        # The engineering session may include characterization. Offsets preserve the common clock.
+        events = read_csv(folder / "events.csv")
+        setup = {row["window_id"]: row["stage"] for row in windows if row["stage"] in ("dark", "linearity")}
+        offsets = {"dark": 1000., "linearity": 2000.}
+        for row in windows:
+            if row["window_id"] in setup:
+                row["session_id"] = "blank_check-0"
+                for field in ("start_s", "end_s"):
+                    row[field] = float(row[field]) + offsets[row["stage"]]
+        for row in events:
+            if row["window_id"] in setup:
+                for field in ("start_s", "end_s"):
+                    row[field] = float(row[field]) + offsets[setup[row["window_id"]]]
+        save_csv(folder / "windows.csv", WINDOW_COLUMNS, windows)
+        save_csv(folder / "events.csv", CSV_COLUMNS, events)
         (folder / "device").mkdir()
         (folder / "device" / "readings.txt").write_bytes(b"original instrument data")
         output = self.root / "out-csv"
