@@ -1,0 +1,3 @@
+session_id,timestamp_utc,temp_c,cuvette_id,specimen_role,prep_id,load_order,repeat_id,mass_or_thick_val,mass_or_thick_unit,blank_before_g,sample_g,blank_after_g,blank_before_r,sample_r,blank_after_r,notes
+S01,2026-12-05T14:00:00Z,22.4,CUV1,check_filter,CHK01,1,1,1.000,mm,100000,32750,100020,100000,31610,100010,Example fixed ND check filter row (replace with real reads)
+S01,2026-12-05T14:02:00Z,22.4,CUV2,b2,B2_S01_P1,2,1,10.012,mg/L,100015,68750,100005,100010,84365,100020,Example fresh B2 prep 1 repeat 1 (replace with real reads)
