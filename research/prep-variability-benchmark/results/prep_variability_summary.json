@@ -1,0 +1,257 @@
+{
+  "study": "mpit_between_preparation_variability_revised",
+  "sp260_54_independent_preparations": {
+    "nom_20mgkg": {
+      "n_preps": 6,
+      "conc_cv_pct": 0.505,
+      "mean_a_nat_257": 0.66276,
+      "mean_a_nat_313": 0.2232,
+      "expected_sd_ratio_shared_scaling": 0.3368,
+      "mode_a_raw_uncorrected": {
+        "sd_257": 0.003153,
+        "sd_257_ci95": [
+          0.001968,
+          0.007733
+        ],
+        "sd_313": 0.001081,
+        "sd_313_ci95": [
+          0.000675,
+          0.002652
+        ],
+        "observed_sd_ratio": 0.343,
+        "corr_r": 0.9927,
+        "corr_r_ci95": [
+          0.9315,
+          0.9992
+        ]
+      },
+      "mode_b_mass_normalized": {
+        "sd_257": 0.000498,
+        "sd_257_ci95": [
+          0.000311,
+          0.001221
+        ],
+        "sd_313": 0.000234,
+        "sd_313_ci95": [
+          0.000146,
+          0.000575
+        ],
+        "observed_sd_ratio": 0.4709,
+        "corr_r": 0.84,
+        "corr_r_ci95": [
+          0.0893,
+          0.9821
+        ],
+        "ci95_includes_zero": false
+      }
+    },
+    "nom_40mgkg": {
+      "n_preps": 6,
+      "conc_cv_pct": 0.309,
+      "mean_a_nat_257": 1.33063,
+      "mean_a_nat_313": 0.44738,
+      "expected_sd_ratio_shared_scaling": 0.3362,
+      "mode_a_raw_uncorrected": {
+        "sd_257": 0.00392,
+        "sd_257_ci95": [
+          0.002447,
+          0.009615
+        ],
+        "sd_313": 0.001074,
+        "sd_313_ci95": [
+          0.00067,
+          0.002634
+        ],
+        "observed_sd_ratio": 0.274,
+        "corr_r": 0.9924,
+        "corr_r_ci95": [
+          0.9292,
+          0.9992
+        ]
+      },
+      "mode_b_mass_normalized": {
+        "sd_257": 0.000418,
+        "sd_257_ci95": [
+          0.000261,
+          0.001024
+        ],
+        "sd_313": 0.000306,
+        "sd_313_ci95": [
+          0.000191,
+          0.000751
+        ],
+        "observed_sd_ratio": 0.7335,
+        "corr_r": 0.4021,
+        "corr_r_ci95": [
+          -0.6078,
+          0.9151
+        ],
+        "ci95_includes_zero": true
+      }
+    },
+    "nom_60mgkg": {
+      "n_preps": 6,
+      "conc_cv_pct": 0.142,
+      "mean_a_nat_257": 1.99936,
+      "mean_a_nat_313": 0.66989,
+      "expected_sd_ratio_shared_scaling": 0.335,
+      "mode_a_raw_uncorrected": {
+        "sd_257": 0.002663,
+        "sd_257_ci95": [
+          0.001662,
+          0.006532
+        ],
+        "sd_313": 0.000812,
+        "sd_313_ci95": [
+          0.000507,
+          0.001991
+        ],
+        "observed_sd_ratio": 0.3048,
+        "corr_r": 0.9711,
+        "corr_r_ci95": [
+          0.7529,
+          0.997
+        ]
+      },
+      "mode_b_mass_normalized": {
+        "sd_257": 0.000599,
+        "sd_257_ci95": [
+          0.000374,
+          0.001469
+        ],
+        "sd_313": 0.000242,
+        "sd_313_ci95": [
+          0.000151,
+          0.000593
+        ],
+        "observed_sd_ratio": 0.4039,
+        "corr_r": 0.5268,
+        "corr_r_ci95": [
+          -0.4974,
+          0.9375
+        ],
+        "ci95_includes_zero": true
+      }
+    },
+    "nom_80mgkg": {
+      "n_preps": 6,
+      "conc_cv_pct": 0.385,
+      "mean_a_nat_257": 2.68363,
+      "mean_a_nat_313": 0.89569,
+      "expected_sd_ratio_shared_scaling": 0.3338,
+      "mode_a_raw_uncorrected": {
+        "sd_257": 0.01124,
+        "sd_257_ci95": [
+          0.007016,
+          0.027568
+        ],
+        "sd_313": 0.003719,
+        "sd_313_ci95": [
+          0.002321,
+          0.00912
+        ],
+        "observed_sd_ratio": 0.3308,
+        "corr_r": 0.9982,
+        "corr_r_ci95": [
+          0.9826,
+          0.9998
+        ]
+      },
+      "mode_b_mass_normalized": {
+        "sd_257": 0.001292,
+        "sd_257_ci95": [
+          0.000807,
+          0.003169
+        ],
+        "sd_313": 0.000317,
+        "sd_313_ci95": [
+          0.000198,
+          0.000778
+        ],
+        "observed_sd_ratio": 0.2456,
+        "corr_r": 0.8608,
+        "corr_r_ci95": [
+          0.1635,
+          0.9846
+        ],
+        "ci95_includes_zero": false
+      }
+    },
+    "nom_100mgkg": {
+      "n_preps": 6,
+      "conc_cv_pct": 0.25,
+      "mean_a_nat_257": 3.35888,
+      "mean_a_nat_313": 1.11911,
+      "expected_sd_ratio_shared_scaling": 0.3332,
+      "mode_a_raw_uncorrected": {
+        "sd_257": 0.008728,
+        "sd_257_ci95": [
+          0.005448,
+          0.021407
+        ],
+        "sd_313": 0.003002,
+        "sd_313_ci95": [
+          0.001874,
+          0.007363
+        ],
+        "observed_sd_ratio": 0.3439,
+        "corr_r": 0.9931,
+        "corr_r_ci95": [
+          0.936,
+          0.9993
+        ]
+      },
+      "mode_b_mass_normalized": {
+        "sd_257": 0.001178,
+        "sd_257_ci95": [
+          0.000735,
+          0.002889
+        ],
+        "sd_313": 0.000492,
+        "sd_313_ci95": [
+          0.000307,
+          0.001207
+        ],
+        "observed_sd_ratio": 0.4178,
+        "corr_r": 0.6983,
+        "corr_r_ci95": [
+          -0.2614,
+          0.9637
+        ],
+        "ci95_includes_zero": true
+      }
+    }
+  },
+  "sp260_54_within_prep_repeat_scan_table2_235nm": {
+    "per_position_sd_nat": {
+      "pos2_blank": 0.000266,
+      "pos4_20mgkg": 0.00023,
+      "pos6_40mgkg": 0.000266,
+      "pos8_60mgkg": 0.000352,
+      "pos10_80mgkg": 0.000479,
+      "pos12_100mgkg": 0.000133,
+      "pos14_glass": 0.00023
+    },
+    "pooled_within_scan_sd_nat": 0.000297
+  },
+  "sp260_116_visible_analog_table10c": {
+    "description": "Visible-band analog (546.1 nm vs 635 nm, SRM 930 Set 100 30% T filter, 1974-1992)",
+    "n_sessions": 19,
+    "sd_546p1": 0.000981,
+    "sd_546p1_ci95": [
+      0.000741,
+      0.001451
+    ],
+    "sd_635": 0.001074,
+    "sd_635_ci95": [
+      0.000812,
+      0.001589
+    ],
+    "descriptive_corr_r_levels": 0.7301,
+    "detrended_session_sd_546p1": 0.000632,
+    "detrended_session_sd_635": 0.000549,
+    "descriptive_corr_r_successive_diffs": 0.8914,
+    "interval_note": "Naive i.i.d. Fisher-z CI omitted for successive differences and annual time series because adjacent differences share a year (lag-1 dependence).",
+    "within_session_rescan_sd_table4_single_lambda": 0.0001
+  }
+}

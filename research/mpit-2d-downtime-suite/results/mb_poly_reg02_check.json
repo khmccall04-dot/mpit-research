@@ -1,0 +1,17 @@
+{
+  "dens_0.37": {
+    "rel_rmse_pct": 16.39,
+    "rel_bias_pct": -4.36,
+    "rel_sd_pct": 15.97
+  },
+  "dens_0.75": {
+    "rel_rmse_pct": 10.32,
+    "rel_bias_pct": -4.6,
+    "rel_sd_pct": 9.34
+  },
+  "dens_1.25": {
+    "rel_rmse_pct": 9.24,
+    "rel_bias_pct": -6.68,
+    "rel_sd_pct": 6.45
+  }
+}
