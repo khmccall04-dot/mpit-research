@@ -14,9 +14,9 @@ python -m venv .venv
 On Windows PowerShell, use `py -3` for environment creation if `python` is unavailable. Use these commands after creating it.
 
 ```powershell
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe mpit.py --validate
-.venv\Scripts\python.exe mpit.py --demo --seed 42
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe mpit.py --validate
+.\.venv\Scripts\python.exe mpit.py --demo --seed 42
 ```
 
 On macOS or Linux, use `python3` for environment creation if needed.
@@ -27,7 +27,7 @@ On macOS or Linux, use `python3` for environment creation if needed.
 .venv/bin/python mpit.py --demo --seed 42
 ```
 
-Save the console output and the new directory under `runs/`. Include the run manifest and metrics with the seed, revision and dependency versions. If validation fails, preserve the output and stop the demo. If the demo fails, report that outcome at the same revision. Package installations and the operation of the desktop GUI are independent checks.
+Validation should print `"passed": true` with eight passing checks. The seed-42 demo writes `runs/<run-id>/manifest.json` and `data.npz`. In the manifest, `results.one_band.rmse` should be about 0.14350 and `results.two_bands.rmse` about 0.04527. Record actual values and versions if they differ. Save console output and the manifest, and keep the NPZ available for diagnosis. If validation fails, preserve the output and stop the demo. If the demo fails, report that outcome at the same revision. Package installation and operation of the desktop GUI are separate checks.
 
 **Submit and receive.** Start a [GitHub issue](https://github.com/khmccall04-dot/mpit-research/issues) for discovery or a failure. Include `git rev-parse HEAD`, OS, Python version, exact command, expected and observed outcome, and a shareable manifest or redacted error excerpt. Check logs for tokens, private paths and unrelated files. MPIT can compare the metrics with a pinned replay and identify reproducibility differences. Cite this study revision and the [MPIT citation record](../../CITATION.cff). Submit attachments only when you have rights to share them and specify attribution and any reuse limits.
 
