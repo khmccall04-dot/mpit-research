@@ -27,3 +27,5 @@ MPIT investigates how much useful information existing and affordable microscopy
 For a software failure, open a [GitHub issue](https://github.com/khmccall04-dot/mpit-research/issues) with the commit, commands, versions, exit code and a shareable error excerpt. For a measurement contribution, use the existing-data route and agree on permissions before sending files. Cite the [software record](CITATION.cff), exact study revision and original data records.
 
 Use the [desktop and developer guide](DESKTOP_GUIDE.md) for installation, CLI options, reconstruction and benchmark procedures. It retains the original versioned desktop documentation.
+
+The project overview and participation guides were drafted with assistance from Codex.
